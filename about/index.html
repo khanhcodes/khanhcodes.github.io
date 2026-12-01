@@ -72,13 +72,15 @@
         font-family: "IBM Plex Mono", monospace;
         font-size: 0.82rem;
       }
-      nav.top .links a {
+      nav.top .links a,
+      nav.top .links span {
         color: var(--ink-soft);
         display: inline-flex;
         align-items: center;
         min-height: 2rem;
       }
-      nav.top .links a.here { color: var(--rust-deep); }
+      nav.top .links a.here,
+      nav.top .links span.here { color: var(--rust-deep); }
 
       /* ---------- hero ---------- */
       .hero {
@@ -297,7 +299,7 @@
         <span class="links">
           <a href="https://khanhcodes.github.io/">Home</a>
           <a href="https://khanhcodes.github.io/notes/">Notes</a>
-          <a href="#" class="here" aria-current="page">About</a>
+          <span class="here" aria-current="page">About</span>
         </span>
       </nav>
 
