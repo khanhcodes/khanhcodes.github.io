@@ -16,12 +16,12 @@
     <meta property="og:title" content="My Reading Notes" />
     <meta property="og:description" content="Applied Artificial Intelligence for Drug Discovery" />
     <meta property="og:url" content="https://khanhcodes.github.io/notes/" />
-    <meta property="og:image" content="https://khanhcodes.github.io/notes/assets/og-preview.png" />
+    <meta property="og:image" content="https://khanhcodes.github.io/notes/assets/og-shot-library.png" />
     <meta property="og:image:alt" content="Cover of Applied Artificial Intelligence for Drug Discovery, edited by Antonio Lavecchia, Springer 2026" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="My Reading Notes" />
     <meta name="twitter:description" content="Applied Artificial Intelligence for Drug Discovery" />
-    <meta name="twitter:image" content="https://khanhcodes.github.io/notes/assets/og-preview.png" />
+    <meta name="twitter:image" content="https://khanhcodes.github.io/notes/assets/og-shot-library.png" />
     <meta name="twitter:image:alt" content="Cover of Applied Artificial Intelligence for Drug Discovery, edited by Antonio Lavecchia, Springer 2026" />
     <script type="application/ld+json">
     {
@@ -1233,15 +1233,15 @@
           font-size: .7rem; letter-spacing: .13em; text-transform: uppercase;
           color: var(--muted); font-weight: 600; margin: 0 0 .55rem;
         }
-        #view-chapter .side-mobile nav.toc {
+        #view-chapter .side-mobile nav.toc, #view-chapter-3 .side-mobile nav.toc {
           display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-bottom: 0;
         }
-        #view-chapter .side-mobile nav.toc a {
+        #view-chapter .side-mobile nav.toc a, #view-chapter-3 .side-mobile nav.toc a {
           display: flex; align-items: center; gap: .45rem;
           min-height: 2.75rem; padding: .5rem .65rem;
           font-size: .84rem; line-height: 1.35; border-radius: 6px;
         }
-        #view-chapter .side-mobile nav.toc a .n { flex: none; }
+        #view-chapter .side-mobile nav.toc a .n, #view-chapter-3 .side-mobile nav.toc a .n { flex: none; }
         /* Code and formulas wrap to the screen instead of forcing a
            sideways scroll inside a small box. */
         #notes pre.code {
@@ -1304,7 +1304,7 @@
       }
       @media (max-width: 380px) {
         #notes .chap-head h1 { font-size: 1.5rem; }
-        #view-chapter .side-mobile nav.toc a { font-size: .8rem; padding: .5rem .55rem; }
+        #view-chapter .side-mobile nav.toc a, #view-chapter-3 .side-mobile nav.toc a { font-size: .8rem; padding: .5rem .55rem; }
         .stat-row { grid-template-columns: 1fr; }
       }
 </style>
@@ -1333,7 +1333,7 @@
           <p class="card-sub">From Data-Driven Insights to Therapeutic Innovation</p>
           <p class="byline">Notes by Kaitlyn Nguyen</p>
           <p class="card-by">Edited by Antonio Lavecchia &middot; Springer &middot; 2026</p>
-          <p class="card-status">2 of 27 chapters written</p>
+          <p class="card-status">3 of 27 chapters written</p>
           <ul class="book-tags" aria-label="Tags">
             <li>ML &times; Bio</li>
           </ul>
@@ -1382,11 +1382,11 @@
       </section>
 
       <section class="book-chapters" aria-label="Chapters">
-        <div class="shelf-head"><h2>Chapters</h2><span class="shelf-count">2 of 27 written</span></div>
+        <div class="shelf-head"><h2>Chapters</h2><span class="shelf-count">3 of 27 written</span></div>
         <div class="chapter-list">
           <div class="chapter-row"><span class="cn">1</span><span class="ct">Chapter 1</span><span class="cp">Summary</span></div>
           <a class="chapter-row" href="/notes/ai-for-drug-discovery/chapter-2/"><span class="cn">2</span><span class="ct">Data Mining and Integration Approaches in AI-Driven Drug Discovery</span><span class="cp">pp. 21&ndash;72</span><span class="go">Read the notes &rarr;</span></a>
-          <div class="chapter-row"><span class="cn">3</span><span class="ct">Chapter 3</span><span class="cp">Not started</span></div>
+          <a class="chapter-row" href="/notes/ai-for-drug-discovery/chapter-3/"><span class="cn">3</span><span class="ct">Artificial Intelligence for Drug Target and Pathway Identification, Assessment, Validation, and Indication Expansion</span><span class="cp">pp. 73&ndash;112</span><span class="go">Read the notes &rarr;</span></a>
           <div class="chapter-row"><span class="cn">4</span><span class="ct">Chapter 4</span><span class="cp">Not started</span></div>
           <div class="chapter-row"><span class="cn">5</span><span class="ct">Chapter 5</span><span class="cp">Not started</span></div>
           <div class="chapter-row"><span class="cn">6</span><span class="ct">Chapter 6</span><span class="cp">Not started</span></div>
@@ -1981,6 +1981,581 @@ JOIN structured_drug_interactions sdi
       </div>
       <a class="back-link" href="/notes/ai-for-drug-discovery/">&larr; Back to the chapter list</a>
       </div><!-- /view-chapter -->
+
+      <!-- ================= VIEW: CHAPTER 3 NOTES ================= -->
+      <div class="view" id="view-chapter-3" hidden>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/notes/">My Reading Notes</a>
+        <span class="crumb-sep">/</span>
+        <a href="/notes/ai-for-drug-discovery/">Applied Artificial Intelligence for Drug Discovery</a>
+        <span class="crumb-sep">/</span>
+        <span aria-current="page">Chapter 3</span>
+      </nav>
+
+
+      <header class="chap-head">
+        <div class="chap-kicker">Chapter 3 · Lecture Notes</div>
+        <h1>Artificial Intelligence for Drug Target and Pathway Identification, Assessment, Validation, and Indication Expansion</h1>
+        <p class="authors">Geoffrey H. D. Leung, Frank W. Pun, Vladimir Naumov, David Gennert, Petrina Kamya, Alex Aliper, Feng Ren &amp; Alex Zhavoronkov, Insilico Medicine</p>
+        <ul class="meta-chips">
+          <li>pp. 73–112</li>
+          <li>8 sections</li>
+          <li><a href="https://doi.org/10.1007/978-3-031-98022-0_3">doi: 10.1007/978-3-031-98022-0_3</a></li>
+        </ul>
+
+        <div class="chapter-overview">
+        <div class="big-idea">
+          <h2>The chapter in one sentence</h2>
+          <p>Drug discovery fails most often because the wrong target is picked or the target is never properly validated, so this chapter is about using AI across the whole early pipeline: <span class="hl">finding targets and pathways</span> from multi-omics and text data, checking whether a target is <span class="hl">druggable and safe</span>, <span class="hl">validating</span> it with automated experiments, and then finding <span class="hl">new diseases for existing drugs</span>.</p>
+        </div>
+
+        <div class="objectives">
+          <h2>What to get from this chapter</h2>
+          <ul>
+            <li>Three different jobs: <strong class="k">identification</strong> (find candidates), <strong class="k">assessment</strong> (druggable? safe?), <strong class="k">validation</strong> (prove it matters).</li>
+            <li>The three model families: <strong class="k">supervised</strong>, <strong class="k">unsupervised</strong>, <strong class="k">text-based</strong>, and how to judge them (precision, recall, F1, kappa, AUC-ROC).</li>
+            <li>The math that keeps coming back: <strong class="k">LASSO vs ridge</strong>, <strong class="k">matrix factorization</strong>, <strong class="k">graph walks</strong> and node embeddings.</li>
+            <li>Druggability is mostly about the pocket: <strong class="k">&gt; 500 Å³</strong>, hydrophobic but with balanced hydrogen bonds.</li>
+            <li>The case studies: <strong class="k">CXCL9</strong> in aging, <strong class="k">MDM4</strong> in prostate cancer, <strong class="k">TNIK / INS018_055</strong> reaching Phase IIa in IPF.</li>
+            <li>Indication expansion: <strong class="k">transfer learning</strong>, <strong class="k">PheWAS</strong> and <strong class="k">patient stratification</strong>.</li>
+          </ul>
+        </div>
+        </div>
+      </header>
+
+      <!-- mobile nav -->
+      <div class="side-mobile">
+        <p class="side-mobile-label" id="mobile-toc-label-3">In this chapter</p>
+        <nav class="toc" aria-label="Chapter sections" aria-labelledby="mobile-toc-label-3">
+          <a href="#c3s1"><span class="n">1</span>Target discovery</a>
+          <a href="#c3s2"><span class="n">2</span>Identification</a>
+          <a href="#c3s3"><span class="n">3</span>Assessment &amp; validation</a>
+          <a href="#c3s4"><span class="n">4</span>Case studies</a>
+          <a href="#c3s5"><span class="n">5</span>Indication expansion</a>
+          <a href="#c3s6"><span class="n">6</span>Ethics &amp; regulation</a>
+          <a href="#c3s7"><span class="n">7</span>Future directions</a>
+          <a href="#c3s8"><span class="n">8</span>Conclusion</a>
+          <a href="#c3-takeaways"><span class="n">★</span>Takeaways</a>
+          <a href="#c3-flags"><span class="n">⚑</span>Accuracy flags</a>
+        </nav>
+      </div>
+
+      <div class="layout">
+        <aside class="side">
+          <h3>In this chapter</h3>
+          <nav class="toc" id="toc3" aria-label="Chapter sections">
+            <a href="#c3s1"><span class="n">1</span>AI in drug target discovery</a>
+            <a href="#c3s2"><span class="n">2</span>Target &amp; pathway identification</a>
+            <a href="#c3s3"><span class="n">3</span>Target assessment &amp; validation</a>
+            <a href="#c3s4"><span class="n">4</span>Case studies: AI-aided target identification</a>
+            <a href="#c3s5"><span class="n">5</span>Indication expansion</a>
+            <a href="#c3s6"><span class="n">6</span>Ethical, regulatory &amp; practical considerations</a>
+            <a href="#c3s7"><span class="n">7</span>Future directions</a>
+            <a href="#c3s8"><span class="n">8</span>Conclusion</a>
+            <a href="#c3-takeaways"><span class="n">★</span>Key takeaways</a>
+            <a href="#c3-flags"><span class="n">⚑</span>Accuracy flags</a>
+          </nav>
+        </aside>
+
+        <main>
+
+          <!-- ================= SECTION 1 ================= -->
+          <section class="ch" id="c3s1">
+            <div class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">AI in drug target discovery</h2></div>
+
+            <p>People have always tried to name the cause of a disease and then treat that cause. What changed is the scale: we went from herbal remedies and humoral theory to genes, proteins, and pathways, and now the data is so large and the biology so tangled that humans cannot hold it all in their heads. AI is the tool that reads all of it at once and points at the targets worth testing.</p>
+
+            <p><strong class="k">Three words to keep straight through the whole chapter:</strong></p>
+            <ul class="tight">
+              <li><strong class="k">Identification</strong> is finding a candidate target or pathway in the first place.</li>
+              <li><strong class="k">Assessment</strong> is judging whether that target is worth pursuing: can it be modulated by a drug (druggability), and is it safe to modulate.</li>
+              <li><strong class="k">Validation</strong> is confirming the target actually matters in the disease, biologically, usually by experiment.</li>
+            </ul>
+
+            <h3 class="sub">A short history of target identification</h3>
+            <ul class="tight">
+              <li><strong class="k">Around 1550 BCE, Egypt:</strong> the Ebers Papyrus describes over 700 remedies for various ailments (Majno 1975). Disease already had specific causes and specific treatments.</li>
+              <li><strong class="k">Ancient Greece:</strong> Hippocrates and later Galen develop humoral theory, treating physiological imbalances as therapeutic targets (Porter 1999).</li>
+              <li><strong class="k">Renaissance:</strong> Andreas Vesalius advances anatomy, identifying organs and systems as therapeutic targets (O'Malley 1964).</li>
+              <li><strong class="k">Nineteenth century:</strong> Robert Koch and Louis Pasteur demonstrate that specific pathogens cause specific diseases, shifting target identification from systemic treatments to pathogen-specific interventions (Blevins and Bronze 2010).</li>
+              <li><strong class="k">Twentieth and early twenty-first centuries:</strong> the molecular biology revolution and the mapping of the human genome enable systematic identification of genetic targets (Collins et al. 2003), paving the way for precision medicine: targeting specific genes, proteins, and pathways involved in disease.</li>
+            </ul>
+
+            <h3 class="sub">Why target discovery is hard, and why it is expensive</h3>
+            <ul class="tight">
+              <li>Target discovery means identifying therapeutic targets, validating their biological importance, assessing safety, and developing molecules that can modulate them effectively.</li>
+              <li>Traditional methods rely heavily on experimental techniques and trial-and-error approaches, making the process time-intensive and resource-demanding. Depending on the disease area, it may take <strong class="k">up to a decade or longer</strong> and <strong class="k">billions of dollars</strong> to bring a new drug to market, with high attrition rates throughout the pipeline (DiMasi et al. 2016; Schlander et al. 2021; Sun et al. 2022).</li>
+              <li>Biological pathways and networks are highly intricate, often involving cross-talk among multiple pathways. That complexity makes it difficult to identify targets that are both efficacious and safe (Cava et al. 2018).</li>
+              <li>At the same time, genomics, proteomics, and other "omics" technologies generate vast amounts of data. The data hold valuable insights into the molecular mechanisms and regulation of healthy and disease states, but distilling actionable information from them is itself a major challenge.</li>
+            </ul>
+
+            <h3 class="sub">What AI actually does here</h3>
+            <ul class="tight">
+              <li>AI excels at analyzing multi-omics data, enabling the identification of novel drug targets and pathways (You et al. 2022; Pun et al. 2023a).</li>
+              <li>Predictive modeling with machine learning can assess the <strong class="k">druggability</strong> of targets and evaluate their potential efficacy and safety profiles (Badwan et al. 2023; Liu et al. 2024a).</li>
+              <li>NLP tools mine scientific literature and databases to uncover previously unrecognized relationships between genes, pathways, and diseases (Gonzalez et al. 2023; Chang et al. 2024; Rahit et al. 2024).</li>
+              <li>The models in play: machine learning and deep learning algorithms such as random forests, support vector machines, and deep neural networks, used to predict molecular interactions and identify novel targets (You et al. 2022; Patel et al. 2020; Xu et al. 2021). Knowledge graphs powered by AI link genes, proteins, diseases, and drugs to reveal intricate associations and pathways (Ye et al. 2021).</li>
+            </ul>
+            <div class="note">
+              <span class="nt">Practical gotcha, stated by the chapter itself</span>
+              <p>Successful integration of AI into target discovery requires interdisciplinary collaboration. Computer scientists, biologists, chemists, and clinicians have to guide the models together, so that predictions are biologically relevant and practically applicable. A model that is statistically clever but biologically meaningless is useless here.</p>
+            </div>
+
+            <p><strong class="k">Figure 1 (p. 76), AI at each step, and its advantage over traditional methods:</strong></p>
+            <ul class="tight">
+              <li><strong class="k">Target identification:</strong> regression, classification, and graph-walk models improve accuracy and find hidden gene-disease patterns that non-AI methods miss.</li>
+              <li><strong class="k">Pathway identification:</strong> knowledge graphs and neural networks infer indirect gene-disease relationships through convergent pathways, with better accuracy because they use the structure (for example the topological structure) and non-linear relationships inside each pathway.</li>
+              <li><strong class="k">Target assessment:</strong> AI predicts druggability and side effects of modulating a target, which helps the go/no-go decision and reduces off-target effects.</li>
+              <li><strong class="k">Target validation:</strong> AI-driven robotics labs and reinforcement learning automate experimental validation, which reduces human error, improves reproducibility, and optimizes experimental conditions.</li>
+              <li><strong class="k">Indication expansion:</strong> transfer learning predicts new gene-disease associations from shared molecular patterns across diseases; phenotypic screening finds phenotypes associated with a gene; unsupervised clustering finds patient clusters linked to particular phenotypes, pointing toward stratified indications.</li>
+            </ul>
+          </section>
+          <!-- ================= SECTION 2 ================= -->
+          <section class="ch" id="c3s2">
+            <div class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">Target and pathway identification</h2></div>
+
+            <p>Before AI, target hunting was mostly genetics plus bench experiments: find a mutated gene, knock it out in a mouse, see what happens. That works, but only for the most obvious targets. AI flips the order: it reads enormous datasets first, finds hidden gene-disease relationships a human would never spot, and only then sends the shortlist to the bench.</p>
+
+            <h3 class="sub">What genetics alone already achieved, and where it stops</h3>
+            <ul class="tight">
+              <li>Starting in the 1980s, genomic technologies, human genetics, and gene perturbation experiments in cellular and animal models began to play an increasingly large role in target identification.</li>
+              <li>The classic wins: <strong class="k">mutated BRAF for melanoma</strong> (Davies et al. 2002), <strong class="k">HER2 for breast cancer</strong> (Slamon et al. 1987), and <strong class="k">PCSK9 for cardiovascular diseases</strong> (Sabatine 2019). These are major drivers of disease in a substantial proportion of affected patients.</li>
+              <li>Gene expression profiling of tissues, cultured cells, and blood from patients with rheumatoid arthritis (RA) identified genes and pathways differentially regulated between RA and healthy controls, between RA subtypes, and between RA and other diseases (Burska et al. 2014).</li>
+              <li>Comparing gene expression and DNA methylation profiles of lung tissues from patients with idiopathic pulmonary fibrosis (IPF) against healthy donors identified disease-associated methylation-gene expression relationships (Yang et al. 2014).</li>
+              <li>These data-driven findings were usually followed by experimental validation in vitro or in vivo, with traditional techniques such as gene knockouts and RNA interference in cell cultures or animal models, to confirm the target's contribution to disease initiation or progression.</li>
+            </ul>
+            <p><strong class="k">The limits of that approach:</strong></p>
+            <ul class="tight">
+              <li>Experiments are constrained by scale: you can only test so many genes.</li>
+              <li>A complete gene knockout may fail to mimic the complexity of gene network dysfunction in human disease. Knocking a gene out entirely is not the same as the partial, networked dysregulation a patient actually has.</li>
+              <li>Only targets causing the most phenotypically obvious or statistically significant changes were tested further, which limits discovery of targets that cause subtle changes yet play important roles in disease.</li>
+              <li><strong class="k">The long-tail problem in cancer:</strong> categorizing cancer mutations into pathogenic drivers and benign passenger mutations matters for finding actionable targets, but the "long-tail" nature of rare or private oncogenic mutations, which outnumber the few common driver mutations, makes this challenging. AI algorithms have been developed to tease out this distinction, to confidently identify clinically relevant mutations and thus personalized treatment targets (Wang et al. 2020).</li>
+            </ul>
+
+            <h3 class="sub numbered"><span class="subn">2.1</span>Target identification: the three families of models</h3>
+            <p>AI algorithms perform exceptionally well at analyzing multi-omics datasets by exploring and integrating genomics, transcriptomics, epigenetics, proteomics, and metabolomics to uncover novel targets (Pun et al. 2022a, 2023a; Kamya et al. 2024; Liu et al. 2024b). The chapter organizes them into three families: supervised learning, unsupervised learning, and text-based models (heterogeneous graphs and NLP). A fourth part, §2.1.4 below, covers how to measure whether any of these models are actually any good.</p>
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th>Family</th><th>What it needs</th><th>What it is good for</th><th>Chapter examples</th></tr></thead>
+                <tbody>
+                  <tr><td>Supervised learning</td><td data-label="Needs">Labeled data: features paired with known outcomes</td><td data-label="Good for">Prioritizing targets, classifying disease genes, predicting drug-target interactions</td><td data-label="Examples">BANDIT, LASSO/ridge regression, SVM</td></tr>
+                  <tr><td>Unsupervised learning</td><td data-label="Needs">Unlabeled data: no outcomes given</td><td data-label="Good for">Finding hidden structure, patient subgroups, latent patterns</td><td data-label="Examples">PCA, UMAP, t-SNE, K-means, matrix factorization</td></tr>
+                  <tr><td>Text-based models</td><td data-label="Needs">Literature and databases as text or graphs</td><td data-label="Good for">Extracting relationships humans never wrote down explicitly</td><td data-label="Examples">Heterogeneous graph walks, HGTDR, NLP, BioBERT, BioGPT, TxGemma</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub numbered"><span class="subn">2.1.1</span>Supervised learning</h3>
+            <p><strong class="k">The setup.</strong> Supervised learning uses labeled datasets, where input features (for example gene expression levels, protein interactions, or genetic variants) are paired with corresponding "labels" (for example disease states or therapeutic outcomes). The model learns the mapping from features to labels on the training data, and then predicts labels for new, unlabeled data. In target discovery that means tasks such as prioritizing potential drug targets, classifying genes associated with specific diseases, or predicting drug-target interactions.</p>
+            <p><strong class="k">Worked example: BANDIT.</strong> A supervised Bayesian machine learning approach, BANDIT, was developed by Madhukar et al. It combined multiple data types, drug efficacy, drug response, drug structure, and known targets, to predict drug-target interactions (Madhukar et al. 2019). The point of the example: a Bayesian model does not just output a yes/no answer, it outputs a probability, and it can combine evidence from very different data types in one principled calculation.</p>
+
+            <p><strong class="k">Regression-based models.</strong> Regression predicts a continuous numerical outcome by finding relationships between input features and a target variable.</p>
+            <ul class="tight">
+              <li>Linear regression can analyze high-throughput omics data, identifying genes or proteins that are differentially expressed or abundant in disease compared with healthy controls, for target prioritization (Zhi et al. 2011; Tang et al. 2017; Pun et al. 2023b). Intuition: fit a line (or hyperplane) through the data; genes whose expression tracks the disease label get large coefficients.</li>
+              <li>Other regression methods: decision trees, neural networks, and partial least squares regression (Vamathevan et al. 2019), all implemented in discovering actionable targets and biomarkers of disease progression (Costa et al. 2010; Kc et al. 2022).</li>
+            </ul>
+
+            <p><strong class="k">Penalized regression: LASSO and ridge.</strong> These add a "regularization term" to the model, which lets it identify the features most associated with disease phenotypes while handling the noise and multi-collinearity in high-dimensional data (Park and Hastie 2008; Won et al. 2015; Liu et al. 2020).</p>
+            <p><em>The math, unpacked.</em> Ordinary regression minimizes the prediction error, usually the sum of squared residuals. Penalized regression minimizes error <strong>plus</strong> a penalty on the size of the coefficients. Ridge regression adds an L2 penalty, the sum of the squared coefficients, λΣβ². LASSO adds an L1 penalty, the sum of the absolute values, λΣ|β|. The tuning parameter λ controls how hard the penalty bites.</p>
+            <div class="formula">ridge: minimize error + λ Σ β² &nbsp;&nbsp;·&nbsp;&nbsp; LASSO: minimize error + λ Σ |β|</div>
+            <p><em>Why this matters for omics.</em> In omics data you typically have far more features (tens of thousands of genes) than samples (tens or hundreds of patients). Ordinary regression overfits wildly in that regime, and many genes are correlated with each other (multi-collinearity), so their individual coefficients become unstable. The penalty shrinks coefficients toward zero, which stabilizes them.</p>
+            <p><em>LASSO vs ridge, the key difference.</em> The L1 penalty has a geometric property that pushes many coefficients to exactly zero, so LASSO does automatic feature selection: it returns a short list of genes. Ridge shrinks all coefficients but keeps them all nonzero, so it is better when you believe many small effects add up. In practice, that is why LASSO is popular for "which few genes matter most" questions.</p>
+
+            <p><strong class="k">Classification: the support vector machine (SVM).</strong> An SVM identifies the optimal hyperplane (the line, or in higher dimensions the flat surface, that best separates two groups of data points) in the training data. The trained model is then applied to new data points to classify which group they belong to.</p>
+            <p><em>The math, unpacked.</em> Picture two clouds of points, healthy and diseased samples, in a space where each axis is a gene's expression level. Many lines could separate the two clouds. The SVM picks the one that maximizes the <strong class="k">margin</strong>, the distance from the line to the nearest point on either side. Those nearest points are the "support vectors": they alone determine where the line goes, which is why the method is robust and memory-efficient. Points far from the boundary do not matter. When the clouds are not separable by a straight line, a <strong class="k">kernel</strong> implicitly maps the data into a higher-dimensional space where a flat separation becomes possible, without ever computing the mapping explicitly.</p>
+            <p><em>Applications named in the chapter:</em> predicting biomarkers, drug targets, and studying disease mechanisms in cancers (Jeon et al. 2014; Huang et al. 2018), Parkinson's disease (Moradi et al. 2022), and aging (Mamoshina et al. 2018).</p>
+            <h3 class="sub numbered"><span class="subn">2.1.2</span>Unsupervised learning</h3>
+            <p><strong class="k">The setup.</strong> Unsupervised learning trains on data without labeled outcomes or predefined categories. The goal is to identify underlying patterns, structures, or relationships within the data. It is the exploratory tool: use it when you do not yet know what groups or patterns exist. Common techniques: dimensionality reduction (for example principal component analysis, PCA), clustering (for example K-means), and matrix factorization.</p>
+
+            <p><strong class="k">Dimensionality reduction and clustering.</strong> High-dimensional biological data (gene expression profiles, protein interactions, chemical structures) contain a huge number of features, making meaningful patterns hard to see. Dimensionality reduction techniques such as PCA, UMAP, and t-SNE simplify these datasets by representing high-dimensional data, such as RNA-sequencing transcriptome profiles, as a function of fewer new variables that try to capture the most relevant relationships between data points (Jolliffe and Cadima 2016; Kobak and Berens 2019; McInnes et al. 2018).</p>
+            <p><em>PCA, the math in one paragraph.</em> PCA finds new axes (principal components) that are linear combinations of the original features, ordered by how much variance in the data they capture. The first component is the direction along which the data varies most; the second is the direction of most remaining variance, perpendicular to the first; and so on. Each component is an eigenvector of the data's covariance matrix, and its eigenvalue tells you how much variance it explains. In practice you keep the first few components and throw the rest away. Why it works for omics: gene expression is highly correlated (genes in the same pathway move together), so most of the real signal lives in a low-dimensional subspace, and the rest is mostly noise.</p>
+            <p><em>t-SNE and UMAP, and how they differ from PCA.</em> Both are non-linear: instead of preserving global variance, they try to preserve <strong class="k">local neighborhoods</strong>, keeping points that were close in high dimensions close in the 2D plot, while pushing apart points that were far away. That makes them much better at revealing clusters and cell types, which is why they dominate single-cell analysis. The trade-off: distances between clusters in a t-SNE or UMAP plot are not meaningful in the way PCA distances are, and the results depend on tuning parameters (perplexity for t-SNE, number of neighbors for UMAP). A cluster that looks far away in UMAP is not necessarily biologically far away.</p>
+            <p>Clustering segments data points into distinct clusters. K-means requires a predefined number of clusters (Steinley 2006); hierarchical clustering builds a tree-like structure (a dendrogram) based on similarity between data points (Nielsen 2016).</p>
+            <p><em>K-means, the math in one paragraph.</em> Pick k, place k centers, assign every point to its nearest center, then move each center to the mean of its assigned points, and repeat until nothing moves. The objective being minimized is the within-cluster sum of squared distances to the center. Two things to remember: you must choose k in advance (too few merges real groups, too many splits them), and the result depends on the starting positions, so it is usually run several times and the best run kept.</p>
+            <p><em>The curse of dimensionality.</em> Clustering may be performed after dimensionality reduction to overcome the "curse of dimensionality" for high-dimensional datasets where the features outnumber the samples (Domingos 2012). The curse, in plain words: in very high dimensions, all points end up roughly the same distance from each other, so "nearest" stops meaning anything. Reducing dimensions first restores the notion of similarity.</p>
+            <p><strong class="k">Worked example: Alzheimer's subgroups.</strong> Prakash et al. identified distinct clinical subgroups in patients with Alzheimer's disease by performing dimensionality reduction using t-SNE, followed by K-means clustering (Prakash et al. 2021), identifying four subgroups correlating with disease severity and potential association with prescribed drugs or supplements. Specifically, antidepressants were more commonly taken by a subgroup of patients with the most severe disease than other subgroups, although interpreting that association was difficult given the complex relationships between neurodegenerative disorders and the lack of comprehensive clinical data.</p>
+            <p><strong class="k">Single-cell RNA sequencing.</strong> The same combination is widely used in single-cell RNA sequencing data, where it can highlight distinct clusters of cell types based on their transcriptomic signature (Satija et al. 2015; Zhang et al. 2023), which may identify pathogenic processes specific to key subpopulations and targetable pathways obscured by bulk profiling methods (Van de Sande et al. 2023). Intuition: bulk RNA sequencing averages all cells in a tissue, so a signal from a rare but crucial cell type gets drowned out. Clustering single cells first lets you see it.</p>
+
+            <p><strong class="k">Matrix factorization.</strong> Matrix factorization is a decomposition-based technique used to uncover hidden patterns in large-scale biological datasets. Unlike dimensionality reduction, which mainly reduces the number of features while preserving key information, matrix factorization decomposes a large data matrix, such as a drug-target interaction matrix or a gene expression matrix, into smaller matrices that capture latent features and relationships (Stein-O'Brien et al. 2018). It helps reveal biological properties, facilitating the identification of new therapeutic targets and off-target effects (Kamya et al. 2024; Pun et al. 2023b; Cobanoglu et al. 2013; Liu and Tsoumakas 2021; Ren et al. 2025).</p>
+            <p><em>The math, unpacked.</em> Take a matrix X, rows are drugs, columns are proteins, values are interaction strengths (mostly missing: most drug-protein pairs were never tested). Matrix factorization approximates X as the product of two smaller matrices, X ≈ W × H, where W is a drug-feature matrix (each drug gets a short vector of latent features) and H is a target-protein feature matrix (each protein gets a short vector of latent features). Multiplying W and H back together reconstructs the known entries and, crucially, fills in the missing ones with predictions. The latent features are not named in advance: the algorithm discovers them, and they often turn out to correspond to something real, like a chemical scaffold on the drug side or a binding-pocket family on the protein side.</p>
+            <div class="formula">X ≈ W × H &nbsp;&nbsp;(drugs × proteins ≈ drug features × protein features)</div>
+            <p><em>The worked example from the chapter.</em> If Drug A interacts with proteins similar to those targeted by Drug B, matrix factorization can infer that Drug A might also interact with a protein previously unlinked to it but that interacts with Drug B, revealing potential new drug-target interactions for further investigation.</p>
+            <p><strong class="k">Application: Ceddia et al.</strong> A matrix factorization-based framework to predict drug repurposing candidates, integrating publicly available drug, protein, and pathway databases, uncovered previously unknown therapeutic classes and potential disease targets, increasing the total number of predicted protein targets nearly threefold (Ceddia et al. 2020). Matrix factorization is particularly valuable in high-dimensional datasets, where reducing complexity while preserving critical biological insights lets researchers gain a deeper understanding of drug efficacy, safety, and potential applications (Fukuto et al. 2021).</p>
+
+            <h3 class="sub numbered"><span class="subn">2.1.3</span>Text-based models</h3>
+            <p><strong class="k">Heterogeneous graphs.</strong> Heterogeneous graph algorithms are increasingly used to explore complex relationships between drugs, proteins, and diseases within a biological network (Zhao et al. 2022; Chen et al. 2018; Jiang et al. 2022; Wang et al. 2013; Thafar et al. 2020).</p>
+            <ul class="tight">
+              <li><em>How it works.</em> A heterogeneous graph contains different types of entities (drugs, genes, diseases, proteins) as nodes, and different types of relationships as edges. A graph walk algorithm "walks" through nodes and edges, following the connections, and the walk statistics capture connectivity patterns and similarities between entities. The graph is constructed by an algorithm pretrained on published drug-gene, drug-disease, and gene-disease datasets (Chen et al. 2018). Nodes most relevant to a given disease get prioritized.</li>
+              <li><em>Node embeddings, the key idea.</em> A walk produces sequences of nodes, much like sentences produce sequences of words. Just as word embeddings are learned from word co-occurrence in sentences, <strong class="k">node embeddings</strong> are learned from node co-occurrence in walks: nodes that appear in similar walk contexts get similar vectors. Those embeddings can then be used for downstream tasks, such as clustering similar drug candidates or predicting novel drug-target relationships.</li>
+              <li><em>Why walks beat simple lookups.</em> A direct lookup only finds relationships already written down. A walk can traverse drug → gene → disease → another gene → another drug, chaining indirect evidence, which is exactly how hidden associations (a potential drug-target interaction or a biomarker) get uncovered.</li>
+              <li><strong class="k">Application: HGTDR.</strong> Gharizadeh et al. (2024) built a three-step heterogeneous graph-based approach, HGTDR, which predicted drug repurposing candidates as well as drug-target and disease-target relationships.</li>
+            </ul>
+
+            <p><strong class="k">Natural language processing (NLP).</strong> NLP tools mine vast amounts of scientific literature and databases (Pun et al. 2023a). They extract text-based information about gene-disease associations, protein interactions, and pathway functions to infer relationships that may not be explicitly detailed within individual text sources, letting researchers identify previously unrecognized targets.</p>
+            <ul class="tight">
+              <li><strong class="k">PWAS (publication-wide association study).</strong> An NLP-based system developed by Narganes-Carlón et al. that can process thousands of research articles to generate hypotheses about the roles of genes in specific diseases, significantly accelerating hypothesis generation and target discovery (Narganes-Carlon et al. 2023).</li>
+              <li>NLP can also estimate the <strong class="k">novelty</strong> of a target based on its associated number of scientific publications, grants, patents, and so on (Pun et al. 2023a; Long et al. 2024). Few publications can mean an underexplored target, which is either an opportunity or a warning sign.</li>
+              <li><strong class="k">BioBERT</strong> was trained on articles available on PubMed and PubMed Central (Lee et al. 2020). It is focused on understanding and interpreting biomedical text, effective for extracting information about diseases, genes, proteins, drugs, and clinical procedures (Aldahdooh et al. 2022).</li>
+              <li><strong class="k">BioGPT</strong> (Luo et al. 2022) is positioned for generating text for applications such as medical research writing, document preparation, and target discovery, by learning disease-gene relationships from publications and research grant texts (Zagirova et al. 2023).</li>
+              <li><strong class="k">TxGemma</strong>, an open-source LLM developed by Google DeepMind, aims to enhance the efficiency of therapeutic development by leveraging advanced language modeling techniques (Azizi 2025). It is specifically trained to understand and predict the properties of therapeutic entities throughout the entire discovery process, from identifying promising targets to aiding in the prediction of clinical trial outcomes, offering the potential to accelerate the pipeline and reduce both time and costs.</li>
+            </ul>
+            <h3 class="sub numbered"><span class="subn">2.1.4</span>Assessing the performance of AI models</h3>
+            <p><strong class="k">Why this part exists.</strong> A model that outputs targets is only useful if you can tell good predictions from bad ones, and if you can explain why it predicted what it did. The chapter lists six measures: precision, recall, F1 score, Cohen's kappa, SHAP, and area under the receiver operating characteristic curve (AUC-ROC) (Urban et al. 2023; Rainio et al. 2024). Their usefulness depends on the goal of the task.</p>
+            <div class="margin-note">
+              <span class="nt">One thing to notice</span>
+              <p>SHAP is not actually a performance metric like the others, it is an explainability tool. That is flagged again in the Accuracy flags at the end of these notes.</p>
+            </div>
+            <p><strong class="k">The four numbers that describe a classifier.</strong> Every prediction falls into one of four buckets. TP (true positive): the model says yes, and the truth is yes. FP (false positive): the model says yes, but the truth is no. FN (false negative): the model says no, but the truth is yes. TN (true negative): the model says no, and the truth is no. Everything below is arithmetic on these four counts.</p>
+
+            <p><strong class="k">Precision.</strong> Precision measures the proportion of true-positive predictions among all positive predictions. It answers: "of everything the model flagged, how much was real?" It ensures the predicted targets are likely to be biologically relevant (Hicks et al. 2022). It is particularly important when the cost of a false positive is high. The chapter's example: a diagnostic test for a specific cancer type with low precision may lead to unnecessary stress, tests, or treatments.</p>
+            <div class="formula">Precision = TP / (TP + FP)</div>
+            <p><strong class="k">Recall (sensitivity).</strong> Recall assesses the proportion of true positives correctly identified out of all actual positives. It answers: "of everything real, how much did the model find?" It ensures models are sensitive enough to detect meaningful targets (Hicks et al. 2022). High recall is critical when a missed true positive has severe consequences. The chapter's example: missing a true detection of a rare disease may delay treatment.</p>
+            <div class="formula">Recall = TP / (TP + FN)</div>
+            <p><strong class="k">The precision-recall trade-off, with a toy example.</strong> A model that flags everything has perfect recall (it misses nothing) but terrible precision (most flags are false). A model that flags only the one case it is most sure about has perfect precision but terrible recall. In target discovery, being too loose wastes years of lab work on false targets, and being too strict means missing the real target entirely. <em>Illustrative toy example (not chapter data):</em> suppose 100 genes are truly disease-associated out of 1,000 tested. A model flags 80 genes, of which 60 are truly associated. Then TP = 60, FP = 20, FN = 40. Precision = 60/80 = 0.75, recall = 60/100 = 0.60. The model is right three quarters of the time when it speaks, but it misses 40% of the real targets.</p>
+
+            <p><strong class="k">F1 score.</strong> In most cases a balance between precision and recall is desired, and the F1 score reflects that. It is a single metric combining the two, and it is the <strong class="k">harmonic mean</strong> of precision and recall. Why the harmonic mean rather than the ordinary average? Because the harmonic mean punishes imbalance: if either precision or recall is near zero, the F1 score collapses toward zero too, while an ordinary average would hide the failure. It is particularly useful when the dataset is imbalanced and both precision and recall matter (Hicks et al. 2022). In the toy example above, F1 = 2 × (0.75 × 0.60) / (0.75 + 0.60) = 0.67. However, if the classes are extremely imbalanced and one threshold matters more (for example recall for detecting rare diseases), alternative metrics like AUC-ROC or simply recall should be used.</p>
+            <div class="formula">F1 = 2 × (Precision × Recall) / (Precision + Recall)</div>
+
+            <p><strong class="k">Cohen's kappa (κ).</strong> Kappa is a statistical measure of inter-rater agreement or classification reliability, commonly used for nominal (non-ordered categorical) outcomes, comparing a model's predictions to the true labels beyond random chance (McHugh 2012).</p>
+            <p><em>The math, unpacked.</em> Let p<sub>o</sub> be the observed agreement, the fraction of cases where prediction and truth agree. Let p<sub>e</sub> be the agreement you would expect by chance alone, computed from the base rates of each class. Then κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>). The numerator is the agreement above chance; the denominator is the maximum possible agreement above chance. So kappa is the fraction of the achievable above-chance agreement that the model actually captured.</p>
+            <div class="formula">κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)</div>
+            <p><em>Reading the number.</em> If agreement is high, κ is close to 1. If there is no agreement beyond what chance would give, κ is close to 0. <em>Illustrative toy example (not chapter data):</em> a model agrees with the truth on 85% of cases (p<sub>o</sub> = 0.85), but the classes are so skewed that chance alone would agree 70% of the time (p<sub>e</sub> = 0.70). Then κ = (0.85 − 0.70) / (1 − 0.70) = 0.50. The raw 85% looks impressive; kappa reveals the model is only halfway between chance and perfect. That correction is exactly why kappa matters in drug discovery, where most genes are negatives and a lazy model can look accurate by saying "no" to everything.</p>
+
+            <p><strong class="k">SHAP (SHapley Additive exPlanations).</strong> SHAP is a model-agnostic explainability framework based on cooperative game theory. It assigns a contribution score (a SHAP value) to each feature for every prediction, indicating how much that feature contributed to the model's output (Rodriguez-Perez and Bajorath 2020). It is particularly useful for understanding feature importance by ranking contributions to predictions, explaining decisions during discovery, and improving transparency in complex "black-box" models like deep learning techniques.</p>
+            <p><em>The math, unpacked.</em> The Shapley value comes from game theory: imagine the features are players cooperating to produce a prediction (the payout). A feature's Shapley value is its average marginal contribution across <strong class="k">all possible orderings</strong> of the features. Concretely, take every subset of the other features, add this feature to the subset, measure how much the prediction changes, and average that change over all subsets, weighting each subset by how many orderings produce it. That average is the feature's fair share of the credit. With n features there are 2<sup>n</sup> subsets, so exact computation explodes quickly; in practice SHAP uses approximations (for example KernelSHAP or TreeSHAP) that exploit model structure.</p>
+            <p><em>Why it matters here.</em> In target discovery you do not just want a ranked list of genes, you want to know <em>why</em> the model ranked them that way. If the top gene is ranked highly because of a batch artifact in the expression data rather than biology, SHAP can reveal that, and you can fix the data instead of wasting a year in the lab.</p>
+
+            <p><strong class="k">AUC-ROC.</strong> The AUC-ROC measures the ability of the model to distinguish between classes, providing a comprehensive overview of predictive performance (Corbacioglu and Aksel 2023).</p>
+            <p><em>The math, unpacked.</em> The ROC curve is built by sweeping the decision threshold from strict to lax and plotting, at each threshold, the true positive rate (equivalent to recall or sensitivity) on the vertical axis against the false positive rate (equivalent to 1 − specificity) on the horizontal axis. A perfect model jumps straight to the top-left corner. The <strong class="k">AUC</strong> is the area under that curve. An AUC of 0.5 indicates classification no different from random chance (like flipping a coin), while an AUC of 1 indicates perfect discrimination. There is also a neat probabilistic reading: the AUC equals the probability that a randomly chosen positive case gets a higher score than a randomly chosen negative case.</p>
+            <p><em>The caveat the chapter stresses.</em> The variety of potential outcomes should be considered, for example by computing the 95% confidence intervals, to factor in the reliability of the predictive performance (Corbacioglu and Aksel 2023). A single AUC number without an interval can be misleading, especially on small test sets. Also worth knowing (general context, not a chapter claim): on heavily imbalanced data, AUC-ROC can look good while precision is poor, because the false positive rate is diluted by the huge number of true negatives. That is why the chapter pairs AUC-ROC with precision and recall rather than using it alone.</p>
+
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th>Metric</th><th>Formula</th><th>What it answers</th><th>When to use it</th></tr></thead>
+                <tbody>
+                  <tr><td>Precision</td><td data-label="Formula">TP / (TP + FP)</td><td data-label="Answers">Of the flagged targets, how many are real?</td><td data-label="Use">False positives are expensive</td></tr>
+                  <tr><td>Recall (sensitivity)</td><td data-label="Formula">TP / (TP + FN)</td><td data-label="Answers">Of the real targets, how many did we find?</td><td data-label="Use">Missing a target is dangerous</td></tr>
+                  <tr><td>F1 score</td><td data-label="Formula">2PR / (P + R)</td><td data-label="Answers">Single balanced number for both</td><td data-label="Use">Imbalanced data, both matter</td></tr>
+                  <tr><td>Cohen's kappa</td><td data-label="Formula">(p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)</td><td data-label="Answers">Agreement beyond chance</td><td data-label="Use">Categorical outcomes, skewed classes</td></tr>
+                  <tr><td>SHAP</td><td data-label="Formula">Average marginal contribution over all feature orderings</td><td data-label="Answers">Why did the model predict this?</td><td data-label="Use">Explaining black-box models</td></tr>
+                  <tr><td>AUC-ROC</td><td data-label="Formula">Area under TPR vs FPR curve</td><td data-label="Answers">How well does the model separate classes?</td><td data-label="Use">Threshold-free overall performance</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub numbered"><span class="subn">2.2</span>Pathway identification</h3>
+            <p>A single gene is rarely the whole story. Genes work in pathways, and a disease is usually a pathway gone wrong. So after shortlisting dysregulated genes or proteins, researchers run pathway enrichment analyses to find which pathways those features belong to. The better you understand the pathway, the more confident you are in the target, and the more you know about what else the drug might disturb.</p>
+            <p><strong class="k">Why pathway analysis is hard: Khatri et al. (2012).</strong> More than a decade ago, Khatri et al. described the challenges of pathway analyses, divided into two categories:</p>
+            <ul class="tight">
+              <li><strong class="k">Annotation challenges:</strong> incomplete or inaccurate annotations for the ever-growing number of identified genes and transcripts, and low-resolution annotations that ignore different functions or activities of a gene in different contexts, or between similar but different gene variants. A gene can do one thing in the liver and another in the brain, and the annotation may record only one of them.</li>
+              <li><strong class="k">Methodological challenges:</strong> dealing with the complexity and confounding factors inherent to biological systems, dynamic responses, and external stimuli that are important for describing pathway components and function, yet are difficult to fully model. Pathways are not static wiring diagrams; they change over time and with context.</li>
+            </ul>
+            <p>Emerging AI models aim to make pathway identification easier, to infer a better understanding of disease mechanisms, and thus to improve the success rate of drug target discovery.</p>
+
+            <p><strong class="k">Network-based approaches.</strong> Network-based approaches model entities such as genes, pathways, diseases, and drugs as nodes, and their interactions as edges, in complex networks built in a predefined manner (that is, the networks are built on existing knowledge). By analyzing these networks, researchers uncover disease-related associations. Approaches such as knowledge graphs (MacLean 2021), random walk algorithms (Gentili et al. 2022), and network propagation (Law et al. 2021) identify key nodes and edges that indicate biologically significant relationships.</p>
+            <p><em>Random walk, the math in one paragraph.</em> Imagine a walker on the network that starts at a disease node and at each step moves to a neighboring node with probability proportional to the edge weight. After many steps, nodes that are visited often are "close" to the disease in the network sense, even if no direct edge connects them. A <strong class="k">random walk with restart</strong> adds a small probability of teleporting back to the start at each step, which keeps the walk local instead of wandering off into the whole network. The final visit frequencies give a ranking of every node by its network proximity to the disease. Network propagation is the same idea run in a continuous form: signal diffuses from the seed nodes along the edges, like heat spreading through a metal plate.</p>
+            <p><em>Why networks work for pathways.</em> A disease gene rarely acts alone: its neighbors in the protein-protein interaction network are often in the same pathway, so signal from one dysregulated gene spreads to its pathway partners. That is how network methods find the pathway even when only a few of its members show up in the expression data.</p>
+
+            <p><strong class="k">Worked example: CARNIVAL.</strong> Liu et al. developed CARNIVAL to infer the causal signaling pathways in diseases (Liu et al. 2019). It works in three steps:</p>
+            <ol class="steps">
+              <li><span class="sn">1</span><span class="sb"><strong>Infer transcription factor activities</strong><span>Gene expression data are used to identify differentially expressed transcription factors (TFs) and to infer their activities. (A TF's own mRNA level is a poor proxy for its activity, so activity is inferred from the expression of the genes the TF regulates.)</span></span></li>
+              <li><span class="sn">2</span><span class="sb"><strong>Reconstruct context-specific pathways</strong><span>Combined with prior knowledge of signaling networks, CARNIVAL reconstructs context-specific pathways, generating hypotheses on the protein networks upstream of gene expression.</span></span></li>
+              <li><span class="sn">3</span><span class="sb"><strong>Work backwards to the cause</strong><span>The reconstruction predicts disease-associated signaling pathways that best explain the inferred TF activities through protein-protein interactions. In other words, it works backwards: from the observed downstream effects (which TFs are active), find the upstream signaling route that most plausibly caused them.</span></span></li>
+            </ol>
+
+            <p><strong class="k">Knowledge graphs.</strong> Knowledge graphs, constructed using AI-based text mining algorithms such as NLP, link genes, proteins, and pathways to diseases, providing a holistic view of the molecular landscape (Ye et al. 2021; Kamya et al. 2024; Chandak et al. 2023). Unlike traditional databases, knowledge graphs connect entities using edges (relationships) that describe how they interact. Relationships between biomedical entities are mapped into a graph structure, for example "Drug A inhibits Protein X". Graph-based AI models can then analyze these connections to uncover hidden relationships, for example drug-gene or gene-disease associations without directly observed and validated relationships reported in the literature. When inferred, they predict new drug-disease associations, identifying pathways that might be overlooked by traditional methods.</p>
+            <ul class="tight">
+              <li><strong class="k">RDBridge (Xing et al. 2023).</strong> A comprehensive knowledge graph constructed through extensive text mining on rare diseases, associated genes, metabolic pathways, potential drugs, and medical imaging data. RDBridge encompasses <strong class="k">more than 10,000 rare diseases</strong>, along with a combined number of <strong class="k">around 20,000</strong> disease-gene, disease-pathway, and drug-gene associations. The case study was amyotrophic lateral sclerosis (ALS), identifying ALS-related genes, potential drugs, and pathways.</li>
+              <li><strong class="k">PrimeKG (Chandak et al. 2023).</strong> A multimodal knowledge graph including <strong class="k">around 17,000 diseases</strong> with <strong class="k">more than four million relationships</strong> covering disease-related protein changes, biological pathways, drug actions, and more entities. It can be used to discover pathways associated with particular diseases or genes of interest.</li>
+            </ul>
+            <p><em>Why the numbers matter.</em> A graph with four million edges is far beyond what any human can reason about, but it is exactly the scale where graph algorithms shine: each new edge is another path for a walk or another constraint for an embedding, and the whole structure gets more informative as it grows.</p>
+
+            <p><strong class="k">Deep learning-based approaches: the trade-off.</strong> Network-based approaches are relatively simple, computationally efficient, and more interpretable in identifying disease-associated pathways. Their limitation: they are bounded by the pre-existing text-based data used to construct the networks (Khatri et al. 2012). If a relationship is not in the literature yet, it is not in the graph. Data-driven deep learning models can analyze large, noisy, and high-dimensional datasets and provide additional insights into predicting the pathways associated with disease. They can integrate multiple data sources to create comprehensive pathway models, used either to identify dysregulated signaling pathways in disease or to predict (reconstruct) pathways (Park et al. 2022; Shah et al. 2021).</p>
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th></th><th>Network-based (§2.2)</th><th>Deep learning-based (§2.2)</th></tr></thead>
+                <tbody>
+                  <tr><td>Built from</td><td data-label="Network-based">Existing knowledge (literature, databases)</td><td data-label="Deep learning">Raw data (omics, expression, multi-modal)</td></tr>
+                  <tr><td>Strengths</td><td data-label="Network-based">Simple, fast, interpretable</td><td data-label="Deep learning">Finds patterns absent from the literature; handles noisy, high-dimensional data</td></tr>
+                  <tr><td>Weaknesses</td><td data-label="Network-based">Cannot find what is not already known</td><td data-label="Deep learning">Less interpretable; needs large datasets</td></tr>
+                  <tr><td>Examples</td><td data-label="Network-based">Knowledge graphs, random walk, CARNIVAL, RDBridge, PrimeKG</td><td data-label="Deep learning">DeepHisCom, PathGNN</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong class="k">DeepHisCom (Park et al. 2022).</strong> A deep neural network-based pathway analysis method, capable of identifying disease-associated pathways across a variety of diseases using a variety of input data types. Applied to multi-omics data of two diseases, hepatocellular carcinoma and COVID-19, it successfully identified pathways both well known and recently suggested to play important roles in disease progression and severity. DeepHisCom outperformed previously reported pathway prediction methods by discovering pathways that were not identified by the other methods (the original hierarchical structured component model, Lee et al. 2016; GlobalTest, Goeman et al. 2004; and GlobalANCOVA, Hummel et al. 2008) but that were strongly implicated in the disease.</p>
+            <p><strong class="k">PathGNN (Liang et al. 2022).</strong> A graph neural network-based model that showed promising performance in predicting the survival of patients with different cancer types (lung, skin, kidney, and brain cancers) using gene expression data, with consideration of topological features in the pathways.</p>
+            <ul class="tight">
+              <li><em>How a graph neural network works.</em> A GNN treats each gene as a node in a pathway graph. At each layer, every node collects ("aggregates") information from its neighbors, updates its own representation, and passes it on. After a few layers, each node's representation encodes not just its own expression but the state of its neighborhood in the pathway. That is the key difference from a plain neural network, which would treat genes as an unstructured list and throw away the pathway topology.</li>
+              <li><em>Integrated gradients, the explainability piece.</em> The integrated gradients algorithm in PathGNN was used to identify key pathways associated with survival outcomes, with the literature supporting the findings. Integrated gradients works by interpolating the input from a baseline (for example all-zero expression) to the actual input in small steps, and accumulating the gradient of the output with respect to the input along that path. Features whose change moves the prediction most get the highest attribution. It answers "which genes, and therefore which pathways, actually drove this survival prediction" rather than leaving the GNN as a black box.</li>
+            </ul>
+          </section>
+          <!-- ================= SECTION 3 ================= -->
+          <section class="ch" id="c3s3">
+            <div class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">Target assessment and validation</h2></div>
+
+            <p>Finding a candidate target is only the start. Before spending millions on experiments and trials, you need to answer two questions: can any drug actually modulate this target, and will modulating it hurt the patient? That is assessment. Then you need proof the target matters in the disease, which is validation, and AI is now automating the experiments themselves.</p>
+            <p>Assessment is critical to ensure the druggability and safety of a target before advancing to experimental validation and clinical trials. <strong class="k">Druggability</strong> refers to the likelihood that a target can be modulated by small molecules, biologics, or other therapeutic modalities, while <strong class="k">safety assessment</strong> involves predicting potential off-target effects, toxicity, and the impact of modulating the target on broader biological pathways.</p>
+
+            <h3 class="sub numbered"><span class="subn">3.1</span>Druggability assessment</h3>
+            <p><strong class="k">What "druggable" means.</strong> Evaluating whether a biological target can be effectively modulated (for example activated or inhibited) by a therapeutic agent lets researchers prioritize targets with high therapeutic potential. For small-molecule therapeutics, druggability is often tied to <strong class="k">ligandability</strong>, the existence of accessible, well-characterized pockets on a target's surface where small drug-like molecules can bind.</p>
+            <ul class="tight">
+              <li>A pocket is <strong class="k">accessible</strong> if it is solvent-exposed and topologically favorable for ligand entry, meaning it is not deeply buried or sterically hindered.</li>
+              <li>A pocket is <strong class="k">well-characterized</strong> if its physicochemical properties, structural features, and dynamic behavior are well understood, facilitating reliable predictions of ligand binding.</li>
+            </ul>
+            <p><strong class="k">Key parameters that determine druggability:</strong></p>
+            <ul class="tight">
+              <li><strong class="k">Pocket volume and depth.</strong> Druggable pockets are typically <strong class="k">larger than 500 Å³</strong>, providing sufficient space for ligand interactions (Drew and Janes 2020; Volkamer et al. 2012). Intuition: a drug-like molecule needs room to sit. A shallow dimple cannot hold it; a deep, roomy pocket can.</li>
+              <li><strong class="k">Hydrophobicity and lipophilicity.</strong> These enhance binding affinity, as many bioavailable drugs exploit hydrophobic interactions (Lou and Martin 2021). Water avoids greasy surfaces, so a hydrophobic drug and a hydrophobic pocket are pushed together by the surrounding water. That is a strong, if non-specific, glue.</li>
+              <li><strong class="k">Polarity and hydrogen bonding capacity.</strong> While hydrophobic pockets are often highly druggable, an optimal balance of hydrogen bond donors and acceptors ensures strong and specific interactions (Patil et al. 2010). Hydrophobic contacts give affinity; hydrogen bonds give specificity, because they only form at the right distance and angle. A pocket that is all grease binds many things weakly specifically; a pocket with well-placed donors and acceptors binds one thing tightly.</li>
+              <li><strong class="k">Pocket flexibility.</strong> Some targets undergo induced fit or allosteric changes upon ligand binding (Stank et al. 2016). A pocket is not a rigid keyhole: it can reshape itself around a ligand, or a ligand binding elsewhere (an allosteric site) can change the pocket's shape from a distance. Models that treat proteins as frozen statues miss this.</li>
+            </ul>
+            <p>Understanding a target's three-dimensional structure and its ligandability is crucial for prioritizing potential targets and informing structure-based drug design (Cheng et al. 2007).</p>
+            <p><strong class="k">Druggability is not only about small molecules.</strong> Various therapeutic modalities, such as antibody-based therapies (Lu et al. 2020), targeted degraders (Bekes et al. 2022), and gene and cell therapies (Sayed et al. 2022; Sterner and Sterner 2021), have broadened the spectrum of targets that can be considered druggable. A protein with no pocket at all can still be targeted by an antibody that binds its surface, or by a degrader that tags it for destruction, or by a therapy that edits its gene. So "undruggable" increasingly means "undruggable by a small molecule", not "untouchable".</p>
+            <p><strong class="k">AI tools for druggability.</strong> Deep learning techniques, such as convolutional neural networks, have been employed to detect drug-binding pockets from protein structures or protein-ligand interactions (Torrisi et al. 2020; Torng and Altman 2019). The idea: treat a protein structure as a 3D image (a voxel grid), and train a CNN to segment the voxels that belong to a binding pocket, the same way a medical imaging CNN segments a tumor. Tools like AlphaFold allow accurate predictions of protein structures and their potential binding sites, even for previously uncharacterized targets (Jumper et al. 2021). That matters because you cannot assess a pocket you cannot see, and for most human proteins there was no experimental structure until AlphaFold.</p>
+
+            <h3 class="sub numbered"><span class="subn">3.1.2</span>Safety assessment</h3>
+            <p><strong class="k">The problem.</strong> To reduce the risks of modulating a proposed target, safety assessment is essential. Most drugs are associated with side effects, although they vary in severity. The primary focus of safety profile predictions is typically on identifying the drug compound's interactions with biomolecules other than its intended targets. That may uncover potential <strong class="k">off-target effects</strong> where the drug binds to unintended targets, leading to undesirable perturbations on other biological pathways (Fukuzaki et al. 2009). However, tools are being developed to predict the potential effects of modulating both the target and off-target proteins (Brennan 2017).</p>
+            <p><strong class="k">Worked example: PathFX.</strong> Wilson et al. developed PathFX, a pathway-based model to predict drug effects from protein-protein interaction networks (Wilson et al. 2018). By combining gene expression data with PathFX, the same research group constructed networks that link proteins, pathways, drugs, and side effects (Alidoost and Wilson 2024). The logic, step by step:</p>
+            <ol class="steps">
+              <li><span class="sn">1</span><span class="sb"><strong>Start from the known targets</strong><span>Start with the proteins a drug is known to bind (its direct targets) and place them in a protein-protein interaction network.</span></span></li>
+              <li><span class="sn">2</span><span class="sb"><strong>Look at the neighbors</strong><span>Look at the proteins sitting next to those targets in the network, proteins with no known interaction with the drug. These neighbors are in the same pathways, so they are likely to feel the perturbation.</span></span></li>
+              <li><span class="sn">3</span><span class="sb"><strong>Attach phenotypes</strong><span>Associate those nearby non-drug-binding proteins with potential phenotypes, forming a larger network.</span></span></li>
+              <li><span class="sn">4</span><span class="sb"><strong>Read off the prediction</strong><span>The result is an estimate of which pathways the drug perturbs and which side effects might follow, for a proposed target protein.</span></span></li>
+            </ol>
+            <p><em>Why this works.</em> Side effects are rarely random: a drug that perturbs a pathway tends to produce the phenotypes that pathway controls. Mapping the neighborhood turns "this drug might have side effects" into "this drug is likely to perturb these specific pathways and produce these specific phenotypes", which is a testable prediction.</p>
+
+            <h3 class="sub numbered"><span class="subn">3.2</span>Target validation</h3>
+            <p><strong class="k">Multi-omics consistency.</strong> Combining genomic, transcriptomic, proteomic, and metabolomic information, AI models identify targets that consistently influence disease pathways at multiple molecular levels (Perakakis et al. 2018), especially for oncology-related studies (Biswas and Chakrabarti 2020; Reel et al. 2021), ensuring that validated targets have a higher likelihood of success in therapeutic applications. Intuition: a target that shows up as dysregulated in DNA, RNA, and protein data at the same time is much less likely to be a measurement artifact in one dataset than a target that appears in only one layer.</p>
+            <p><strong class="k">NLP for validation.</strong> NLP approaches may also play a role in target validation by mining scientific literature to uncover evidence supporting or refuting a target's relevance. NLP tools can extract and summarize results from thousands of articles and combine literature-based findings with data-driven findings, providing researchers with a consolidated view of existing data (Doan et al. 2014). Multiple studies have illustrated the use of NLP tools in constructing drug-gene, drug-disease, or gene-disease relationships, such as knowledge graphs as discussed in §2.2 (Ye et al. 2021; Kamya et al. 2024; Chandak et al. 2023). Additionally, NLP can be applied to quantify the levels of novelty, confidence, and commercial tractability, which aids decision-making for the proposed target (Long et al. 2024).</p>
+
+            <p><strong class="k">AI-driven robotics labs: automating the wet lab itself.</strong></p>
+            <ul class="tight">
+              <li>Beyond purely in silico prediction of targets, in vitro experimental validation in the complex biological context of the cell remains the gold standard for validating any potential disease-modulating effects, and AI-driven robotics labs are playing an increasingly vital role in automating experimental validation (Schneider 2018).</li>
+              <li>These labs, equipped with robotic systems and ML algorithms, can perform high-throughput experiments with minimal human intervention. Robotics systems can conduct gene editing experiments using CRISPR-Cas9 to automate genome editing in human cell line models (Niessing et al. 2024; Takahashi et al. 2024). These systems are not only faster than traditional methods but also ensure consistency across repeated experiments by reducing technical variations introduced by humans. AI algorithms can then analyze the outcomes, identifying subtle trends and relationships in the data that might otherwise go unnoticed.</li>
+              <li>Automation reduces human error, increases reproducibility, and accelerates the pace of validation, allowing researchers to validate numerous targets simultaneously.</li>
+            </ul>
+            <p><strong class="k">Worked example: TNIK and senescence (Tang et al. 2025).</strong> Tang et al. leveraged a fully automated robotics laboratory to investigate the impact of inhibiting Traf2- and Nck-interacting kinase (TNIK) on cellular senescence, a key hallmark of aging characterized by growth arrest and the proinflammatory senescence-associated secretory phenotype (SASP). Using the TNIK inhibitor INS018_055 (rentosertib), they observed a reduction in cellular senescence and SASP across multiple senescence models and identified key biological pathways. The study adds to the growing body of research blending AI-based virtual tools and physical experimentation methods for drug discovery (Grisoni et al. 2021) by automating target validation, sample processing, quality control, multi-omics data generation and analysis, validation through cell culture and high-throughput sequencing, and assessment of validation outcomes. Note the loop: AI picked the target, robots ran the experiments, AI analyzed the results. That closed loop is the chapter's picture of where validation is heading.</p>
+
+            <p><strong class="k">Reinforcement learning (RL) for validation.</strong> RL is an ML approach involving training algorithms to make sequential decisions to optimize a given outcome. In target validation, RL models can design and prioritize experimental workflows by dynamically learning which steps yield the most informative results.</p>
+            <p><em>The math, unpacked.</em> An RL agent lives in an environment with states (for example the current assay conditions) and actions (for example raise the reagent concentration, extend the incubation time). After each action it receives a reward (for example assay sensitivity) and updates its policy, the mapping from states to actions, to maximize the total future reward. The classic tension is exploration vs exploitation: try new conditions that might be better, or stick with the best conditions found so far. Algorithms such as Q-learning or policy gradients solve this by keeping a value estimate for each state-action pair and updating it from the rewards actually observed, rather than from a precomputed model of the system.</p>
+            <p><em>Where it is applied, per the chapter:</em> optimizing assay conditions in high-throughput screening (HTS), protein crystallization, and synthetic biology workflows (Takahashi et al. 2024; Tang et al. 2025).</p>
+            <ul class="tight">
+              <li>In HTS, RL dynamically adjusts reagent concentrations and incubation times to enhance assay sensitivity and specificity.</li>
+              <li>In protein crystallization, it fine-tunes temperature, pH, and precipitant concentrations to identify optimal crystallization conditions.</li>
+              <li>In synthetic biology and metabolic engineering, RL optimizes guide RNA selection to improve gene editing efficiency and specificity in CRISPR-based applications, and refines enzyme expression levels and reaction conditions to maximize production of target metabolites such as biofuels and pharmaceuticals (Tang et al. 2025; Treloar et al. 2022).</li>
+              <li>RL models can also assist in determining the most relevant disease models or cell lines to test, further improving validation efficiency.</li>
+            </ul>
+            <div class="keyline"><strong>The headline result: GENTRL (Zhavoronkov et al. 2019).</strong> The GENTRL RL-based model was used to design novel, synthetically accessible, and potent inhibitors of DDR1 in only <strong>3 weeks</strong>, followed by synthesis and experimental validation in another <strong>25 days</strong>. That timeline, 46 days from idea to a validated molecule, is the chapter's flagship demonstration that RL can compress the early pipeline.</div>
+          </section>
+          <!-- ================= SECTION 4 ================= -->
+          <section class="ch" id="c3s4">
+            <div class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">Case studies: AI-aided target identification</h2></div>
+
+            <p>This is the proof section: four therapeutic areas where AI did not just assist but actually found the target. Each case study follows the same arc: hard disease, big data, AI shortlist, experimental validation, and in two cases a drug already in human trials.</p>
+
+            <h3 class="sub numbered"><span class="subn">4.1</span>Aging</h3>
+            <p><strong class="k">Why aging matters.</strong> Understanding aging is crucial as the global population ages rapidly, with the proportion of individuals aged 60 years and over projected to increase from <strong class="k">12% in 2015 to 22% by 2050</strong> (World Health Organization 2024).</p>
+            <p><strong class="k">The methods.</strong> By analyzing genomic, transcriptomic, and methylomic data, multiple ML algorithms have shown great potential in identifying targets implicated in aging and age-related diseases, including multimodal transformer-based transfer learning (Urban et al. 2023), large language models (Zagirova et al. 2023), Weighted Gene Co-expression Network Analysis, and random forest classifiers (Zhou et al. 2023; Chai et al. 2021).</p>
+            <p><em>WGCNA, in one sentence.</em> Weighted Gene Co-expression Network Analysis groups genes into modules based on how similarly their expression rises and falls across samples, then asks which modules correlate with a trait such as age. It turns a list of 20,000 genes into a handful of interpretable modules.</p>
+            <p><strong class="k">iAge and CXCL9 (Sayed et al. 2021).</strong> iAge, a deep learning model developed for predicting aging phenotypes based on blood immunome profiles, identified the small cytokine <strong class="k">CXCL9</strong> as a pivotal player in cardiac aging. Notably, the inhibition of CXCL9 reversed arterial stiffness in both human and mouse studies. The chain here is worth noticing: a model trained to predict age from immune profiles pointed at one molecule, and blocking that molecule reversed a physical sign of aging. That is the difference between a biomarker (something that tracks aging) and a target (something that drives it), and the experiment is what separates the two.</p>
+            <p><strong class="k">Dual-purpose targets for aging and cancer (Pun et al. 2022b, 2023b).</strong> Considering the interconnected biological processes in aging, age-related diseases, and tumorigenesis, Pun et al. utilized an AI-powered target discovery platform to propose dual-purpose therapeutic targets for the treatment of both aging and age-related diseases or cancers, identifying <strong class="k">23 high-confidence candidate targets not previously implicated in aging</strong>. A similar study dissected the pathology of aging and glioblastoma multiforme, pointing to a number of potential dual-purpose targets (Olsen et al. 2023). The logic: aging and cancer share mechanisms (DNA damage, senescence, chronic inflammation), so a target in the shared machinery could treat both.</p>
+
+            <h3 class="sub numbered"><span class="subn">4.2</span>Oncology</h3>
+            <p><strong class="k">The setting.</strong> Large-scale multi-omics data and clinical records are increasingly available, which has paved the way for AI in cancer research (Wang et al. 2024; Shi et al. 2022; Chen et al. 2022; Ramos et al. 2022).</p>
+            <p><strong class="k">MOGONET (Wang et al. 2021).</strong> A graph convolutional network developed to integrate both omics-specific features and cross-omics correlations for patient classification and biomarker identification. When applied to breast cancer subtype classification, MOGONET successfully identified genes known to be associated with breast cancer.</p>
+            <p><em>How it works.</em> Each omics layer (for example mRNA expression, DNA methylation, miRNA) gets its own graph, where patients are nodes and edges connect similar patients. A graph convolutional network learns from each graph separately, then a second stage learns how the layers relate to each other (the cross-omics correlations). The final classification uses both the within-omics signal and the agreement between omics types. That is why it is good at subtyping: a subtype is rarely visible in one data type alone.</p>
+            <p><strong class="k">P-NET (Elmarakeby et al. 2021).</strong> A genomic data-fed, biologically interpretable neural network proposed to predict prostate cancer patient status (primary vs metastatic disease), potential biochemical recurrence, and evaluate genetic drivers of metastatic disease.</p>
+            <ul class="tight">
+              <li><em>What "biologically interpretable" means here.</em> Instead of a generic fully connected network, P-NET's architecture mirrors known biology: its layers correspond to genes, then pathways, then biological processes. Because the wiring follows real biology, you can read off which pathway the model used for a given prediction, instead of guessing from a black box.</li>
+              <li><em>The payoff.</em> With experimental validation, the model successfully identified <strong class="k">MDM4 as a novel therapeutic target</strong>, exemplifying the significant progress made by AI in novel target discovery. MDM4 is a regulator of the p53 tumor suppressor pathway, so the finding is biologically plausible, and the model found it from data rather than from a prior hypothesis.</li>
+            </ul>
+
+            <h3 class="sub numbered"><span class="subn">4.3</span>Rare diseases</h3>
+            <p><strong class="k">Why rare diseases are hard.</strong> AI is emerging as a promising solution for the challenging therapeutic target identification for rare diseases (Esteban-Medina et al. 2024; Tebani et al. 2023; Li et al. 2023a; Chen et al. 2023). Small patient numbers mean small datasets, and small datasets are exactly where traditional statistics and manual curation struggle most.</p>
+            <p><strong class="k">Splicing as a target mechanism.</strong> Aberrant alternative splicing is a well-known pathogenic factor of rare monogenic pathologies such as spinal muscular atrophy (Lorson et al. 1999), neurofibromatosis type 1 (Ars et al. 2000), and cystic fibrosis (Amistadi et al. 2023). In these diseases a single gene is mis-spliced, producing a broken protein, so correcting the splicing is a direct therapeutic strategy.</p>
+            <p><strong class="k">BPN-15477 (Gao et al. 2021).</strong> Gao et al. discovered the splicing modulator compound BPN-15477 and applied a deep convolutional neural network to identify genes and splicing mutations targeted by the drug, including pathogenic mutations that contribute to familial dysautonomia pathogenesis. The CNN learned sequence patterns around splice sites, which let it predict which mutations the drug's effect would extend to.</p>
+            <p><strong class="k">ALS and PandaOmics (Pun et al. 2022a).</strong> ALS is a rare neuromuscular disease characterized by progressive degeneration of motor neurons in the central nervous system, with suboptimal therapeutic options. By coupling both omics and text-based data, PandaOmics (a deep learning-based target discovery platform) prioritized <strong class="k">28 potential therapeutic targets</strong> for ALS based on target-disease associations, <strong class="k">8 of which were experimentally validated</strong> to confirm their relevance to neurodegeneration. The 28-to-8 funnel is the honest shape of AI target discovery: the model proposes, the bench disposes, and the validation rate is the number that matters.</p>
+            <p><strong class="k">A patient treated, not just a target found (Mumau et al. 2025).</strong> In a promising case from the clinic, Mumau et al. reported the successful treatment of a patient with idiopathic multicentric Castleman disease, a rare condition characterized by life-threatening systemic inflammation, who was resistant to the only FDA-approved therapeutic. The researchers leveraged AI-based tools to identify aberrant TNF signaling from multi-omic analyses of the patient's samples and to predict the optimal treatment. Treatment with the top-scoring therapeutic, <strong class="k">adalimumab</strong>, an anti-TNF monoclonal antibody, led to sustained remission. This is the chapter's strongest example of the full arc: from a single patient's omics data, through AI analysis, to a drug choice that put a treatment-resistant patient into remission.</p>
+
+            <h3 class="sub numbered"><span class="subn">4.4</span>Fibrotic diseases</h3>
+            <p><strong class="k">The disease.</strong> Ren et al. demonstrated the use of generative AI in drug discovery to identify novel targets and drug candidates for IPF (Ren et al. 2025), a progressive disease that ultimately leads to respiratory failure (Raghu et al. 2006).</p>
+            <p><strong class="k">Finding the target: TNIK.</strong> Using multi-omics data from IPF and healthy lung tissues, the PandaOmics target discovery platform prioritized <strong class="k">TNIK</strong> (Traf2- and Nck-interacting kinase) as the top target for IPF.</p>
+            <ul class="tight">
+              <li>The platform incorporates <strong class="k">over 20 AI and bioinformatics models</strong> trained on pre-existing data and validated by their ability to predict targets later recognized in the pharmaceutical industry. That validation detail matters: the platform's models were checked against targets the industry independently arrived at, which is a form of historical backtesting.</li>
+              <li>Targets were ranked based on scores reflecting factors like protein family, small molecule or antibody accessibility, novelty, and structural availability (Kamya et al. 2024).</li>
+              <li>TNIK achieved strong scores in models such as network neighbors, causal inference, pathways, interactome community, and heterogeneous graph walks. Note the convergence: five different model families, built on different assumptions, all pointed at the same gene. That agreement across methods is a stronger signal than any single model's score.</li>
+              <li>Although the role of TNIK had been explored in other disease contexts (Pham et al. 2023; Ewald et al. 2024), it had not been studied as a therapeutic target for IPF. Interestingly, TNIK was independently predicted as a target associated with multiple hallmarks of aging (Pun et al. 2022b), likely due to dysregulated fibrotic processes being shared among age-related diseases.</li>
+              <li><strong class="k">What TNIK is.</strong> As a serine/threonine kinase, TNIK plays a central role in signaling pathways involving intercellular communication, cellular senescence, and nutrient sensing (Pham et al. 2023). A kinase is a natural drug target class: kinases have well-defined ATP-binding pockets, and the pharmaceutical industry has decades of experience making kinase inhibitors.</li>
+            </ul>
+            <p><strong class="k">Designing the drug: INS018_055.</strong> Following the identification of TNIK, a novel TNIK inhibitor, <strong class="k">INS018_055</strong>, was designed using generative adversarial networks and showed potent anti-fibrotic and anti-inflammatory effects in murine models of pulmonary, skin, and liver fibrosis (Ren et al. 2025).</p>
+            <p><em>GANs, the math in one paragraph.</em> A generative adversarial network has two neural networks playing a game. The <strong class="k">generator</strong> creates candidate molecules (as strings or graphs) from random noise. The <strong class="k">discriminator</strong> tries to tell generated molecules apart from real drug-like molecules. The generator is trained to fool the discriminator, and the discriminator is trained to catch the generator, so both improve together. The equilibrium is reached when the generator's molecules are statistically indistinguishable from real ones. In drug design, extra reward terms push the generator toward molecules predicted to bind the target (here TNIK) and to be synthesizable. The result is a molecule no human drew, optimized for the target from the start.</p>
+            <ul class="tight">
+              <li>This preclinical study was completed in roughly <strong class="k">18 months</strong>, highlighting the efficiency of AI-driven target discovery and drug design.</li>
+              <li><strong class="k">Clinical progress.</strong> INS018_055 demonstrated favorable safety and tolerability profiles in two independent Phase I clinical trials and a Phase IIa clinical trial (NCT05938920), supportive of further clinical testing, with an encouraging safety profile and an increase in forced vital capacity in patients who received the highest dose (<strong class="k">60 mg once-daily</strong>). Forced vital capacity is the key lung function measure in IPF, so an increase is a genuine efficacy signal, not just a safety readout. A parallel Phase IIa study (NCT05975983) is currently underway in the United States to further validate these findings.</li>
+            </ul>
+
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th>Case study</th><th>Disease</th><th>AI approach</th><th>Target / drug</th><th>Outcome</th></tr></thead>
+                <tbody>
+                  <tr><td>Aging (§4.1)</td><td data-label="Disease">Aging, cardiac aging</td><td data-label="Approach">iAge DL on blood immunome; AI target platform</td><td data-label="Target / drug">CXCL9; 23 dual-purpose targets</td><td data-label="Outcome">CXCL9 inhibition reversed arterial stiffness (human + mouse)</td></tr>
+                  <tr><td>Oncology (§4.2)</td><td data-label="Disease">Breast cancer, prostate cancer</td><td data-label="Approach">MOGONET (GCN); P-NET (interpretable NN)</td><td data-label="Target / drug">Breast cancer genes; MDM4</td><td data-label="Outcome">MDM4 validated as a novel therapeutic target</td></tr>
+                  <tr><td>Rare diseases (§4.3)</td><td data-label="Disease">ALS, Castleman disease, familial dysautonomia</td><td data-label="Approach">PandaOmics (omics + text); deep CNN</td><td data-label="Target / drug">28 ALS targets (8 validated); adalimumab for Castleman</td><td data-label="Outcome">Sustained remission in a treatment-resistant patient</td></tr>
+                  <tr><td>Fibrotic diseases (§4.4)</td><td data-label="Disease">IPF</td><td data-label="Approach">PandaOmics (20+ models); GAN drug design</td><td data-label="Target / drug">TNIK; INS018_055 (rentosertib)</td><td data-label="Outcome">Phase IIa, FVC increase at 60 mg once-daily</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <!-- ================= SECTION 5 ================= -->
+          <section class="ch" id="c3s5">
+            <div class="sec-head"><span class="sec-num">5</span><h2 class="sec-title">Indication expansion</h2></div>
+
+            <p>Indication expansion means identifying additional diseases or conditions that a drug or therapeutic target can effectively address beyond its original indication. The economic logic is simple and powerful: repurposing a drug already approved or well studied in one disease context has the benefit of an established safety profile, thus reducing the risk of failing clinical testing due to safety concerns, and the time and monetary investment in the discovery process is substantially reduced (Talevi and Bellera 2020).</p>
+            <p><strong class="k">The biological logic: diseases share pathways.</strong> Through the analysis of genomic, transcriptomic, and proteomic data, AI models can detect and discover shared perturbed molecular pathways and mechanisms between different diseases. For instance, a drug originally developed for RA might be identified as a potential treatment for a subtype of cardiovascular disease based on common inflammatory pathways (Godbole et al. 2024). By integrating diverse datasets, such as genetics and phenotyping data, AI facilitates cross-disease insights that would be challenging to achieve through traditional methods. The intuition: diseases are classified by symptoms and organs, but molecularly they are classified by pathways, and two diseases in different organs can share a pathway.</p>
+
+            <h3 class="sub numbered"><span class="subn">5.1</span>Transfer learning</h3>
+            <p><strong class="k">The idea.</strong> One of the critical approaches in AI-driven indication expansion is transfer learning (TL). This ML technique allows models trained on one task, such as identifying drug-response relationships in one disease, to be adapted for another, related task (Iman et al. 2023; Zhuang et al. 2020). TL reduces the need for extensive retraining and enables the efficient application of existing models to new indications.</p>
+            <p><em>The math, unpacked.</em> A neural network trained on a data-rich task learns two kinds of things: low-level features (for example, in omics, combinations of genes that move together) and a task-specific decision on top of them. Transfer learning keeps the low-level features and retrains only the top, or fine-tunes the whole network gently on the small new dataset with a low learning rate. Why it works: the low-level features are generic (gene modules, pathway structure) and transfer across diseases, while only the final mapping needs to change. Why it can fail: if the new disease's biology is too different, the transferred features are wrong, a phenomenon called negative transfer, and you would have been better off training from scratch.</p>
+            <ul class="tight">
+              <li><strong class="k">tlDLP (Petegrosso et al. 2017).</strong> An approach utilizing TL to combine phenotypes, gene ontology terms, and protein-protein interaction networks, allowing the prediction of new associations between phenotypes and genotypes.</li>
+              <li><strong class="k">DeepSeq2Drug (Xie et al. 2024).</strong> An ensemble framework that leverages deep learning, multimodal embeddings, and TL, shown to be able to identify drug repurposing candidates for new viruses or virus variants. The transfer angle matters here because a new virus has almost no data of its own; the model borrows what it learned from related viruses.</li>
+              <li><strong class="k">DeepCE transfer for Alzheimer's (Wu et al. 2022).</strong> Wu et al. implemented TL to transfer a previously developed neural network-based model, DeepCE (Pham et al. 2021), which predicts gene expression profiles from the input of drugs, dosage, and cell type, trained on the Library of Integrated Network-based Cell-Signature (LINCS) database, onto the DRUG-seq human neural cell dataset (Rodriguez et al. 2021), to predict new drug repurposing candidates for Alzheimer's disease. The chain: a model that learned how drugs change gene expression in general cell lines gets adapted to neural cells, and then asks which drugs push Alzheimer's-related expression back toward healthy.</li>
+              <li><strong class="k">iDrug (Chen et al. 2020).</strong> A model that transfers knowledge between two networks, drug-disease interaction and drug-target interaction, to enhance the predictions on both networks, outperforming other models. Notably, these two types of networks matter for indication expansion in different ways: (1) from the perspective of a proposed target, by predicting drug-target interaction: new drugs for the target. (2) From the perspective of an existing drug, by predicting drug-disease interaction: new indications for the drug. (3) From the combination of both: new indications for the target.</li>
+            </ul>
+            <p><em>Why transferring between networks helps.</em> The two networks share the drug nodes. Information flows both ways: knowing which diseases a drug treats tells you something about which targets it hits, and knowing its targets tells you something about which diseases it might treat. Training them jointly lets each network fill in the other's gaps.</p>
+
+            <h3 class="sub numbered"><span class="subn">5.2</span>Phenotypic screening</h3>
+            <p><strong class="k">The idea.</strong> Phenotypic screening involves identifying and analyzing observable traits or characteristics in response to specific treatments. Traditional phenotypic screening relies heavily on experimental assays, manual inspections, and classifications (Moffat et al. 2014; Prior et al. 2014), which are time consuming and limited in scope. AI overcomes these limitations by automating the analysis of high-content screening data, including cellular imaging, molecular profiles, and functional assays. These advanced techniques allow researchers to detect subtle phenotypic changes and classify diseases based on shared or unique phenotypic traits.</p>
+            <p><em>What "high-content" means in practice.</em> Instead of one readout per well (for example, "did the cells live?"), high-content screening records hundreds of measurements per cell from microscopy images: cell shape, nuclear size, protein localization, texture. A human cannot score that by eye across a million cells; a model can, and it can notice that a drug shifts cells toward a healthy morphology even when no single measurement is dramatic on its own.</p>
+            <p><strong class="k">PheWAS: the genetics mirror of GWAS.</strong> One cutting-edge method in AI-assisted phenotypic screening is its integration with Phenome-Wide Association Studies (PheWAS) (Bastarache et al. 2022). PheWAS examines the associations between genetic variants and a wide range of phenotypic traits across populations. This approach complements genome-wide association studies (GWAS), which focus on linking genetic markers to specific diseases (Uffelmann et al. 2021).</p>
+            <p><em>GWAS vs PheWAS, the flip.</em> GWAS fixes one disease and scans the genome for associated variants: one phenotype, many genotypes. PheWAS fixes one variant and scans the phenome for associated traits: one genotype, many phenotypes. PheWAS is the natural tool for indication expansion, because a variant that causes a disease phenotype may also cause other phenotypes, and each of those is a potential new indication for a drug targeting that variant's pathway.</p>
+            <ul class="tight">
+              <li><strong class="k">Worked example from the chapter.</strong> A genetic variant associated with inflammatory responses in arthritis may also be linked to metabolic dysregulation in diabetes, highlighting a shared pathway that can be targeted for both conditions (Nguyen et al. 2013; Wysocki et al. 2020; van Drongelen et al. 2021).</li>
+              <li>AI enhances the scalability and precision of PheWAS by analyzing large-scale datasets such as electronic health records, biobanks, and population-level genetic data. Depending on the goal, both supervised and unsupervised ML models can process these datasets to identify phenotypic clusters and prioritize associations most relevant to drug discovery.</li>
+            </ul>
+
+            <h3 class="sub numbered"><span class="subn">5.3</span>Patient stratification</h3>
+            <p><strong class="k">The idea.</strong> AI algorithms can help identify biomarkers and genetic signatures that define subpopulations of patients who might benefit from a drug originally approved for a broader group, by analyzing patient metadata such as age, sex, ethnicity, and other disease-related parameters contained in electronic health records, as well as clinical trial outcomes.</p>
+            <p><em>Why this expands indications.</em> A drug that fails in the average patient may work beautifully in a subgroup, and a drug approved for a broad population may have a subgroup where it works far better than average. Stratification turns "this drug works for disease X" into "this drug works for the patients with signature Y", and signature Y may exist in patients with a different disease label entirely. That is a new indication hiding inside a known drug.</p>
+            <p><strong class="k">Worked example: Parkinson's disease (Birkenbihl et al. 2023).</strong> AI-based clustering identified distinct subsets of patients with Parkinson's disease with different disease progression and trajectories, which were associated with distinct genetic features, dysregulated biological pathways, responses to treatment, and differences in dopaminergic cell loss. This stratification not only expands the potential indications of a drug but also paves the way for personalized medicine approaches, where treatments are tailored to individual patients. The key detail: the clusters differed not just in symptoms but in genetics, pathways, treatment response, and cell loss, which means they are biologically real subtypes rather than arbitrary groupings.</p>
+            <div class="note">
+              <span class="nt">The challenges of indication expansion, stated by the chapter</span>
+              <p>The accuracy of predictions relies heavily on the quality and diversity of the underlying data. Integrating heterogeneous and well-annotated datasets, such as genomic data, clinical records, and environmental factors, remains a significant hurdle. Moreover, ethical considerations, including data privacy and the equitable distribution of AI-driven therapies, must be addressed to ensure responsible application.</p>
+            </div>
+          </section>
+          <!-- ================= SECTION 6 ================= -->
+          <section class="ch" id="c3s6">
+            <div class="sec-head"><span class="sec-num">6</span><h2 class="sec-title">Ethical, regulatory, and practical considerations</h2></div>
+
+            <p>AI in drug discovery is not just a technical problem. Biased data produces biased drugs, black-box models produce decisions nobody can defend, patient data needs protection, regulators need new rules, and the people who have to use these tools need to trust them. The chapter treats these as first-class problems, not footnotes.</p>
+
+            <h3 class="sub numbered"><span class="subn">6.1</span>Ethical considerations</h3>
+            <p><strong class="k">Bias.</strong> The issue of bias in AI algorithms remains a critical concern. AI models trained on imbalanced or incomplete datasets can produce biased outcomes, potentially leading to inequities in drug development. For example, genomic datasets predominantly derived from individuals of European descent may limit the effectiveness of AI models for other populations (Farhud and Zokaei 2021; Hanna et al. 2024). Ensuring fairness requires the inclusion of diverse datasets and continuous monitoring of AI performance.</p>
+            <p><em>Why this is not a minor detail.</em> A target-discovery model trained mostly on European genomes learns gene-disease relationships in that population. A variant that is rare in Europeans but common elsewhere will be underweighted or invisible, so the targets it proposes may simply not work for large parts of the world. Bias here is not only unfair, it is scientifically wrong. Lessons learned from the more mature development of AI tools for outcome prediction from electronic healthcare records can inform the more nascent field of AI-based drug discovery tools in areas such as bias detection and mitigation (Chen et al. 2024).</p>
+            <p><strong class="k">Transparency and explainability.</strong> The second key ethical concern is the lack of transparency and explainability in AI models, especially for deep learning algorithms that are often described as "black boxes". This opacity raises questions about accountability when AI predictions influence critical decisions, such as drug target prioritization. Developing interpretable AI models and setting transparency standards are essential to foster trust and accountability in AI-driven drug discovery (Hanna et al. 2024). If a model says "pursue this target, it will cost 50 million dollars to test", someone has to be able to answer "why this target and not the others" in a room full of scientists and, eventually, regulators.</p>
+            <p><strong class="k">Privacy and data security.</strong> Privacy and data security are vitally important, as AI-driven approaches often rely on sensitive patient data, including genetic and clinical information. Ensuring compliance with data protection frameworks like the General Data Protection Regulation (GDPR) is critical to safeguarding this information and maintaining public trust (Farhud and Zokaei 2021). Genetic data is especially sensitive: unlike a password, it cannot be changed if leaked, and it implicates relatives as well as the patient.</p>
+
+            <h3 class="sub numbered"><span class="subn">6.2</span>Regulatory considerations</h3>
+            <ul class="tight">
+              <li><strong class="k">Validating AI-derived hypotheses.</strong> The evolving nature of AI poses significant challenges for validating and approving AI-derived hypotheses and predictions. Regulatory bodies should adapt their traditional regulatory frameworks to ensure the accuracy, reproducibility, and reliability of the results generated by AI. They must also take a central role in ensuring that the use of AI in healthcare adheres to ethical standards (Hanna et al. 2024; Allen 2019). <em>The core difficulty:</em> traditional regulation validates a fixed product: this molecule, this dose, this manufacturing process. An AI model is not fixed: it is retrained, updated, and its predictions shift as data grows. Regulators have to decide what exactly they are approving, the model, the data, the process, or the combination, and how to handle a model that changes after approval.</li>
+              <li><strong class="k">Liability.</strong> Determining liability in cases where AI-driven decisions lead to adverse outcomes remains a complex issue. Clear accountability frameworks are necessary to address these concerns, many of which have been adapted from existing reporting structures and guidelines made in response to the growing role of big data in clinical studies and practice (Hanna et al. 2024). If an AI-prioritized target turns out to be toxic in patients, is the model developer, the company that used it, or the clinician liable? The chapter does not answer this; it says the framework has to be built.</li>
+              <li><strong class="k">Harmonization.</strong> The harmonization of regulatory standards across jurisdictions is also critical to facilitate global collaboration and streamline the development of AI-driven solutions. A model approved under one country's rules but not another's fragments development and slows access.</li>
+            </ul>
+
+            <h3 class="sub numbered"><span class="subn">6.3</span>Practical considerations</h3>
+            <ul class="tight">
+              <li><strong class="k">Organizational resistance.</strong> Integrating AI into established drug discovery workflows requires significant adjustments to organizational structures and processes. For instance, the use of AI technologies may be considered a threat to particular individuals, such as medical professionals, due to the potential of losing professional recognition, autonomy, and technological capabilities (Jussupow et al. 2022). This could cause resistance to change, which hinders further development, use, and critical evaluation of AI. A lack of technical expertise can also lead to resistance to the adoption of novel AI-based tools. These challenges may be overcome by providing comprehensive training programs and user-friendly interfaces to ease the transition.</li>
+              <li><strong class="k">Data quality and accessibility.</strong> The quality and accessibility of data are critical to the success of AI systems. Datasets commonly contain errors caused by typing mistakes during data entry, poor sample quality, or missing values, and proprietary data can also be poorly integrated due to their size (Isgut et al. 2023; Williamson et al. 2021). Standardizing data collection and promoting data-sharing initiatives can mitigate these challenges. This is the unglamorous truth behind most AI failures in drug discovery: the model was fine, the data was not.</li>
+              <li><strong class="k">Cost and infrastructure.</strong> While AI has the potential to reduce costs in the long run, its implementation requires substantial upfront investment in computational infrastructure, software, and skilled personnel. Partnerships, grant funding, and cloud-based AI solutions can help lower the barriers for small- and medium-sized enterprises.</li>
+              <li><strong class="k">Humans stay in the loop.</strong> Despite the sophistication of AI systems, human expertise remains indispensable for interpreting results and addressing unforeseen issues. Indeed, effective collaboration between AI and human experts is essential to maximize the benefits of these technologies.</li>
+            </ul>
+          </section>
+
+          <!-- ================= SECTION 7 ================= -->
+          <section class="ch" id="c3s7">
+            <div class="sec-head"><span class="sec-num">7</span><h2 class="sec-title">Future directions</h2></div>
+
+            <p>The chapter's future is not "bigger models" alone. It is better data, models you can understand, AI built for the hardest cases (rare diseases, individual patients), and AI fused with other new technologies (quantum computing, synthetic biology, robotics), all under ethical frameworks that are still being written.</p>
+
+            <p><strong class="k">Data sharing and quality.</strong> Improving data quality and integration is a foundational step in advancing AI-driven drug discovery. Standardizing and securely sharing datasets across institutions can lead to the development of robust, generalizable models.</p>
+            <ul class="tight">
+              <li>The FDA, Health Canada, and the United Kingdom's Medicines and Healthcare products Regulatory Agency (MHRA) jointly published the "Good Machine Learning Practice" (GMLP) guidelines, emphasizing the need for high-quality, representative datasets to train AI models effectively (Food and Drug Administration, Health Canada, and Medicines and Healthcare products Regulatory Agency 2021).</li>
+              <li>The European Medicines Agency (EMA) published a "Guideline on Computerized Systems and Electronic Data in Clinical Trials", outlining principles for ensuring the integrity and interoperability of data across systems (European Medicines Agency 2023).</li>
+              <li>Blockchain technology offers a promising solution for secure and transparent data sharing (Sandra Kumi and Deters 2022).</li>
+              <li>Multi-omics approaches, integrating genomics, proteomics, and metabolomics, can provide richer datasets, enabling AI to uncover a more comprehensive understanding of disease mechanisms.</li>
+              <li>Adherence to FAIR (Findable, Accessible, Interoperable, Reusable) data principles, as encouraged by global regulatory bodies, will improve the consistency and quality of AI-driven research (Wilkinson et al. 2016).</li>
+            </ul>
+
+            <p><strong class="k">AI model visualization and interpretation.</strong> Another critical focus is the development of interpretable AI models. Explainable AI enhances trust by offering insights into how predictions are made, bridging the gap between computational outputs and experimental validation. Regulatory agencies, including the FDA and EMA, have stressed the need for explainability in AI-driven decision-making, particularly in clinical applications. The MHRA's "Software and AI as a Medical Device Change Programme Roadmap" highlights the importance of transparency in AI models, ensuring that they can be validated effectively (Medicines and Healthcare Products Regulatory Agency 2023). Moreover, visual tools and user-friendly frameworks make AI systems more transparent and actionable for researchers (Alizadehsani et al. 2024; Zheng et al. 2023), but care must be taken so as not to substantially sacrifice performance for increased interpretability (Li et al. 2023b). That last point is the real trade-off: the most interpretable model is not always the most accurate one, and choosing between them is a decision, not a technical default.</p>
+
+            <p><strong class="k">AI in precision medicine.</strong> AI presents transformative opportunities in addressing rare diseases and personalizing medicine. Strategies such as federated learning or using synthetic data can help AI algorithms identify novel drug targets and biomarkers using sparse, heterogeneous datasets (Gangwal et al. 2024).</p>
+            <p><em>Federated learning, in one paragraph.</em> In federated learning, the model travels to the data instead of the data traveling to the model. Each hospital trains the model locally on its own patients, and only the model updates (gradients or weights) are sent back and averaged into a shared model. Nobody's patient data leaves their institution, which solves much of the privacy problem, while the shared model still learns from everyone. The catch: the updates themselves can leak information, and hospitals with different patient populations can pull the model in different directions.</p>
+            <p>ML models enable patient stratification, paving the way for tailored therapies, even in rare disease settings, that optimize treatment outcomes based on genetic and phenotypic profiles (Spiga et al. 2021; Geraci et al. 2023).</p>
+
+            <p><strong class="k">Interdisciplinary applications.</strong> The integration of AI with emerging technologies like quantum computing, synthetic biology, and robotics further amplifies its potential. Quantum computing could revolutionize molecular design (Kao et al. 2023), while synthetic biology facilitates novel therapeutic designs (Abil et al. 2015), and AI-powered robotics streamlines laboratory workflows, enhancing discovery efficiency.</p>
+            <ul class="tight">
+              <li><strong class="k">Simulated clinical trials and virtual populations</strong> represent a rapidly growing area of innovation. Regulatory agencies are beginning to recognize the potential of these methods; for example, the FDA has acknowledged the potential of AI in predictive modeling, counterfactual simulation, and generation of virtual cohorts, in improving clinical trial design and execution (ElZarrad 2024).</li>
+              <li>Using real-world patient data, virtual cohorts enable researchers to model clinical trials, testing the efficacy and safety of targeting specific genes or pathways across diverse populations. These simulations can identify biomarkers predictive of target engagement, optimizing trial designs and improving their success rates (Pathmanathan et al. 2024).</li>
+              <li><em>Counterfactual simulation, in one sentence.</em> A counterfactual simulation asks "what would have happened to this patient if they had received the drug instead of the placebo", which is the question a trial is trying to answer, but computed on a virtual copy of the patient rather than by enrolling a second, real one.</li>
+            </ul>
+
+            <p><strong class="k">AI with integrity.</strong> Ethical challenges, such as bias and fairness, must be addressed to ensure equitable AI adoption. Global guidelines, collaborative efforts among academia, industry, policymakers, and initiatives like open-source platforms and data-sharing consortia will drive innovation while maintaining ethical integrity. Regulatory bodies such as the FDA, EMA, and MHRA are actively working to establish ethical frameworks for AI in medicine. For instance, the "Ethical guidelines for trustworthy AI" published by the High-Level Expert Group on AI set up by the European Commission emphasizes fairness, accountability, safety, and integrity in AI applications (High-Level Expert Group on AI 2019).</p>
+          </section>
+
+          <!-- ================= SECTION 8 ================= -->
+          <section class="ch" id="c3s8">
+            <div class="sec-head"><span class="sec-num">8</span><h2 class="sec-title">Conclusion</h2></div>
+            <ul class="tight">
+              <li>AI has ushered in a new era of innovation, transforming a traditionally labor-intensive and time-consuming process into a more efficient, precise, and scalable endeavor.</li>
+              <li>Across the chapter, AI is used to revolutionize target identification and validation, pathway modeling, and indication expansion, and each application underscores AI's capacity to augment human expertise and unlock new possibilities in pharmaceutical research.</li>
+              <li>One of the most significant advantages of AI is its ability to process and analyze vast volumes of biological, chemical, and clinical data. Through advanced algorithms such as deep learning, reinforcement learning, and graph-based models, AI can identify complex patterns and generate novel insights that are otherwise inaccessible through traditional methodologies.</li>
+              <li>Despite its transformative potential, integration of AI into drug discovery faces several challenges. Ethical and regulatory considerations, such as data privacy, bias, and explainability, remain critical issues that must be addressed to ensure the responsible use of AI technologies.</li>
+              <li>Looking ahead, continued advancements in AI methodologies, combined with the integration of emerging technologies such as quantum computing, synthetic biology, and high-throughput robotics, will further enhance its capabilities.</li>
+              <li>In conclusion, AI is poised to fundamentally reshape drug discovery, enabling faster, more accurate, and cost-effective solutions to some of the most pressing challenges in healthcare.</li>
+            </ul>
+          </section>
+
+          <!-- ================= TAKEAWAYS ================= -->
+          <section class="ch" id="c3-takeaways">
+            <div class="sec-head"><span class="sec-num">★</span><h2 class="sec-title">Key takeaways</h2></div>
+            <div class="takeaways">
+              <ol>
+                <li>Target discovery has three distinct jobs: <strong>identification</strong> (find candidates), <strong>assessment</strong> (check druggability and safety), and <strong>validation</strong> (prove the target matters in the disease). AI now touches all three, but the jobs and their evidence standards are different.</li>
+                <li>Genetics alone found the famous targets (BRAF, HER2, PCSK9), but it misses subtle, network-level, and rare-variant effects. AI reads the full multi-omics picture and finds what knockouts and obvious statistics miss.</li>
+                <li>Supervised learning needs labels and gives predictions with probabilities; unsupervised learning needs no labels and finds structure (subgroups, latent factors); text-based models (graph walks, NLP, LLMs) extract relationships no single paper states.</li>
+                <li>LASSO selects a few features by zeroing the rest; ridge shrinks everything but keeps it all. That one geometric difference decides which one to use.</li>
+                <li>Matrix factorization fills in missing drug-target interactions by learning latent drug and protein features; Ceddia et al. nearly tripled the predicted targets this way.</li>
+                <li>Graph walks and node embeddings find indirect relationships (drug to gene to disease to gene to drug) that direct lookups cannot see.</li>
+                <li>Precision, recall, F1, kappa, and AUC-ROC all measure different things, and on imbalanced drug discovery data a model can look good on one and fail on another. SHAP is not a performance metric: it explains predictions.</li>
+                <li>Pathways matter more than single genes. Network methods (CARNIVAL, knowledge graphs, PrimeKG with 4M+ relationships) use existing knowledge; deep learning methods (DeepHisCom, PathGNN) learn from raw data and can find pathways the literature has not described.</li>
+                <li>Druggability is mostly about the pocket: bigger than 500 Å³, hydrophobic but with balanced hydrogen bonds, and flexible. Antibodies, degraders, and gene therapies extend "druggable" beyond small molecules, and AlphaFold supplies structures for targets that had none.</li>
+                <li>Safety is a network problem too: PathFX predicts side effects from the neighborhood of a drug's targets in the protein interaction network.</li>
+                <li>Validation is becoming automated: robotics labs run CRISPR and omics experiments with minimal human hands, and RL tunes the experimental conditions. GENTRL designed DDR1 inhibitors in 3 weeks plus 25 days to validate.</li>
+                <li>The case studies are the evidence: CXCL9 in aging, MDM4 in prostate cancer, 28 ALS targets (8 validated), adalimumab putting a treatment-resistant Castleman patient into remission, and TNIK/INS018_055 reaching Phase IIa in IPF with a forced vital capacity increase at 60 mg once-daily.</li>
+                <li>Indication expansion works because diseases share pathways, not symptoms. Transfer learning, PheWAS, and patient stratification are three different ways to exploit that sharing.</li>
+                <li>Bias, black boxes, privacy, liability, and data quality are not side issues: they determine whether any of this is trustworthy enough to use on patients.</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ================= ACCURACY FLAGS ================= -->
+          <section class="ch" id="c3-flags">
+            <div class="sec-head"><span class="sec-num">⚑</span><h2 class="sec-title">Accuracy flags</h2></div>
+            <ol class="tight">
+              <li><strong class="k">SHAP is listed as a performance metric in §2.1.4, but it is not one.</strong> The chapter introduces precision, recall, F1 score, Cohen's kappa, SHAP, and AUC-ROC as "measures… essential for evaluating the performance of AI models". Precision, recall, F1, kappa, and AUC-ROC all quantify how well predictions match the truth. SHAP does not: it is a model-agnostic explainability framework that attributes a prediction to its input features. It answers "why did the model predict this" rather than "how good is the prediction". The chapter's own description of SHAP (cooperative game theory, contribution scores, transparency for black-box models) confirms the explainability role. The notes keep SHAP in the metrics section where the chapter puts it, but readers should not treat a SHAP value as a measure of model performance.</li>
+              <li><strong class="k">"Narganes-Carlón" vs "Narganes-Carlon".</strong> In §2.1.3 the text spells the PWAS author's name "Narganes-Carlón" (with accent) in the body and "Narganes-Carlon" (without accent) in the citation. Both spellings are reproduced in these notes as they appear in the chapter; they refer to the same author and paper.</li>
+              <li><strong class="k">The chapter gives no formulas for the metrics in §2.1.4.</strong> Precision, recall, F1, Cohen's kappa, SHAP, and AUC-ROC are all described in words only. The formulas in these notes (TP/(TP+FP), TP/(TP+FN), the harmonic mean, κ = (p<sub>o</sub> − p<sub>e</sub>)/(1 − p<sub>e</sub>), and the Shapley average over permutations) are the standard mathematical definitions of those quantities, not formulas printed in the chapter. The toy numeric examples used to illustrate them are labeled as illustrative and are not chapter data.</li>
+              <li><strong class="k">No other inconsistencies were found in the main text.</strong> Names, numbers, and citations were checked against the chapter text as extracted. In particular, the two frequently cited Pun et al. papers (2022b and 2023b for dual-purpose aging targets) and the two Phase IIa trial numbers for INS018_055 (NCT05938920 completed, NCT05975983 underway) are as printed in the chapter.</li>
+            </ol>
+          </section>
+          <footer class="colophon">
+            <p><strong>Source.</strong> Leung, G. H. D., Pun, F. W., Naumov, V., Gennert, D., Kamya, P., Aliper, A., Ren, F., &amp; Zhavoronkov, A. "Artificial Intelligence for Drug Target and Pathway Identification, Assessment, Validation, and Indication Expansion." Chapter 3 (pp. 73–112) in Lavecchia, A. (ed.), <em>Applied Artificial Intelligence for Drug Discovery</em>, Springer, 2026. <a href="https://doi.org/10.1007/978-3-031-98022-0_3">doi.org/10.1007/978-3-031-98022-0_3</a></p>
+            <p>These are my own study notes, paraphrased, reorganised and condensed from the chapter for learning. Numbers, study names and results are as reported in the chapter.</p>
+          </footer>
+        </main>
+      </div>
+      <a class="back-link" href="/notes/ai-for-drug-discovery/">&larr; Back to the chapter list</a>
+      </div><!-- /view-chapter-3 -->
       </div><!-- /notes -->
     </div>
 
@@ -1997,7 +2572,7 @@ JOIN structured_drug_interactions sdi
       onScroll();
 
       /* ---------- scrollspy ---------- */
-      var tocLinks = document.querySelectorAll("#toc a");
+      var tocLinks = document.querySelectorAll("#toc a, #toc3 a");
       var spy = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (e.isIntersecting) {
@@ -2029,20 +2604,24 @@ JOIN structured_drug_interactions sdi
            /notes/                                   the library (all books)
            /notes/ai-for-drug-discovery/            one book: overview + chapters
            /notes/ai-for-drug-discovery/chapter-2/  one chapter's notes
+           /notes/ai-for-drug-discovery/chapter-3/  one chapter's notes
          On load with no hash, the view is decided from the real path:
          a path ending in "/ai-for-drug-discovery/chapter-2/" opens
-         Chapter 2, a path containing "/ai-for-drug-discovery/" opens
-         the book, anything else opens the library.
+         Chapter 2, a path ending in "/ai-for-drug-discovery/chapter-3/"
+         opens Chapter 3, a path containing "/ai-for-drug-discovery/"
+         opens the book, anything else opens the library.
          Legacy hash links keep working so shared links do not break:
          #/ , #/ai-for-drug-discovery and
-         #/ai-for-drug-discovery/chapter-2 open the same views as
-         before, as do #book and #chapter-2, and in-chapter anchors
-         (#s1, #glossary, ...) open the chapter scrolled to that
-         section. In-page anchor links are left untouched. */
+         #/ai-for-drug-discovery/chapter-2 (or chapter-3) open the same
+         views as before, as do #book, #chapter-2 and #chapter-3, and
+         in-chapter anchors (#s1, #glossary, #c3s1, ...) open the
+         chapter scrolled to that section. In-page anchor links are
+         left untouched. */
       var BOOK_SLUGS = ["ai-for-drug-discovery"];
       var viewLibrary = document.getElementById("view-library");
       var viewBook = document.getElementById("view-book");
       var viewChapter = document.getElementById("view-chapter");
+      var viewChapter3 = document.getElementById("view-chapter-3");
       /* Instant jump on view switches: the page CSS sets smooth scrolling
          for in-page anchors, but switching views must not glide slowly
          back to the top. behavior:"instant" overrides it for these jumps. */
@@ -2062,11 +2641,16 @@ JOIN structured_drug_interactions sdi
         viewLibrary.hidden = view !== viewLibrary;
         viewBook.hidden = view !== viewBook;
         viewChapter.hidden = view !== viewChapter;
+        viewChapter3.hidden = view !== viewChapter3;
       }
       function parsePathRoute(p) {
         if (typeof p !== "string") p = window.location.pathname || "";
         var q = p.indexOf("?"); if (q !== -1) p = p.slice(0, q);
         var hh = p.indexOf("#"); if (hh !== -1) p = p.slice(0, hh);
+        if (p.slice(-"/ai-for-drug-discovery/chapter-3/".length) === "/ai-for-drug-discovery/chapter-3/" ||
+            p.slice(-"/ai-for-drug-discovery/chapter-3".length) === "/ai-for-drug-discovery/chapter-3") {
+          return { view: viewChapter3 };
+        }
         if (p.slice(-"/ai-for-drug-discovery/chapter-2/".length) === "/ai-for-drug-discovery/chapter-2/" ||
             p.slice(-"/ai-for-drug-discovery/chapter-2".length) === "/ai-for-drug-discovery/chapter-2") {
           return { view: viewChapter };
@@ -2085,27 +2669,31 @@ JOIN structured_drug_interactions sdi
           var parts = h.slice(1).split("/");
           if (BOOK_SLUGS.indexOf(parts[0]) !== -1) {
             if (!parts[1]) return { view: viewBook };
-            /* Only Chapter 2 has notes so far; other chapter numbers
-               fall back to the book's chapter list rather than opening
-               the wrong chapter under their address. */
+            /* Only chapters that have notes open their chapter view;
+               other chapter numbers fall back to the book's chapter
+               list rather than opening the wrong chapter under their
+               address. */
             if (parts[1] === "chapter-2") return { view: viewChapter };
+            if (parts[1] === "chapter-3") return { view: viewChapter3 };
             return { view: viewBook };
           }
           return { view: viewLibrary };
         }
         if (h === "book") return { view: viewBook };
         if (h === "chapter-2") return { view: viewChapter };
+        if (h === "chapter-3") return { view: viewChapter3 };
         var el = document.getElementById(h);
         if (el && viewChapter.contains(el)) return { view: viewChapter, anchor: el };
+        if (el && viewChapter3.contains(el)) return { view: viewChapter3, anchor: el };
         return { view: viewLibrary };
       }
       function isHashRoute(h) {
         if (!h) return false;
         if (h.indexOf("#/") === 0) return true;
-        if (h === "#book" || h === "#chapter-2") return true;
+        if (h === "#book" || h === "#chapter-2" || h === "#chapter-3") return true;
         var id = h.charAt(0) === "#" ? h.slice(1) : h;
         var el = document.getElementById(id);
-        if (el && viewChapter.contains(el)) return true;
+        if (el && (viewChapter.contains(el) || viewChapter3.contains(el))) return true;
         return false;
       }
       function parseRoute(explicit) {
@@ -2126,8 +2714,10 @@ JOIN structured_drug_interactions sdi
         if (href === "#/" || href === "#") return "/notes/";
         if (href === "#/ai-for-drug-discovery" || href === "#/ai-for-drug-discovery/") return "/notes/ai-for-drug-discovery/";
         if (href === "#/ai-for-drug-discovery/chapter-2" || href === "#/ai-for-drug-discovery/chapter-2/") return "/notes/ai-for-drug-discovery/chapter-2/";
+        if (href === "#/ai-for-drug-discovery/chapter-3" || href === "#/ai-for-drug-discovery/chapter-3/") return "/notes/ai-for-drug-discovery/chapter-3/";
         if (href === "#book") return "/notes/ai-for-drug-discovery/";
         if (href === "#chapter-2") return "/notes/ai-for-drug-discovery/chapter-2/";
+        if (href === "#chapter-3") return "/notes/ai-for-drug-discovery/chapter-3/";
         return "/notes/";
       }
       var currentView = null;
@@ -2150,7 +2740,7 @@ JOIN structured_drug_interactions sdi
          navigation works even where a full page load to the real path
          is not possible (for example an embedded preview). The address
          is updated with the real path only, never with a hash. */
-      document.querySelectorAll('a[href^="/notes/"], a[href^="#/"], a[href="#book"], a[href="#chapter-2"]').forEach(function (a) {
+      document.querySelectorAll('a[href^="/notes/"], a[href^="#/"], a[href="#book"], a[href="#chapter-2"], a[href="#chapter-3"]').forEach(function (a) {
         a.addEventListener("click", function (e) {
           var href = a.getAttribute("href");
           e.preventDefault();
