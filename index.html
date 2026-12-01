@@ -212,6 +212,16 @@
       .row-desc { color: var(--ink-soft); font-size: 1rem; display: block; font-weight: 400; }
       .row-arrow { color: var(--accent); font-family: var(--font-mono); font-size: 1rem; white-space: nowrap; flex: none; }
 
+      /* recent reads: one compact line per read — title, then a short comment beside it */
+      .read { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+      .read-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.7rem; line-height: 1.5; }
+      .read-title {
+        font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem;
+        color: var(--ink); text-decoration: none;
+      }
+      .read-title:hover, .read-title:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .read-comment { font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--ink-soft); }
+
       /* projects: flat list */
       .proj { padding: 1.45rem 0 1.55rem; border-bottom: 1px solid var(--rule); }
       .proj h3 { font-family: var(--font-serif); font-size: 1.28rem; font-weight: 600; margin: 0 0 0.3rem; }
@@ -273,6 +283,7 @@
       <nav class="topnav" aria-label="Site">
         <a href="#experience">Experience</a>
         <a href="#notes">Book Notes</a>
+        <a href="#reads">Recent Reads</a>
         <a href="#blog">Blog</a>
         <a href="#projects">Projects</a>
         <a href="#photography">Photography</a>
@@ -357,7 +368,7 @@
 
       <section id="notes" aria-labelledby="notes-h">
         <div class="sec-head">
-          <h2 id="notes-h">Reading <em>&amp; Notes</em></h2>
+          <h2 id="notes-h">Reading &amp; Notes</h2>
           <span class="rule" aria-hidden="true"></span>
           <span class="mono">Ongoing</span>
         </div>
@@ -385,6 +396,21 @@
             <span class="row-arrow">&rarr;</span>
           </a>
         </div>
+      </section>
+
+      <section id="reads" aria-labelledby="reads-h">
+        <div class="sec-head">
+          <h2 id="reads-h">Recent Reads</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="mono">Worth keeping</span>
+        </div>
+        <!-- Add a new read by copying one article.read block: title link, then one short comment beside it. -->
+        <article class="read">
+          <p class="read-line">
+            <a class="read-title" href="https://www.maartengrootendorst.com/blog/quantization/#static-quantization" target="_blank" rel="noopener">A Visual Guide to Quantization</a>
+            <span class="read-comment">&mdash; clearest visual explanation I&rsquo;ve read; symmetric vs asymmetric finally clicked.</span>
+          </p>
+        </article>
       </section>
 
       <section id="blog" aria-labelledby="blog-h">
