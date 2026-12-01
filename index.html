@@ -9,7 +9,13 @@
     <meta name="description" content="Kaitlyn Nguyen is a software engineer at Tesla. Personal site: work, book notes on Applied AI for Drug Discovery, photography, and interests." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://khanhcodes.github.io" />
+    <link rel="preconnect" href="https://khanhcodes.github.io" crossorigin />
+    <link rel="prefetch" href="https://khanhcodes.github.io/notes/" as="document" />
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="speculationrules">
+      {"prefetch":[{"source":"document","where":{"selector_matches":"a.notes-link"},"eagerness":"moderate"}],"prerender":[{"source":"document","where":{"selector_matches":"a.notes-link"},"eagerness":"conservative"}]}
+    </script>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
       a { min-height: 2rem; }
@@ -168,7 +174,7 @@
       /* education: flat */
       .edu { padding: 1.45rem 0 1.55rem; border-bottom: 1px solid var(--rule); }
       .edu h3 { font-family: var(--font-serif); margin: 0 0 0.25rem; font-size: 1.28rem; font-weight: 600; }
-      .edu h3 em { font-style: italic; font-weight: 500; }
+      .edu h3 em { font-style: normal; font-weight: 600; }
       .edu p { margin: 0; color: var(--ink-soft); font-size: 1.03rem; }
       .edu .gpa { color: var(--accent); font-weight: 600; }
 
@@ -178,9 +184,9 @@
       footer a:hover { color: var(--accent); }
       footer .sig { font-family: var(--font-serif); font-style: italic; color: var(--accent); font-size: 1.12rem; }
 
-      .wrap { animation: pageIn 0.45s ease both; transition: opacity 0.28s ease, transform 0.28s ease; }
-      body.is-leaving .wrap { opacity: 0; transform: translateY(-6px); transition: opacity 0.28s ease, transform 0.28s ease; }
-      @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      .wrap { animation: pageIn 0.22s ease both; transition: opacity 0.12s ease, transform 0.12s ease; will-change: opacity, transform; }
+      body.is-leaving .wrap { opacity: 0; transform: translateY(-4px); transition: opacity 0.12s ease, transform 0.12s ease; }
+      @keyframes pageIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; } .wrap { animation: none; transition: none; } body.is-leaving .wrap { transition: none; }
       }
@@ -364,11 +370,11 @@
         </div>
         <article class="interest">
           <h3>ML x Biology</h3>
-          <p>Where the reading above comes from: drug discovery, genomics, and how models handle messy biological data. Started with research at UGA and never really left.</p>
+          <p>My passion for ML applications in biology and healthcare started from my high school drug discovery project and never really left. It is still what I keep coming back to, and a big part of why I am reading the book above.</p>
         </article>
         <article class="interest">
           <h3>Fashion design</h3>
-          <p>Designing dreamy, princess-like dresses under KNNxLab. Sketch first, made to order when someone falls in love with a look.</p>
+          <p>Following my childhood dream and designing dreamy, princess-like dresses for fun under the KNNxLab project. If you are serious about ordering, let me know!</p>
         </article>
         <article class="interest">
           <h3>AI video &amp; visual experiments</h3>
@@ -432,15 +438,39 @@
     </div>
     <script>
       (function () {
+        var NOTES_URL = "https://khanhcodes.github.io/notes/";
         var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var prefetched = false;
+        function warmNotes() {
+          if (prefetched) return;
+          prefetched = true;
+          try {
+            if (!document.querySelector('link[rel="prefetch"][href="' + NOTES_URL + '"]')) {
+              var l = document.createElement("link");
+              l.rel = "prefetch"; l.href = NOTES_URL; l.as = "document";
+              document.head.appendChild(l);
+            }
+            // Low-priority fetch warms HTTP cache / connection in browsers that ignore prefetch for cross navigation
+            if (window.fetch) fetch(NOTES_URL, { credentials: "omit", priority: "low" }).catch(function () {});
+          } catch (e) {}
+        }
+        // Warm as soon as the page is idle so the click feels instant, without competing with first paint
+        if ("requestIdleCallback" in window) requestIdleCallback(warmNotes, { timeout: 1200 });
+        else window.setTimeout(warmNotes, 400);
+        window.addEventListener("load", function () { window.setTimeout(warmNotes, 150); });
+
         var links = document.querySelectorAll("a.notes-link");
         links.forEach(function (a) {
+          ["pointerenter", "focus", "touchstart"].forEach(function (ev) {
+            a.addEventListener(ev, warmNotes, { passive: true });
+          });
           a.addEventListener("click", function (e) {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            if (reduce) return;
+            if (reduce) return; // navigate immediately, no fade delay
             e.preventDefault();
             document.body.classList.add("is-leaving");
-            window.setTimeout(function () { window.location.href = a.href; }, 260);
+            // Snappy fade: 90ms (was 260ms) — just enough to be smooth, not a wait
+            window.setTimeout(function () { window.location.href = a.href; }, 90);
           });
         });
         window.addEventListener("pageshow", function () {
