@@ -1151,6 +1151,104 @@
         .chapter-overview { padding: 1.2rem 1.15rem 1.3rem; }
       }
 </style>
+<style>
+      /* ================= MOBILE FRIENDLINESS (Chapter 2 first) =================
+         Phone-only overrides, placed last so they win over every block
+         above. Desktop rendering is untouched: everything here lives
+         inside max-width media queries. Goals for the chapter notes on
+         a phone: no sideways scrolling anywhere (code and formulas wrap
+         instead of sliding), comfortable tap targets, a tidy two-column
+         section grid instead of ragged chips, tighter headings and
+         spacing, and no lazy-render jumps while scrolling. */
+      @media (max-width: 900px) {
+        /* Never let any single element push the page sideways. */
+        html, body { overflow-x: hidden; }
+        img, pre, table, .formula, figure.fig { max-width: 100%; }
+        /* Lazy off-screen rendering causes blank flashes and scroll
+           jumps on phone browsers; render sections plainly there. */
+        section.ch { content-visibility: visible; contain-intrinsic-size: none; padding-top: 2rem; }
+        /* Mobile section nav: uniform two-column grid of tappable
+           tiles, replacing the ragged variable-width chip row. */
+        .side-mobile-label {
+          font-family: "IBM Plex Mono", ui-monospace, monospace;
+          font-size: .7rem; letter-spacing: .13em; text-transform: uppercase;
+          color: var(--muted); font-weight: 600; margin: 0 0 .55rem;
+        }
+        #view-chapter .side-mobile nav.toc {
+          display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-bottom: 0;
+        }
+        #view-chapter .side-mobile nav.toc a {
+          display: flex; align-items: center; gap: .45rem;
+          min-height: 2.75rem; padding: .5rem .65rem;
+          font-size: .84rem; line-height: 1.35; border-radius: 6px;
+        }
+        #view-chapter .side-mobile nav.toc a .n { flex: none; }
+        /* Code and formulas wrap to the screen instead of forcing a
+           sideways scroll inside a small box. */
+        #notes pre.code {
+          white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+          overflow-x: visible; font-size: .78rem; line-height: 1.55;
+          padding: .85rem .9rem;
+        }
+        #notes .formula {
+          white-space: normal; overflow-x: visible; overflow-wrap: anywhere;
+          text-align: left; font-size: .82rem; line-height: 1.6;
+          padding: .8rem .9rem;
+        }
+        #notes ol.steps .sb .tools { overflow-wrap: anywhere; }
+        /* Long links (DOI, footer source) break instead of overflowing. */
+        .meta-chips li, .meta-chips a, footer.colophon a { overflow-wrap: anywhere; }
+        /* Stacked table cards get a little more air and clearer labels. */
+        table.tbl tr { padding: .55rem 0 .65rem; }
+        table.tbl td { padding: .28rem 0; font-size: .94rem; line-height: 1.6; }
+        table.tbl td::before { margin-bottom: .12rem; }
+        table.tbl td:first-child { font-size: 1rem; padding-top: .35rem; }
+        /* Stats: two tidy columns that can never exceed the screen. */
+        .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.2rem; }
+        /* Glossary search at 16px stops iOS auto-zoom on focus, and
+           the field is a full-height tap target. */
+        .gloss-tools input { font-size: 1rem; min-height: 2.75rem; }
+        .gloss-tools { margin-bottom: 1rem; }
+        /* Book-view chapter rows wrap: page range and the Read link
+           drop to their own line instead of crushing the title. */
+        .chapter-row { flex-wrap: wrap; row-gap: .1rem; padding: .7rem .5rem; }
+        .chapter-row .ct { flex: 1 1 calc(100% - 2.4rem); }
+        .chapter-row .cp { white-space: normal; margin-left: 2.2rem; }
+        .chapter-row .go { white-space: normal; }
+        a.chapter-row { min-height: 2.75rem; }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 1rem; line-height: 1.7; }
+        .wrap { padding: 0 1rem 3.5rem; }
+        /* Chapter header scales down and breathes less. */
+        .chap-head { padding-top: 1.5rem; }
+        #notes .chap-head h1 { font-size: 1.62rem; line-height: 1.22; margin: .55rem 0 .6rem; }
+        .authors { font-size: .88rem; line-height: 1.55; }
+        .crumbs { font-size: .84rem; margin-top: 1.2rem; line-height: 1.55; }
+        .meta-chips { line-height: 1.7; }
+        .chapter-overview { padding: 1.15rem 1.05rem 1.25rem; margin-top: 1.6rem; border-radius: 6px; }
+        .chapter-overview .big-idea p { font-size: 1rem; line-height: 1.62; }
+        .chapter-overview .objectives li { font-size: .94rem; }
+        .side-mobile { margin-top: 1.3rem; }
+        /* Section headings: smaller serif, tighter rule spacing. */
+        .sec-head { gap: .6rem; padding-bottom: .4rem; margin-bottom: 1rem; }
+        .sec-num { font-size: 1.12rem; }
+        h2.sec-title { font-size: 1.3rem; line-height: 1.28; }
+        #notes h3.sub, #notes .challenge h4 { margin-top: 1.5rem; }
+        figure.fig { margin: 1.2rem 0 1.4rem; }
+        figure.fig figcaption { font-size: .82rem; }
+        ol.steps li { gap: .7rem; padding: .55rem 0; }
+        ol.steps .sn { width: 1.5rem; height: 1.5rem; font-size: .78rem; }
+        .keyline { padding-left: .7rem; }
+        .back-link { display: block; padding: .6rem 0; margin-top: 1.2rem; }
+        footer.colophon { margin-top: 2.6rem; }
+      }
+      @media (max-width: 380px) {
+        #notes .chap-head h1 { font-size: 1.5rem; }
+        #view-chapter .side-mobile nav.toc a { font-size: .8rem; padding: .5rem .55rem; }
+        .stat-row { grid-template-columns: 1fr; }
+      }
+</style>
   </head>
   <body>
     <div id="progress" aria-hidden="true"></div>
@@ -1300,7 +1398,8 @@
 
       <!-- mobile nav -->
       <div class="side-mobile">
-        <nav class="toc" aria-label="Chapter sections">
+        <p class="side-mobile-label" id="mobile-toc-label">In this chapter</p>
+        <nav class="toc" aria-label="Chapter sections" aria-labelledby="mobile-toc-label">
           <a href="#s1"><span class="n">1</span>Introduction</a>
           <a href="#s2"><span class="n">2</span>Databases</a>
           <a href="#s3"><span class="n">3</span>Data types &amp; representations</a>
