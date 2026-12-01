@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>My Notes on This Book — Chapter 2: Data Mining &amp; Integration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      /* Minimalist researcher-blog style: clean type, white space, hairlines. */
+      * { box-sizing: border-box; }
+      :root {
+        --paper: #ffffff;
+        --panel: #ffffff;
+        --panel-2: #f7f7f4;
+        --ink: #1b1b18;
+        --ink-soft: #40403c;
+        --muted: #7a7a74;
+        --rule: #e5e5df;
+        --accent: #2b5ea7;
+        --accent-ink: #2b5ea7;
+        --accent-soft: #f7f7f4;
+        --hl: transparent;
+        --warn-bg: #faf8f1;
+        --code-bg: #f7f7f4;
+        --code-ink: #26292e;
+        --good: #2e7d46;
+        --good-bg: #eff6f1;
+        --bad: #b3372c;
+        --bad-bg: #faf0ee;
+        --shadow: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #121211;
+          --panel: #121211;
+          --panel-2: #1c1c1a;
+          --ink: #e9e9e4;
+          --ink-soft: #c6c6bf;
+          --muted: #8f8f88;
+          --rule: #2b2b28;
+          --accent: #8fb0dd;
+          --accent-ink: #8fb0dd;
+          --accent-soft: #1c1c1a;
+          --warn-bg: #1e1c15;
+          --code-bg: #1c1c1a;
+          --code-ink: #d9d9d3;
+          --good: #6fce93;
+          --good-bg: #16281c;
+          --bad: #ef9a8c;
+          --bad-bg: #2c1a17;
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+      ::selection { background: #e9e9e2; }
+      @media (prefers-color-scheme: dark) { ::selection { background: #33332e; } }
+      #progress {
+        position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+        background: var(--ink); z-index: 60;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 5rem; }
+
+      /* ---------- chapter header ---------- */
+      .bookline {
+        padding: 2rem 0 0;
+        font-size: .85rem; color: var(--muted);
+        display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; align-items: baseline;
+      }
+      .bookline strong { color: var(--ink-soft); font-weight: 600; }
+      .chap-head { padding: 2.2rem 0 0; }
+      .chap-kicker {
+        font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--muted); font-weight: 600;
+      }
+      h1 {
+        font-family: "IBM Plex Serif", Georgia, serif;
+        font-size: clamp(1.75rem, 4.6vw, 2.55rem);
+        line-height: 1.18; font-weight: 600; margin: .7rem 0 .7rem;
+        max-width: 24ch; letter-spacing: -0.01em;
+      }
+      .authors { color: var(--muted); font-size: .93rem; margin: 0 0 1.1rem; line-height: 1.55; }
+      .meta-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+      .meta-chips li {
+        font-size: .76rem; font-family: "IBM Plex Mono", monospace;
+        border: 1px solid var(--rule); border-radius: 3px;
+        padding: .18rem .6rem; color: var(--muted);
+      }
+      .meta-chips a { color: var(--accent-ink); text-decoration: none; }
+      .meta-chips a:hover { text-decoration: underline; }
+
+      .big-idea { margin-top: 2.4rem; padding: 1.3rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+      .big-idea h2 {
+        margin: 0 0 .45rem; font-size: .74rem; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--muted); font-weight: 600;
+      }
+      .big-idea p { margin: 0; font-size: 1.14rem; line-height: 1.65; font-family: "IBM Plex Serif", Georgia, serif; }
+      .objectives { margin-top: 1.8rem; }
+      .objectives h2 { margin: 0 0 .5rem; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; font-family: "IBM Plex Sans", sans-serif; }
+      .objectives ul { margin: 0; padding-left: 1.2rem; }
+      .objectives li { margin: .35rem 0; }
+      .hl { font-weight: 600; }
+      strong.k { font-weight: 600; }
+
+      /* ---------- layout ---------- */
+      .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 3rem; margin-top: 3rem; align-items: start; }
+      aside.side { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; padding-right: .3rem; }
+      .side h3 {
+        font-size: .72rem; letter-spacing: .13em; text-transform: uppercase;
+        color: var(--muted); margin: 0 0 .6rem; font-weight: 600;
+      }
+      nav.toc { display: flex; flex-direction: column; gap: 1px; margin-bottom: 2rem; }
+      nav.toc a {
+        color: var(--muted); text-decoration: none; font-size: .88rem;
+        padding: .34rem .4rem; line-height: 1.45;
+        display: flex; gap: .5rem; align-items: baseline; min-height: 2.25rem;
+      }
+      nav.toc a .n { font-family: "IBM Plex Mono", monospace; font-size: .74rem; color: var(--muted); flex: none; }
+      nav.toc a:hover { color: var(--ink); }
+      nav.toc a.active { color: var(--ink); font-weight: 600; }
+      .chapters { list-style: none; margin: 0; padding: 0; }
+      .chapters li {
+        display: flex; gap: .5rem; padding: .3rem .1rem; font-size: .79rem;
+        color: var(--muted); line-height: 1.45; align-items: baseline;
+      }
+      .chapters li .cn { font-family: "IBM Plex Mono", monospace; font-size: .7rem; flex: none; width: 1.4rem; color: var(--muted); }
+      .chapters li.done { color: var(--ink-soft); }
+      .chapters li.here { color: var(--ink); font-weight: 600; }
+      .tag {
+        font-size: .62rem; font-family: "IBM Plex Mono", monospace;
+        border-radius: 3px; padding: .06rem .36rem; flex: none; white-space: nowrap;
+        color: var(--muted); border: 1px solid var(--rule);
+      }
+      .tag.now { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .tag.done { color: var(--ink-soft); }
+
+      /* ---------- sections ---------- */
+      section.ch { scroll-margin-top: 1.2rem; padding-top: 2.6rem; }
+      section.ch:first-of-type { padding-top: .2rem; }
+      .sec-head { display: flex; gap: .9rem; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: .5rem; margin-bottom: 1.2rem; }
+      .sec-num {
+        font-family: "IBM Plex Serif", serif; font-size: 1.3rem; font-weight: 600;
+        color: var(--muted); line-height: 1; flex: none;
+      }
+      h2.sec-title { font-family: "IBM Plex Serif", serif; font-size: 1.5rem; line-height: 1.25; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+      h3.sub {
+        font-family: "IBM Plex Serif", serif; font-size: 1.14rem; font-weight: 600;
+        margin: 2rem 0 .45rem; scroll-margin-top: 1.2rem;
+      }
+      h3.sub .subn { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: .88rem; margin-right: .45rem; font-weight: 400; }
+      p { margin: .6rem 0; }
+      ul.tight, ol.tight { margin: .45rem 0 .9rem; padding-left: 1.25rem; }
+      ul.tight li, ol.tight li { margin: .38rem 0; }
+      main a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+      code {
+        font-family: "IBM Plex Mono", monospace; font-size: .85em;
+        background: var(--panel-2);
+        border-radius: 3px; padding: .06em .3em; overflow-wrap: anywhere;
+      }
+      pre.code {
+        background: var(--code-bg); color: var(--code-ink);
+        border: 1px solid var(--rule);
+        border-radius: 4px; padding: .95rem 1.05rem; overflow-x: auto;
+        font-family: "IBM Plex Mono", monospace; font-size: .82rem; line-height: 1.6;
+        margin: .8rem 0 1rem;
+      }
+      pre.code code { background: none; border: none; padding: 0; font-size: inherit; color: inherit; }
+      .code-cap { font-size: .88rem; color: var(--muted); margin: -.5rem 0 1rem; }
+
+      .def { background: var(--panel-2); border-radius: 4px; padding: .95rem 1.1rem; margin: 1.1rem 0; }
+      .def .dt { font-weight: 600; font-family: "IBM Plex Serif", serif; }
+      .def p { margin: .3rem 0 0; }
+      .note { background: var(--warn-bg); border-radius: 4px; padding: .95rem 1.1rem; margin: 1.1rem 0; }
+      .note .nt { font-weight: 600; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .25rem; }
+      .note p { margin: 0; }
+      .margin-note { background: var(--panel-2); border-radius: 4px; padding: .95rem 1.1rem; margin: 1.1rem 0; }
+      .margin-note .nt { font-weight: 600; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .25rem; }
+      .margin-note p { margin: 0; }
+
+      .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.4rem; margin: 1.4rem 0; }
+      .stat { border-top: 1px solid var(--rule); padding-top: .55rem; }
+      .stat .v { font-family: "IBM Plex Serif", serif; font-size: 1.45rem; font-weight: 600; color: var(--ink); line-height: 1.15; }
+      .stat .l { font-size: .83rem; color: var(--muted); margin-top: .3rem; line-height: 1.5; }
+
+      /* tables */
+      .tblwrap { margin: .9rem 0 1.2rem; }
+      table.tbl { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.55; }
+      table.tbl th {
+        text-align: left; padding: .5rem .8rem .5rem 0;
+        font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+        border-bottom: 2px solid var(--ink);
+      }
+      table.tbl td { padding: .6rem .8rem .6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+      table.tbl tr:last-child td { border-bottom: none; }
+      table.tbl td:first-child { font-weight: 600; white-space: nowrap; }
+      .tbl-note { font-size: .86rem; color: var(--muted); margin: -.6rem 0 1.1rem; }
+
+      /* pipeline steps */
+      ol.steps { list-style: none; margin: 1rem 0 1.2rem; padding: 0; }
+      ol.steps li {
+        padding: .65rem 0; display: flex; gap: .9rem; align-items: flex-start;
+        border-bottom: 1px solid var(--rule);
+      }
+      ol.steps li:last-child { border-bottom: none; }
+      ol.steps .sn {
+        flex: none; width: 1.65rem; height: 1.65rem; border-radius: 50%;
+        border: 1px solid var(--muted); color: var(--muted);
+        font-size: .82rem; font-weight: 600;
+        display: flex; align-items: center; justify-content: center; margin-top: .15rem;
+      }
+      ol.steps .sb strong { display: block; font-size: .98rem; }
+      ol.steps .sb span { font-size: .93rem; color: var(--ink-soft); }
+      ol.steps .sb .tools { display: block; font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--muted); margin-top: .25rem; }
+
+      /* case cards */
+      .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: .6rem 0 1.2rem; }
+      .case { padding: .95rem 0 .35rem; border-top: 1px solid var(--rule); }
+      .case .cm { display: flex; flex-wrap: wrap; gap: .35rem .55rem; align-items: baseline; margin-bottom: .3rem; }
+      .case .cn2 { font-family: "IBM Plex Serif", serif; font-weight: 600; font-size: 1rem; }
+      .case .cy { font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--muted); }
+      .case .ctask { font-size: .7rem; font-family: "IBM Plex Mono", monospace; color: var(--muted); }
+      .case .ctask::before { content: "— "; }
+      .case p { margin: .2rem 0; font-size: .93rem; color: var(--ink-soft); line-height: 1.65; }
+      .case p strong { color: var(--ink); }
+
+      .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.1rem 0 1.2rem; }
+      .versus .col { border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.15rem; }
+      .versus h4 { margin: 0 0 .45rem; font-family: "IBM Plex Serif", serif; font-size: 1.02rem; font-weight: 600; }
+      .versus p, .versus li { font-size: .93rem; }
+      .versus ul { margin: .3rem 0; padding-left: 1.1rem; }
+
+      .formula {
+        background: var(--panel-2); border-radius: 4px; padding: .85rem 1.1rem;
+        font-family: "IBM Plex Mono", monospace; font-size: .9rem; text-align: center; margin: .9rem 0;
+        overflow-x: auto;
+      }
+
+      /* challenges */
+      .challenges { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+      .challenge { border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.15rem; }
+      .challenge h4 { margin: 0 0 .4rem; font-family: "IBM Plex Serif", serif; font-size: 1.02rem; font-weight: 600; }
+      .challenge h4 .cnum { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: .84rem; margin-right: .4rem; font-weight: 400; }
+      .challenge p { font-size: .93rem; margin: .35rem 0; color: var(--ink-soft); line-height: 1.65; }
+      .challenge .fix b { color: var(--ink); font-weight: 600; }
+
+      /* glossary */
+      .gloss-tools { display: flex; gap: .6rem; align-items: center; margin: .6rem 0 1.2rem; flex-wrap: wrap; }
+      .gloss-tools input {
+        flex: 1 1 220px; padding: .5rem .75rem; border-radius: 4px;
+        border: 1px solid var(--rule); background: var(--panel); color: var(--ink);
+        font: inherit; font-size: .95rem;
+      }
+      .gloss-tools input:focus { outline: 1px solid var(--muted); outline-offset: 0; }
+      .gloss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+      .gterm { padding: .8rem 0; border-top: 1px solid var(--rule); }
+      .gterm .gt { font-weight: 600; font-family: "IBM Plex Serif", serif; font-size: .99rem; }
+      .gterm p { margin: .2rem 0 0; font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
+      .gterm.hidden { display: none; }
+      #gloss-empty { color: var(--muted); font-size: .92rem; display: none; }
+
+      /* quiz */
+      .quiz-head { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: .4rem; }
+      .score-pill {
+        font-family: "IBM Plex Mono", monospace; font-size: .83rem;
+        border: 1px solid var(--rule); border-radius: 999px; padding: .22rem .75rem; color: var(--ink-soft);
+      }
+      .quiz-q { border: 1px solid var(--rule); border-radius: 4px; padding: 1.05rem 1.15rem; margin: .9rem 0; }
+      .quiz-q .qq { font-weight: 600; margin: 0 0 .65rem; }
+      .quiz-q .qq .qn { font-family: "IBM Plex Mono", monospace; color: var(--muted); margin-right: .45rem; font-size: .84rem; font-weight: 400; }
+      .opts { display: grid; gap: .45rem; }
+      .opt {
+        text-align: left; font: inherit; font-size: .94rem; cursor: pointer; line-height: 1.5;
+        background: var(--panel); border: 1px solid var(--rule); border-radius: 4px;
+        padding: .55rem .8rem; color: var(--ink); width: 100%;
+      }
+      .opt:hover { border-color: var(--muted); }
+      .opt.correct { background: var(--good-bg); border-color: var(--good); font-weight: 600; }
+      .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+      .opt:disabled { cursor: default; }
+      .expl { display: none; margin-top: .7rem; font-size: .92rem; background: var(--panel-2); border-radius: 4px; padding: .65rem .85rem; line-height: 1.6; }
+      .expl.show { display: block; }
+      .quiz-actions { margin-top: 1.1rem; display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+      .btn {
+        font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+        background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 4px;
+        padding: .5rem 1.05rem; min-height: 2.5rem;
+      }
+      .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+      .btn.ghost:hover { border-color: var(--muted); }
+
+      .takeaways { border: 1px solid var(--rule); border-radius: 4px; padding: 1.05rem 1.25rem; }
+      .takeaways ol { margin: .3rem 0; padding-left: 1.3rem; }
+      .takeaways li { margin: .5rem 0; }
+
+      footer.colophon {
+        margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.2rem;
+        font-size: .87rem; color: var(--muted); line-height: 1.65;
+      }
+      footer.colophon p { margin: .35rem 0; }
+      footer.colophon a { color: var(--accent-ink); }
+
+      /* ---------- mobile ---------- */
+      .side-mobile { display: none; }
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; gap: 0; margin-top: 1.8rem; }
+        aside.side { display: none; }
+        .side-mobile { display: block; margin-top: 1.6rem; }
+        .side-mobile nav.toc { flex-direction: row; flex-wrap: wrap; gap: .4rem; margin-bottom: 0; }
+        .side-mobile nav.toc a { border: 1px solid var(--rule); font-size: .84rem; padding: .35rem .6rem; border-radius: 4px; color: var(--ink-soft); }
+        .side-mobile details {
+          border: 1px solid var(--rule); border-radius: 4px;
+          padding: .4rem .9rem .8rem; margin-top: .9rem;
+        }
+        .side-mobile summary { cursor: pointer; font-weight: 600; font-size: .92rem; padding: .3rem 0; }
+        .cases, .versus, .challenges, .gloss-grid { grid-template-columns: 1fr; }
+        table.tbl thead { display: none; }
+        table.tbl, table.tbl tbody, table.tbl tr, table.tbl td { display: block; width: 100%; }
+        table.tbl tr { border-bottom: 1px solid var(--rule); padding: .35rem 0; }
+        table.tbl tr:last-child { border-bottom: none; }
+        table.tbl td { border-bottom: none; padding: .22rem 0; }
+        table.tbl td:first-child { white-space: normal; padding-top: .5rem; }
+        table.tbl td::before {
+          content: attr(data-label); display: block; font-size: .66rem;
+          letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600;
+        }
+        table.tbl td:first-child::before { display: none; }
+        h1 { max-width: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+</style>
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    <div class="wrap">
+
+      <p class="bookline">
+        <span><strong>Applied Artificial Intelligence for Drug Discovery</strong> — edited by Antonio Lavecchia · Springer, 2026</span>
+        <span>My reading notes, chapter by chapter</span>
+      </p>
+
+      <header class="chap-head">
+        <div class="chap-kicker">Chapter 2 · Lecture Notes</div>
+        <h1>Data Mining and Integration Approaches in AI-Driven Drug Discovery</h1>
+        <p class="authors">Stefanos Tsimenidis, Eleni Vrochidou &amp; George A. Papakostas — MLV Research Group, Department of Informatics, Democritus University of Thrace, Kavala, Greece</p>
+        <ul class="meta-chips">
+          <li>pp. 21–72</li>
+          <li>6 sections</li>
+          <li><a href="https://doi.org/10.1007/978-3-031-98022-0_2">doi: 10.1007/978-3-031-98022-0_2</a></li>
+        </ul>
+
+        <div class="big-idea">
+          <h2>The chapter in one sentence</h2>
+          <p>No single dataset can describe a biological system, so AI-driven drug discovery stands or falls on <span class="hl">how well you gather, clean, represent and integrate data</span> — from public databases, from the biomedical literature via text mining, and from both combined.</p>
+        </div>
+
+        <div class="objectives">
+          <h2>After studying these notes you should be able to…</h2>
+          <ul>
+            <li>Explain <strong class="k">why</strong> data integration is unavoidable in drug discovery (and quote the &lt;1% database-overlap figure).</li>
+            <li>Pull data programmatically from <strong class="k">PubChem</strong> (PUG-REST), <strong class="k">ChEMBL</strong> (Python client) and <strong class="k">DrugBank</strong> (SQL joins).</li>
+            <li>Choose a representation for molecules (<strong class="k">SMILES</strong>, one-hot, fingerprints) and for text (<strong class="k">BOW, n-grams, TF-IDF, embeddings</strong>) — and defend the trade-offs.</li>
+            <li>Distinguish <strong class="k">dataset-level</strong> from <strong class="k">model-level</strong> integration, and NER from relation extraction.</li>
+            <li>Walk through the standard <strong class="k">text + data repurposing pipeline</strong> stage by stage, naming the tool used at each stage.</li>
+            <li>Diagnose the five data challenges — shortage, imbalance, unhelpful data, discrepancies, high dimensionality — and name a published fix for each.</li>
+          </ul>
+        </div>
+      </header>
+
+      <!-- mobile nav -->
+      <div class="side-mobile">
+        <nav class="toc" aria-label="Chapter sections">
+          <a href="#s1"><span class="n">1</span>Introduction</a>
+          <a href="#s2"><span class="n">2</span>Databases</a>
+          <a href="#s3"><span class="n">3</span>Data types &amp; representations</a>
+          <a href="#s4"><span class="n">4</span>Mining &amp; integration</a>
+          <a href="#s5"><span class="n">5</span>Challenges</a>
+          <a href="#s6"><span class="n">6</span>Conclusions</a>
+          <a href="#takeaways"><span class="n">★</span>Takeaways</a>
+          <a href="#glossary"><span class="n">A–Z</span>Glossary</a>
+          <a href="#quiz"><span class="n">?</span>Self-check quiz</a>
+        </nav>
+        <details>
+          <summary>All 27 chapters of the book</summary>
+          <ul class="chapters" data-chapters></ul>
+        </details>
+      </div>
+
+      <div class="layout">
+        <aside class="side">
+          <h3>In this chapter</h3>
+          <nav class="toc" id="toc" aria-label="Chapter sections">
+            <a href="#s1"><span class="n">1</span>Introduction: why data is the bottleneck</a>
+            <a href="#s2"><span class="n">2</span>Databases &amp; programmatic access</a>
+            <a href="#s3"><span class="n">3</span>Data types &amp; representations</a>
+            <a href="#s4"><span class="n">4</span>Data &amp; text mining and integration</a>
+            <a href="#s5"><span class="n">5</span>Challenges</a>
+            <a href="#s6"><span class="n">6</span>Discussion &amp; conclusions</a>
+            <a href="#takeaways"><span class="n">★</span>Key takeaways</a>
+            <a href="#glossary"><span class="n">A–Z</span>Glossary</a>
+            <a href="#quiz"><span class="n">?</span>Self-check quiz</a>
+          </nav>
+          <h3>The whole book</h3>
+          <ul class="chapters" data-chapters></ul>
+        </aside>
+
+        <main>
+
+          <!-- ================= SECTION 1 ================= -->
+          <section class="ch" id="s1">
+            <div class="sec-head"><span class="sec-num">1</span><h2 class="sec-title">Introduction — why data is the bottleneck</h2></div>
+
+            <p>Drug development from first idea to an FDA-approved product can take <strong class="k">15 years</strong> and cost <strong class="k">over one billion dollars</strong> (Kaitin 2010). A big reason is the size of the search problem: the chemical space of all possible small molecules is estimated at <span class="hl">10<sup>30</sup>–10<sup>60</sup> molecules</span>. Searching that space physically in a lab is hopeless; searching it digitally is tractable — which is why AI, machine learning (ML) and neural networks (NNs) have become central to drug discovery.</p>
+
+            <p>But data-driven discovery runs into a structural problem: <strong class="k">biological systems are too complex for any single dataset to describe</strong>. A biological system can be viewed at many levels of organisation — the information in genes, the expression of genes inside individual cells, the properties of proteins, and the interactions between compounds, genes, proteins and diseases. <em>Each level contains information about the system that is absent from the other levels.</em> Meanwhile the facts are scattered: chemical formulas live in one repository, target-protein attributes in another, interactions and side effects in several more. No simple query on one public database retrieves the full picture.</p>
+
+            <div class="def">
+              <span class="dt">The chapter's three strategies</span>
+              <p>Researchers respond to the scattered-data problem in three main ways, and the whole chapter is organised around them:</p>
+              <ul class="tight">
+                <li><strong class="k">Multi-source integration</strong> — acquire data from multiple repositories and integrate them computationally (§2, §4.1).</li>
+                <li><strong class="k">Text mining</strong> — comb the biomedical literature for knowledge that never made it into a database (§4.2).</li>
+                <li><strong class="k">Text + data integration</strong> — combine mined text with database querying, pulling whatever each project needs (§4.3).</li>
+              </ul>
+            </div>
+
+            <h3 class="sub">Why you can't just pick one database</h3>
+            <p>Even for a project that needs only <em>one type</em> of data, one database is rarely enough. Chemical databases hold millions of compounds in total, yet an analysis of five popular databases found that <span class="hl">less than 1% of the total compounds are common to all of them</span> (Isigkeit et al. 2022). Deep learning makes this worse: deep networks need large training volumes to work properly, and Fan &amp; Shi (2022) showed experimentally that the bigger the training set, the better a protein–ligand affinity model performs. The good news: the supply keeps growing — the <em>Nucleic Acids Research</em> annual survey counted <strong class="k">1,764 molecular-biology databases by 2023</strong>.</p>
+
+            <div class="stat-row">
+              <div class="stat"><div class="v">10<sup>30</sup>–10<sup>60</sup></div><div class="l">Estimated size of small-molecule chemical space</div></div>
+              <div class="stat"><div class="v">&lt; 1%</div><div class="l">Compounds shared by five popular chemical databases (Isigkeit et al. 2022)</div></div>
+              <div class="stat"><div class="v">1,764</div><div class="l">Molecular-biology databases catalogued by 2023 (NAR survey)</div></div>
+              <div class="stat"><div class="v">~15 yrs / $1B+</div><div class="l">Typical time and cost to bring one drug to approval</div></div>
+            </div>
+
+            <h3 class="sub">Why the literature can't be read by humans</h3>
+            <p>Most biomedical and pharmaceutical knowledge is <strong class="k">not</strong> in databases at all — it sits in scientific publications and other unstructured text. And the volume defeats manual reading:</p>
+            <ul class="tight">
+              <li>A PubMed search for <em>"kinase inhibitor"</em> returns <strong class="k">380,961 abstracts</strong>, growing by ~18,403 per year over the last 15 years.</li>
+              <li><em>"Prostate cancer"</em> returns <strong class="k">234,962 abstracts</strong>, growing by ~11,169 per year.</li>
+            </ul>
+            <p>No expert — or committee of experts — can read, assimilate and continuously monitor that. Hence <strong class="k">text mining</strong>: the computational extraction of patterns and concept associations from large volumes of unstructured text (Hearst 1999). Biomedical NLP/text mining is ~30 years old, with applications including named entity recognition, relation extraction, summarisation, knowledge extraction from image captions, and question answering. An internal Biogen Idec study of library research requests found most centred on <em>drugs and diseases</em> (fewer on genes and proteins), drawing on publications, in-house repositories and patents — and concluded text mining should be applied for better knowledge discovery (Roberts &amp; Hayes 2008).</p>
+
+            <div class="margin-note">
+              <span class="nt">What to integrate — the Hodos et al. (2016) checklist</span>
+              <p>Chemical structures of compounds · drug–target interactions · transcriptional profiles of chemical perturbations · phenotypic drug screens · drug–disease associations · drug–side-effect associations · disease-related genomic perturbations. Loging et al. (2007) add: ontologies, protein pathways, gene-knockout phenotypes, amino-acid and DNA sequences, SNPs, disease biomarkers, patient clinical data, and physicochemical properties of drugs.</p>
+            </div>
+
+            <p><strong class="k">Chapter roadmap:</strong> §2 surveys the main public databases and how to query them in code. §3 covers how molecules and text are represented for machines. §4 reviews how researchers actually integrate data and mine text, with case studies. §5 covers the five recurring data challenges and their fixes. §6 draws the conclusions.</p>
+          </section>
+
+          <!-- ================= SECTION 2 ================= -->
+          <section class="ch" id="s2">
+            <div class="sec-head"><span class="sec-num">2</span><h2 class="sec-title">Databases — and how to pull data from them in code</h2></div>
+
+            <p>Public databases hold chemical structures, properties, and interactions with protein targets for huge numbers of compounds. The chapter's Table 1, condensed — learn what each one is <em>for</em>:</p>
+
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th>Database</th><th>What it holds</th><th>Reach for it when…</th></tr></thead>
+                <tbody>
+                  <tr><td>ChEMBL</td><td data-label="Holds">Chemical structures, ADME-T and molecular properties, mechanisms of action, compound–target interactions, therapeutic categories</td><td data-label="Use">You need curated bioactivity data (IC<sub>50</sub>, K<sub>i</sub>…) for model training</td></tr>
+                  <tr><td>PubChem</td><td data-label="Holds">Chemical structures, physicochemical and biological properties</td><td data-label="Use">You need structures/properties at the largest scale (e.g. pretraining corpora)</td></tr>
+                  <tr><td>DrugBank</td><td data-label="Holds">Structures, drug–target and drug–drug interactions, drug reactions, categories</td><td data-label="Use">You need approved-drug knowledge and interaction data</td></tr>
+                  <tr><td>ZINC</td><td data-label="Holds">Structures, physicochemical properties, target genes/proteins, clinical-trial status, purchasability</td><td data-label="Use">You need commercially available, screening-ready compounds</td></tr>
+                  <tr><td>DGIdb</td><td data-label="Holds">Drug–gene interactions</td><td data-label="Use">Final step of repurposing pipelines: "which drugs hit this gene?"</td></tr>
+                  <tr><td>MoleculeNet</td><td data-label="Holds">ML-ready benchmark datasets (structures, properties, classification/regression tasks)</td><td data-label="Use">Fine-tuning and benchmarking models</td></tr>
+                  <tr><td>PDBbind</td><td data-label="Holds">Drug–protein interactions with measured binding affinities</td><td data-label="Use">Affinity prediction</td></tr>
+                  <tr><td>TCGA</td><td data-label="Holds">Cancer genomics and gene-expression data</td><td data-label="Use">Cancer-focused expression profiles</td></tr>
+                  <tr><td>L1000 CMap</td><td data-label="Holds">Gene-expression responses to chemical perturbations</td><td data-label="Use">Linking compounds to the expression changes they cause</td></tr>
+                  <tr><td>KEGG</td><td data-label="Holds">Genes, pathways, genomes</td><td data-label="Use">Pathway context for genes of interest</td></tr>
+                  <tr><td>STRING</td><td data-label="Holds">Protein–protein interactions</td><td data-label="Use">Building PPI networks from a gene list</td></tr>
+                  <tr><td>Gene Ontology</td><td data-label="Holds">Gene-related categorical/functional annotations</td><td data-label="Use">Functional enrichment analysis</td></tr>
+                  <tr><td>Medline / PubMed</td><td data-label="Holds">Biomedical abstracts</td><td data-label="Use">The corpus for text mining</td></tr>
+                  <tr><td>ClinicalTrials.gov</td><td data-label="Holds">Clinical research studies</td><td data-label="Use">Checking whether a candidate drug is already in trials</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="sub"><span class="subn">2.1</span>PubChem — the PUG-REST API</h3>
+            <p>Every PubChem query is a URL with <strong class="k">three fields</strong> after a fixed prolog:</p>
+            <div class="formula">https://pubchem.ncbi.nlm.nih.gov/rest/pug/ &nbsp;/&nbsp; <b>input</b> &nbsp;/&nbsp; <b>operation</b> &nbsp;/&nbsp; <b>output</b></div>
+            <ul class="tight">
+              <li><strong class="k">Input</strong> — which compounds: by name, CID, or SMILES string.</li>
+              <li><strong class="k">Operation</strong> — what you want back: e.g. <code>property/MolecularFormula,CanonicalSMILES</code>.</li>
+              <li><strong class="k">Output</strong> — the format: CSV, XML, TXT, JSON…</li>
+            </ul>
+            <p>Worked example — formula and SMILES of ascorbic acid (vitamin C), looked up by name. Pasting this URL into a browser downloads a CSV:</p>
+            <pre class="code"><code>https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/ascorbic acid/property/MolecularFormula,CanonicalSMILES/csv
+
+"CID","MolecularFormula","CanonicalSMILES"
+54670067,"C6H8O6","C(C(C1C(=C(C(=O)O1)O)O)O)O"</code></pre>
+            <p>The same call from Python, looped over the 20 amino acids to build a pandas DataFrame of CID / name / formula / SMILES:</p>
+            <pre class="code"><code>import requests, pandas as pd
+
+prolog   = 'https://pubchem.ncbi.nlm.nih.gov/'
+pugstart = 'rest/pug/compound/name/'
+pugend   = '/property/MolecularFormula,CanonicalSMILES/csv'
+
+cid, formulas, smiles = [], [], []
+for amino in aminos:                      # the 20 amino-acid names
+    res  = requests.get(prolog + pugstart + amino + pugend)
+    text = res.text.split('\n')[1].split(',')
+    cid.append(text[0]); formulas.append(text[1]); smiles.append(text[2])
+
+df = pd.DataFrame({'cids': cid, 'name': aminos,
+                   'formula': formulas, 'smiles': smiles})</code></pre>
+            <div class="note">
+              <span class="nt">Practical gotcha</span>
+              <p>PubChem queries can be long loops over thousands of identifiers. You <strong>must</strong> throttle yourself: keep a counter in the loop and call <code>time.sleep(1)</code> every few requests, or the server may cancel your query. (Pattern from the chapter: pause after every 5 requests.)</p>
+            </div>
+
+            <h3 class="sub"><span class="subn">2.2</span>ChEMBL — the Python web-resource client</h3>
+            <p>ChEMBL is accessed through the <code>chembl_webresource_client</code> package. The chapter's worked example retrieves inhibitors of a tyrosine kinase. Note the <span class="hl">four-step pattern — it generalises to almost any target-based dataset build</span>:</p>
+            <ol class="steps">
+              <li><span class="sn">1</span><span class="sb"><strong>Find the target's UniProt ID</strong><span>Search UniProt for "tyrosine kinase" → the chapter uses <code>P07948</code> (tyrosine-protein kinase Lyn).</span></span></li>
+              <li><span class="sn">2</span><span class="sb"><strong>Resolve it to a ChEMBL target</strong><span><code>targets_api.get(target_components__accession='P07948')</code> → <code>CHEMBL3905</code>, <em>Homo sapiens</em>, SINGLE PROTEIN.</span></span></li>
+              <li><span class="sn">3</span><span class="sb"><strong>Pull bioactivities with strict filters</strong><span>Only binding assays (<code>assay_type="B"</code>), only <code>type="IC50"</code>, only <code>units="nM"</code>, only exact relations (<code>relation="="</code>) — this is what makes the dataset clean enough to train on. Result: 259 activity rows with SMILES + values.</span></span></li>
+              <li><span class="sn">4</span><span class="sb"><strong>Curate</strong><span>Remove duplicates, drop compounds below your potency threshold, then filter further — Lipinski rules, problematic/reactive substructures.</span></span></li>
+            </ol>
+            <pre class="code"><code>!pip install chembl_webresource_client
+from chembl_webresource_client.new_client import new_client
+
+bioactivities = new_client.activity.filter(
+    target_chembl_id="CHEMBL3905", type="IC50", units="nM",
+    relation="=", assay_type="B"
+).only("activity_id", "molecule_chembl_id", "standard_value",
+       "molecule_structures__canonical_smiles")
+bioactivities = pd.DataFrame.from_records(bioactivities)</code></pre>
+
+            <h3 class="sub"><span class="subn">2.3</span>DrugBank — plain SQL on a relational database</h3>
+            <p>Relational databases like DrugBank are queried with standard SQL and exported as CSV. The three canonical join patterns from the chapter:</p>
+            <pre class="code"><code>-- (a) Link drugs to their targets: drugs ⨝ bonds ⨝ bio_entities
+SELECT d.name, b.type, be.name AS bond_name
+FROM drugs d
+JOIN bonds b         ON b.drug_id  = d.id
+JOIN bio_entities be ON be.biodb_id = b.biodb_id
+ORDER BY d.name;
+
+-- (b) Which categories does each drug belong to?
+SELECT d.name, d.drugbank_id, c.title AS category
+FROM drugs d
+JOIN drug_categorizations dc ON dc.drug_id = d.id
+JOIN categories c            ON c.id = dc.category_id;
+
+-- (c) All interactions a drug participates in (as subject OR affected)
+SELECT d.drugbank_id, d.name, sdi.*
+FROM drugs d
+JOIN structured_drug_interactions sdi
+  ON sdi.subject_drug_id = d.id OR sdi.affected_drug_id = d.id;</code></pre>
+            <p class="code-cap">Takeaway: the access method follows the database's paradigm — REST URL composition (PubChem), a typed client library (ChEMBL), or SQL joins (DrugBank). The skill being taught is the same in all three: <em>specify entities precisely, filter aggressively, export tabular data.</em></p>
+          </section>
+
+          <!-- ================= SECTION 3 ================= -->
+          <section class="ch" id="s3">
+            <div class="sec-head"><span class="sec-num">3</span><h2 class="sec-title">Data types &amp; representations — turning chemistry and text into numbers</h2></div>
+
+            <p>A molecule is a physical arrangement of atoms in 3D space; a computer needs it as numbers. This section is the chapter's catalogue of encodings — first for molecules, then for text, then for everything else.</p>
+
+            <h3 class="sub"><span class="subn">3.0</span>Representing molecules: SMILES, one-hot, fingerprints</h3>
+            <div class="def">
+              <span class="dt">SMILES</span> — Simplified Molecular-Input Line-Entry System (Weininger 1988)
+              <p>The standard linear representation: a string of characters spelling out the nodes and edges of the molecular graph. Acetic acid = <code>CC(=O)O</code> · carbon dioxide = <code>O=C=O</code> · L-alanine = <code>N[C@@H](C)C(=O)O</code>. SMILES strings feed models either as <strong class="k">one-hot encoded matrices</strong> (pad short strings with zeros or truncate long ones to force uniform length) or, via NLP techniques, as learned embeddings.</p>
+            </div>
+            <div class="note">
+              <span class="nt">Why "canonical" SMILES matters</span>
+              <p>One molecule has <em>many</em> valid SMILES strings. <strong>Canonical SMILES</strong> is the standardised form that gives each molecule exactly <span class="hl">one unique string</span> — essential when merging databases, deduplicating, or checking whether a generated molecule already exists (this returns in §5.4).</p>
+            </div>
+            <div class="def">
+              <span class="dt">Molecular fingerprints</span> — fixed-length binary vectors
+              <p>Each bit = "does this substructure occur in the molecule?" (1/0). The two standards: <strong class="k">MACCS keys</strong> — 166 bits, one per predefined structural key; and <strong class="k">ECFP/FCFP</strong> (extended-connectivity fingerprints), computed with a Morgan-algorithm variant that folds in each atom's neighbourhood out to a user-specified radius. Fingerprints are the input for similarity search (Tanimoto) and for classical ML models like random forests.</p>
+            </div>
+
+            <h3 class="sub"><span class="subn">3.1</span>Text data: preprocessing before anything else</h3>
+            <p>Biomedical text (usually article abstracts) must be cleaned before feature extraction. The chapter's Table 2, condensed — know each step <em>and its downside</em>:</p>
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th>Step</th><th>What it does</th><th>Watch out for</th></tr></thead>
+                <tbody>
+                  <tr><td>Lowercasing</td><td data-label="Does">Makes "Proteins" (sentence start) and "proteins" the same token; removes redundancy</td><td data-label="Risk">Case can be meaningful — keep an exception dictionary for terms that must stay intact</td></tr>
+                  <tr><td>Special-character deletion</td><td data-label="Does">Simplifies the dataset</td><td data-label="Risk">Same exception-dictionary fix for terms containing symbols</td></tr>
+                  <tr><td>Stop-word removal</td><td data-label="Does">Deletes articles/pronouns ("the", "this") that appear in all classes and carry no discriminative signal</td><td data-label="Risk">Distorts sentence meaning — bad for chatbots and sequential DL models that need intact sentences</td></tr>
+                  <tr><td>Tokenization</td><td data-label="Does">Splits text into discrete words (usually on whitespace; punctuation splits sentences). Prerequisite for ML</td><td data-label="Risk">Languages that don't use whitespace like English (Chinese, Arabic) need different tokenizers</td></tr>
+                  <tr><td>Stemming</td><td data-label="Does">Chops grammatical suffixes to a stem: "running"→"run", "books"→"book". Simple and fast</td><td data-label="Risk">Over-stemming confuses distinct words; under-stemming leaves redundancy; irregular forms break it</td></tr>
+                  <tr><td>Lemmatization</td><td data-label="Does">Maps variants to the true dictionary form: "are"→"be". Linguistically accurate, less ambiguity</td><td data-label="Risk">Needs expert rules + a dictionary lookup per word → computationally heavier</td></tr>
+                  <tr><td>POS tagging</td><td data-label="Does">Labels each word noun/verb/… — a verb between a drug and a gene can signal a drug→gene influence, so it boosts relation extraction</td><td data-label="Risk">Rule-based tagging is accurate but complex; ML tagging is efficient but adds noise from tagging errors</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tbl-note">Memory hook: <em>stemming truncates, lemmatization converts.</em> Stemming is a blunt chop; lemmatization is a dictionary-aware rewrite.</p>
+
+            <h3 class="sub"><span class="subn">3.1.2</span>From text to dataset: BOW, n-grams, TF-IDF, embeddings</h3>
+            <div class="tblwrap">
+              <table class="tbl">
+                <thead><tr><th>Method</th><th>How it encodes a document</th><th>Strengths</th><th>Weaknesses</th></tr></thead>
+                <tbody>
+                  <tr><td>Bag-of-words (BOW)</td><td data-label="Encoding">One column per unique word in the corpus; value = presence/count of the word in this document</td><td data-label="Strengths">Fast, simple, somewhat explainable</td><td data-label="Weaknesses">Ignores word order and semantics; huge, sparse vectors</td></tr>
+                  <tr><td>n-grams</td><td data-label="Encoding">Like BOW but features are word <em>combinations</em> (bigrams most common) — "black hole" ≠ "black" + "hole"</td><td data-label="Strengths">Captures some multi-word meaning; more accurate than BOW</td><td data-label="Weaknesses">Even higher dimensionality and compute cost; still no real semantics or order</td></tr>
+                  <tr><td>TF-IDF</td><td data-label="Encoding">Weights each word by frequency in this document × rarity across the whole corpus; continuous values, not binary</td><td data-label="Strengths">Down-weights ubiquitous words, up-weights discriminative ones; beats BOW</td><td data-label="Weaknesses">Slower than BOW/n-grams; still ignores semantics and order</td></tr>
+                  <tr><td>Word embeddings</td><td data-label="Encoding">Dense vectors <em>learned</em> by a neural network from the corpus (or pretrained): each word → a low-dimensional float vector</td><td data-label="Strengths">Highest accuracy; captures semantics; works with sequential NNs that respect word order</td><td data-label="Weaknesses">Not explainable; needs a huge corpus to train from scratch</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong class="k">The key contrast to memorise:</strong> handcrafted methods (BOW, n-grams, TF-IDF) produce vectors at least as long as the vocabulary — often <strong class="k">&gt;10,000 dimensions</strong> — and <em>extremely sparse</em> (a given abstract uses only a few of those words). Embeddings are <strong class="k">dense and short (typically 512–2,056 dims)</strong>, and they encode meaning geometrically: "dog" sits closer to "wolf" than to "lion"; "lion" closer to "tiger" than to "wolf".</p>
+            <div class="margin-note">
+              <span class="nt">The pretrained-embedding trade-off</span>
+              <p>Training your own embedding on biomedical text = best accuracy, but needs a huge corpus and compute. Using a generic pretrained embedding = cheap and fast, but it was trained on general text and underperforms on biomedical/medicinal tasks. There is no free lunch — you pay in data or in accuracy.</p>
+            </div>
+
+            <h3 class="sub"><span class="subn">3.2</span>Other data types you'll meet</h3>
+            <ul class="tight">
+              <li><strong class="k">Gene expression profiles</strong> — 2D matrices: rows = cells or patients, columns = genes, values = how active that gene was at capture time.</li>
+              <li><strong class="k">Protein sequences</strong> — strings over a 20-letter alphabet, one character per amino acid.</li>
+              <li><strong class="k">Interaction networks</strong> — drug–drug, drug–gene, drug–protein graphs, stored computationally as matrices (rows/columns = entities, value = interaction or not).</li>
+            </ul>
+
+            <h3 class="sub"><span class="subn">3.3</span>Tools of the trade</h3>
+            <ul class="tight">
+              <li><strong class="k">KNIME</strong> — visual, node-based platform for end-to-end pipelines: each node does one job (load, convert, run Python, visualise, join), and merging datasets = wiring dataset nodes into a join or concatenation node.</li>
+              <li><strong class="k">Text-mining platforms</strong> — RapidMiner, IBM Watson, Voyant Tools, Google Cloud Natural Language API, SAS Text Miner, DiscoverText.</li>
+              <li><strong class="k">Python NLP libraries</strong> — NLTK, Gensim, spaCy, CoreNLP, TextBlob; scikit-learn covers BOW and TF-IDF.</li>
+              <li><strong class="k">Pandas</strong> — the default for tabular manipulation: indexing, joins, conversions, grouping, descriptive statistics.</li>
+            </ul>
+
+            <h3 class="sub">Worked example — the Pandas curation pipeline (learn this sequence)</h3>
+            <p>The chapter walks through cleaning a typical ChEMBL-style table (SMILES, IC<sub>50</sub> value, units in mixed nM/µM, compound ID). The four moves, in order:</p>
+            <ol class="steps">
+              <li><span class="sn">1</span><span class="sb"><strong>Remove duplicates</strong><span><code>df.duplicated().sum()</code> → 1 duplicate (the last row) → <code>df.drop_duplicates(inplace=True)</code>.</span></span></li>
+              <li><span class="sn">2</span><span class="sb"><strong>Remove missing values</strong><span><code>df.isna().sum()</code> → one NaN in the <code>value</code> column → inspect with <code>df[df['value'].isna()]</code> → <code>df = df.dropna().reset_index(drop=True)</code>.</span></span></li>
+              <li><span class="sn">3</span><span class="sb"><strong>Harmonise units</strong><span>IC<sub>50</sub> values are mixed nM and µM — convert everything to nM (µM × 1000) so values are comparable:</span><span class="tools">df.loc[df['units']=='uM','value'] *= 1000</span></span></li>
+              <li><span class="sn">4</span><span class="sb"><strong>Integrate a second dataset by key</strong><span>Join the cleaned compound table with a gene-expression table (<code>rna_df</code>) on the shared compound <code>ID</code>:</span><span class="tools">df = df.join(rna_df.set_index('ID'), on='ID')</span></span></li>
+            </ol>
+            <p>That last join <em>is</em> dataset-level integration in miniature — §4 scales it up.</p>
+          </section>
+
+          <!-- ================= SECTION 4 ================= -->
+          <section class="ch" id="s4">
+            <div class="sec-head"><span class="sec-num">4</span><h2 class="sec-title">Data &amp; text mining and integration — what researchers actually do</h2></div>
+
+            <p>Whatever the project — predicting bioactivity, exploring drug–protein interactions, finding targets, anticipating side effects — two patterns are always present: <strong class="k">(1)</strong> the work is data-driven, extracting insight computationally from stored data; <strong class="k">(2)</strong> some form of integration happens, either of the same data type from different sources, or of several data modalities at once.</p>
+
+            <h3 class="sub"><span class="subn">4.1</span>Data integration</h3>
+            <p>The most basic form: <strong class="k">pool the same data type (usually SMILES) from several databases</strong>, because no single repository holds enough. A recurring recipe appears again and again in the literature — <span class="hl">pretrain a model on a huge general corpus, then fine-tune it on a small task-specific set</span>:</p>
+
+            <div class="cases">
+              <div class="case">
+                <div class="cm"><span class="cn2">ChemBERTa</span><span class="cy">Chithrananda et al. 2020</span><span class="ctask">property prediction</span></div>
+                <p>Transformer pretrained on <strong>77 million SMILES from PubChem</strong>, then fine-tuned on MoleculeNet datasets. The archetype of the pretrain → fine-tune pattern.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Generative RNN + RL</span><span class="cy">Liu et al. 2019</span><span class="ctask">de novo generation</span></div>
+                <p>Generative RNN pretrained on <strong>ZINC</strong> compounds, fine-tuned on <strong>ChEMBL</strong> SMILES. A reinforcement-learning agent steers generation; its reward comes from separate ML models predicting whether a generated compound is bioactive.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">VAE for drug design</span><span class="cy">Zhavoronkov et al. 2019</span><span class="ctask">de novo generation</span></div>
+                <p>VAE pretrained on SMILES from <strong>ZINC + proprietary databases</strong>, fine-tuned with data from <strong>Integrity</strong> (molecules patented by the top-10 pharma companies since 1950) and <strong>ChEMBL</strong>. Preprocessing filtered to structures containing only C, O, N, H, S, Br, Cl, F, and removed compounds with reactive/toxic groups.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Low-data generative design</span><span class="cy">Moret et al. 2020</span><span class="ctask">generation from 5 molecules</span></div>
+                <p>Pretrained on <strong>365k ChEMBL24 SMILES</strong> with bioactivity (EC<sub>50</sub>, IC<sub>50</sub>, K<sub>d</sub>, K<sub>i</sub>) below 1 µM; SMILES one-hot encoded at length 71. Best recipe: <strong>×10 data augmentation, sampling temperature 0.7</strong>. Fine-tuning used only <strong>five</strong> natural-product molecules from MEGx, chosen for mutual similarity (Tanimoto distance on Morgan fingerprints).</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Generative RNN, lab-validated</span><span class="cy">Grisoni et al. 2021</span><span class="ctask">de novo generation</span></div>
+                <p>Pretrained on <strong>657k commercially available compounds</strong>, fine-tuned on ChEMBL26 bioactives. Only canonical SMILES of length ≤ 80 kept. Generated molecules were checked against PubChem, ChEMBL27, SciFinder, SureChEMBL and Reaxys — the model had independently "designed" some already-patented compounds, and several novel ones were <strong>synthesised and confirmed</strong> to have the desired properties.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Generate → screen → synthesise</span><span class="cy">Yu et al. 2021</span><span class="ctask">full pipeline</span></div>
+                <p>Pretrained on <strong>6.8M ZINC molecules</strong> (learns drug-like syntax), fine-tuned on <strong>210k ChEMBL</strong> molecules → ~32.5k generated. Screening funnel: Lipinski rule-of-five → PAINS filters + in-house rules for reactive/toxic groups → a CNN trained on ChEMBL predicts binding to target proteins. Survivors were synthesised and showed the desired properties.</p>
+              </div>
+            </div>
+
+            <p><strong class="k">Going multi-modal</strong> — structures plus other data types:</p>
+            <div class="cases">
+              <div class="case">
+                <div class="cm"><span class="cn2">BioChemDDI</span><span class="cy">Ren et al. 2022</span><span class="ctask">drug–drug interactions</span></div>
+                <p>Five databases combined: <strong>DrugBank, SIDER, KEGG, PubChem, OFFSIDES</strong>. Three sub-models — a <strong>CNN on SMILES</strong>, an <strong>RNN on the DDI network</strong> (graph-embedded), an <strong>RNN on a drug-similarity matrix</strong> — fused by an <strong>attention module</strong>. The textbook example of model-level integration.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Expression → molecule (GAN)</span><span class="cy">Méndez-Lucio et al. 2020</span><span class="ctask">de novo generation</span></div>
+                <p>Using <strong>L1000 CMap</strong> (SMILES + gene-expression responses), a GAN learns to take a <em>desired gene-expression vector</em> as input and output the SMILES of a compound that would induce it.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">PaccMannRL</span><span class="cy">Born et al. 2021</span><span class="ctask">anticancer generation</span></div>
+                <p>Two VAEs joined: one pretrained on <strong>1.5M ChEMBL SMILES</strong> (no salt-stripping, no length/weight cutoffs — variable-length PyTorch implementation), one on <strong>TCGA cancer gene-expression profiles</strong>. The joint model, enhanced with RL, takes a patient's expression profile and generates candidate anticancer SMILES.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">SmileGNN</span><span class="cy">Han et al. 2022</span><span class="ctask">drug–drug interactions</span></div>
+                <p>Drug SMILES from <strong>DrugBank</strong>; a drug–protein knowledge graph built from <strong>KEGG + PDD</strong>. SMILES are vectorised by <strong>SMILES2vec</strong>: a 251-element word bag → one-hot → PCA down to <strong>26 dimensions</strong>. A graph network over both representations predicts DDIs.</p>
+              </div>
+            </div>
+            <ul class="tight">
+              <li><strong class="k">Isigkeit et al. (2022)</strong> — the consensus-dataset approach: SMILES from ChEMBL + PubChem merged with bioactivity from IUPHAR/BPS, BindingDB and Probes &amp; Drugs. Salts stripped; compounds appearing with different SMILES in different sources converted to canonical SMILES.</li>
+              <li><strong class="k">Yosipof et al. (2018)</strong> — enrich one source with another: compounds from PDBbind, Ki Bank and SCORPIO were labelled <em>negative</em> (non-drug-like) if DrugBank does <strong>not</strong> register them as drugs. A fix for missing negatives — see §5.2.</li>
+              <li><strong class="k">Gummesson Svensson et al. (2024)</strong> — integration <em>without</em> merging datasets: a generative model pretrained on ChEMBL SMILES is steered by RL whose scoring function is a random forest trained on a <em>different</em> dataset (exCAPE-DB, Morgan fingerprints → activity). Swap the RF's training data, and the generator targets a different bioactivity.</li>
+              <li><strong class="k">Li et al. (2020)</strong> — for repurposing in non-small-cell lung cancer: chemical structures + transcriptomic effects + signalling pathways. Key empirical result: <span class="hl">combining transcriptomic + pathway data with structures beat either data type alone</span> — direct evidence that integration pays.</li>
+            </ul>
+
+            <div class="versus">
+              <div class="col">
+                <h4>Dataset-level integration</h4>
+                <p>Merge first, train second: individual datasets are combined into one unified set (inner join, concatenation), then a single model trains on it.</p>
+                <ul>
+                  <li>Trivial for tabular data.</li>
+                  <li>Multi-modal data needs lossy conversions to fit together: graph embedding, one-hot SMILES, image feature extraction.</li>
+                  <li>Risk: merged sets get very high-dimensional → overfitting (§5.5).</li>
+                </ul>
+              </div>
+              <div class="col">
+                <h4>Model-level integration</h4>
+                <p>Datasets stay separate; the <em>model</em> merges them during training, in two flavours:</p>
+                <ul>
+                  <li><strong class="k">Multi-head</strong> — one sub-model per dataset, outputs concatenated into shared layers (Ren et al. 2022).</li>
+                  <li><strong class="k">Modular</strong> — a system of models, each trained on its own dataset, cooperating (Gummesson Svensson et al. 2024).</li>
+                  <li>Often preferable for multi-modal data, where forced conversion is painful.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="margin-note">
+              <span class="nt">How to choose</span>
+              <p>Tabular, non-sequential data → dataset-level merging is easy and is the method of choice. Multi-modal data → a multi-head model usually beats elaborate conversion schemes. Ideally, test both and compare model complexity against predictive accuracy.</p>
+            </div>
+
+            <h3 class="sub"><span class="subn">4.2</span>Text mining</h3>
+            <p>Biomedical text is a rich source of <em>causal relations</em> between genes, proteins, diseases and drugs. Almost every project follows the same pipeline (the chapter's Fig. 4):</p>
+            <ol class="steps">
+              <li><span class="sn">1</span><span class="sb"><strong>Acquire text</strong><span>The standard source is Medline, accessed through PubMed.</span></span></li>
+              <li><span class="sn">2</span><span class="sb"><strong>Preprocess</strong><span>The §3.1 pipeline: lowercase, tokenize, stem/lemmatize, POS-tag.</span></span></li>
+              <li><span class="sn">3</span><span class="sb"><strong>Named entity recognition (NER)</strong><span>Find and classify the biomedical entities: genes, proteins, drugs, diseases, metabolites.</span></span></li>
+              <li><span class="sn">4</span><span class="sb"><strong>Relation extraction</strong><span>Determine how the entities interact — inhibits, activates, treats, causes…</span></span></li>
+              <li><span class="sn">5</span><span class="sb"><strong>Apply</strong><span>Build knowledge graphs and interaction networks, or construct labelled datasets for ML training.</span></span></li>
+            </ol>
+
+            <p><strong class="k">NER — three ways to do it</strong> (Gong 2018):</p>
+            <ul class="tight">
+              <li><strong class="k">Dictionary lookup</strong> — match text against domain dictionaries of thousands–millions of terms harvested from databases. Very high accuracy, but <em>anything not in the dictionary is invisible</em>.</li>
+              <li><strong class="k">Rule-based</strong> — syntactic heuristics and domain patterns: enzyme names end in "-ase"; gene names start with a letter followed by letters+numbers; biomedical entities are mostly nouns/noun phrases. No fixed term list needed.</li>
+              <li><strong class="k">Machine learning</strong> — train an NN/ML model on an annotated corpus; it then recognises and classifies entities in new text.</li>
+            </ul>
+
+            <p><strong class="k">Relation extraction — three ways</strong> (Loging et al. 2007):</p>
+            <ul class="tight">
+              <li><strong class="k">Co-occurrence</strong> — two entities in the same sentence/paragraph are assumed related. Easy, fast, scalable — but a relatively high false-positive rate.</li>
+              <li><strong class="k">Second-order association</strong> — A and B never co-occur, but both co-occur with C, so A–B are inferred to be indirectly related. Scalable and can generate <em>novel hypotheses</em> — but even more false positives, and a flood of associations a human must sort.</li>
+              <li><strong class="k">Natural-language patterns</strong> — search for specific phrases/syntactic motifs. Fewer false positives, still scalable — but patterns are slow to construct and test, and many are needed for full coverage.</li>
+            </ul>
+            <p>Relations need not be binary — they can be <strong class="k">quantified</strong>, so weak, probably-random links can be pruned. The simplest strength measure (Rodriguez-Esteban 2009):</p>
+            <div class="formula">relationship strength = c(t₁, t₂) / [ c(t₁) · c(t₂) ]</div>
+            <p class="tbl-note">where c(t₁, t₂) counts texts containing both terms, normalised by how often each term appears on its own — i.e. how likely the pair is to co-occur by chance.</p>
+
+            <p><strong class="k">Case studies worth knowing:</strong></p>
+            <div class="cases">
+              <div class="case">
+                <div class="cm"><span class="cn2">Ranking the literature for T2D</span><span class="cy">Hansson et al. 2020</span><span class="ctask">knowledge extraction</span></div>
+                <p>Problem: a breakthrough relevant to type-2-diabetes drug hunting can drown in the publication stream. Method: mine PubMed for proteins mentioned in T2D abstracts, rank by frequency; rank other terms by co-occurrence with those core proteins; cluster n-gram vectors into semantic concept groups and weight each group by similarity to the core set. Every new article is then <strong>automatically scored</strong> for potential usefulness to the project.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">DrugQuest</span><span class="cy">Papanikolaou et al. 2016</span><span class="ctask">search over DrugBank</span></div>
+                <p>A text-mining pipeline run <em>over a database</em>: DrugBank is downloaded locally with terms pre-tagged; TF-IDF scores the untagged terms; low-TF-IDF words and stop-words are dropped; each document becomes a binary vector; clustering groups related terms; results are displayed as <strong>word clouds</strong> linking drugs, proteins, diseases, genes and phenotypes.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Gene–drug relations via LDA</span><span class="cy">Wu et al. 2012</span><span class="ctask">relation ranking</span></div>
+                <p>Genes/drugs found by dictionary lookup; relations scored four ways — raw frequency, χ² + mutual information, LDA-KL, and their own <strong>LDA-PKL</strong> (KL distance over LDA topics + topic posteriors; LDA run with 100 topics). Validated against known interactions in PharmGKB: <strong>LDA-PKL won</strong>.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Side effects of leukemia drugs</span><span class="cy">Mehra et al. 2022</span><span class="ctask">adverse-effect prediction</span></div>
+                <p>2,575 PubMed abstracts on tyrosine kinase inhibitors → stop-word/punctuation removal → tokenize, lemmatize, BOW → TF-IDF matrix → <strong>k-means clustering</strong> into adverse-effect groups, with pairwise χ² tests checking the clusters are genuinely distinct. Goal: flag long-term side effects <em>before</em> money is spent in trials.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">A hidden heart-failure signal</span><span class="cy">Gefen et al. 2020</span><span class="ctask">EHR text mining</span></div>
+                <p>Text-only mining of records from <strong>11,949 hospital patients</strong>. After standard preprocessing, term–document matrices → <strong>latent semantic analysis</strong> (log-entropy weighting + SVD dimensionality reduction) places terms in semantic space, exposing <em>indirect</em> as well as direct links — surfacing a possible connection between the drug <strong>Adalat (nifedipine)</strong> and congestive heart failure.</p>
+              </div>
+              <div class="case">
+                <div class="cm"><span class="cn2">Side effects from social media</span><span class="cy">Alimova &amp; Tutubalina 2019; Liu et al. 2022; Asiri 2023</span><span class="ctask">patient-generated text</span></div>
+                <p>Annotated corpora (CADEC, PsyTAR) label posts as adverse effect / withdrawal / illness. LSTMs over <strong>word2vec embeddings pretrained on 2.5M reviews</strong> reach <strong>F1 up to 0.87</strong>. Others use doc2vec, stacked autoencoders or pretrained BERT. Asiri (2023) goes further: aggregate all patient reviews <em>per drug</em> into one document, build n-gram features, and compute <strong>drug–drug similarity from patient language</strong> (cosine, Euclidean, Manhattan, Jaccard) instead of chemical fingerprints.</p>
+              </div>
+            </div>
+
+            <p><strong class="k">The DDI-extraction thread</strong> — predicting drug–drug interactions from text is the most worked example in the section; notice how the same problems (imbalance! handcrafted vs learned features) keep recurring:</p>
+            <ul class="tight">
+              <li><strong class="k">Percha et al. (2012)</strong> — dictionaries from PharmGKB; sentences containing a drug + a gene extracted from <strong>17.5M Medline abstracts</strong>; dependency graphs computed; a DDI is inferred from the <em>shortest path</em> between two drugs in the graph (the genes in between mediate the interaction); a random-forest classifier is trained on the textual profiles.</li>
+              <li><strong class="k">Huang et al. (2022)</strong> — DDI 2013 dataset, negatives ≈ <strong>20×</strong> positives. Fix: <em>generate</em> extra positives with <strong>BioGPT-2</strong> (GPT-2 pretrained on 500k PubMed abstracts) <em>and</em> downsample negatives; train <strong>BioBERT</strong> → <strong>F1 84.2</strong> (precision 83.4, recall 85).</li>
+              <li><strong class="k">KafiKang &amp; Hendawi (2023)</strong> — BioBERT + bidirectional LSTM; preprocessing trick: insert marker tokens around drug names so the model can spot them; downsample negatives.</li>
+              <li><strong class="k">Sun et al. (2019)</strong> — CNN/RNN hybrid over embeddings (BiLSTM embeddings to capture context); <em>rule-based</em> downsampling: drop drug pairs that are the same name/abbreviation, coordinate structures ("drug A and B"), or derivatives of each other.</li>
+              <li><strong class="k">Kolchinsky et al. (2013)</strong> — classify which of 1,213 manually annotated Medline abstracts report experimental DDI evidence. Compared raw occurrence matrices, IDF, normalised IDF, TF-IDF, normalised TF-IDF, and PCA-reduced versions of all: <span class="hl">PCA-reduced normalised IDF won</span>.</li>
+              <li><strong class="k">Song et al. (2019)</strong> — go beyond "interacts?" to <em>mechanism</em>: drug–protein and protein–side-effect relations from cancer-drug abstracts. Dictionary NER + rule-based relations: a verb between two entities = a relation (dictionary of <strong>389 biomedical verbs</strong>); negation words = negative; entities more than <strong>6 words apart</strong> are not related; verb voice (active/passive) gives the direction of influence. Output: knowledge graphs.</li>
+              <li><strong class="k">Machado et al.</strong> — shallow ML (logistic regression, SVM) on DDIExtraction 2013 with many encodings compared: BOW 1/2/3-grams, TF-IDF, word2vec, doc2vec, and an <strong>11-feature handcrafted set</strong> (counts of positive/negative/special terms between/near drug names, word &amp; verb counts between names…). Winner: <strong>1-gram + 2-gram + word2vec + handcrafted features combined</strong>. NER done by a BioBERT trained on CHEMDNER → a fully automatic end-to-end system.</li>
+            </ul>
+
+            <h3 class="sub"><span class="subn">4.3</span>Data + text integration — the drug-repurposing pipeline</h3>
+            <p>The most common combined application in the literature is <strong class="k">drug repurposing</strong>: find an already-approved drug that hits a gene relevant to a new disease. Study after study follows the same six-stage framework (the chapter's Fig. 5) — <span class="hl">memorise the stages and the tool at each stage</span>:</p>
+            <ol class="steps">
+              <li><span class="sn">1</span><span class="sb"><strong>Text mining → disease genes</strong><span>Mine the literature for genes associated with the target disease.</span><span class="tools">pubmed2ensembl · PubMed / PubMed Central</span></span></li>
+              <li><span class="sn">2</span><span class="sb"><strong>Functional analysis</strong><span>Annotate the genes: what biological processes and pathways are they in?</span><span class="tools">Gene Ontology · KEGG · GeneCodis · DAVID · FUNRICH</span></span></li>
+              <li><span class="sn">3</span><span class="sb"><strong>PPI network inference</strong><span>Build the protein–protein interaction network of the proteins those genes encode.</span><span class="tools">STRING · Cytoscape (+ MCODE clustering)</span></span></li>
+              <li><span class="sn">4</span><span class="sb"><strong>Essential-gene identification</strong><span>Find the hub genes in the densest, most significant network modules — these are the targets.</span><span class="tools">Cytoscape network analysis · GEPIA / cBioPortal checks</span></span></li>
+              <li><span class="sn">5</span><span class="sb"><strong>Drug–gene evaluation</strong><span>Which existing drugs already target those genes?</span><span class="tools">DGIdb</span></span></li>
+              <li><span class="sn">6</span><span class="sb"><strong>Trial cross-check</strong><span>Compare candidates against drugs already being evaluated for approval.</span><span class="tools">ClinicalTrials.gov</span></span></li>
+            </ol>
+            <p>The pipeline was applied, with minor variations, to: <strong class="k">xerostomia</strong> (Beckman et al. 2022), <strong class="k">atherosclerosis</strong> (Wan et al. 2020 — text-mined genes intersected with NCBI-GEO microarray genes), <strong class="k">canine pyometra</strong> (Wang &amp; Yu 2023 — same text ∩ microarray design), <strong class="k">oral mucositis</strong> from cancer therapy (Kirk et al. 2018), <strong class="k">osteoarthritis</strong> (Yu et al. 2021), <strong class="k">breast cancer + periodontitis</strong> (Luo et al. 2021 — shortlisted genes also checked in GEPIA for differential expression and patient survival), and <strong class="k">cutaneous squamous cell carcinoma</strong> (Pan et al. 2018 — with cBioPortal for cancer-genomic analysis).</p>
+
+            <div class="def">
+              <span class="dt">DISEASES</span> — Pletscher-Frankild et al. (2015)
+              <p>A general framework for disease–gene associations: build a dictionary of genes/proteins/diseases → dictionary-lookup tagging of a literature corpus → rank associations by co-occurrence frequency vs single-term frequency → enrich by crawling Genetics Home Reference disease pages, UniProtKB disease keywords, COSMIC cancer mutations and GWAS data (DistiLD) → a knowledge base of associations <em>with annotated confidence levels</em>.</p>
+            </div>
+            <div class="margin-note">
+              <span class="nt">Proof that adding a modality helps — Asada et al. (2018)</span>
+              <p>Task: extract DDIs from text (DDIExtraction 2013). They enriched the text data with <em>molecular structure</em>: drug names in the text were looked up in DrugBank, their SMILES converted to molecular graphs with RDKit; a graph convolutional network predicted <em>whether</em> a pair interacts, and a CNN over word2vec embeddings (pretrained on Medline) classified the <em>type</em>. <strong>Text + structure beat text alone.</strong></p>
+            </div>
+            <p><strong class="k">Text + omics</strong>, the other combination: transcriptomics tells you <em>which</em> genes change, but not how they influence each other — text supplies the causal network. Natarajan et al. (2006) mined <em>full-text</em> articles from 20 cancer journals and combined them with expression data to link sphingosine-1-phosphate to glioblastoma invasiveness. Li et al. (2006), hunting angiogenesis regulators, imputed missing microarray values with k-NN, then inferred the gene network under a clean rule: <span class="hl">two genes mentioned in the same sentence AND co-expressed (positively or negatively) in the microarray data ⇒ they interact</span> — and validated the network against KEGG.</p>
+          </section>
+
+          <!-- ================= SECTION 5 ================= -->
+          <section class="ch" id="s5">
+            <div class="sec-head"><span class="sec-num">5</span><h2 class="sec-title">Challenges — five ways data fights back</h2></div>
+
+            <p>ML/DL models are wholly dependent on their training data: with perfect data they'd achieve perfect results, so most performance problems trace back to the data — its quantity or its quality. Fan &amp; Shi (2022) confirmed both matter for protein–ligand affinity prediction. The chapter's five challenges, each with the fixes used in practice:</p>
+
+            <div class="challenges">
+              <div class="challenge">
+                <h4><span class="cnum">5.1</span>Data shortage</h4>
+                <p><strong>Problem.</strong> Databases hold millions of structures, but for any <em>specific</em> target or task the count can be tiny. SMILES strings can exceed 100 characters over a vast alphabet of elements, bonds, aromaticity and direction markers — a huge space to learn from few examples.</p>
+                <p class="fix"><b>Fix →</b> the pretrain → fine-tune pattern of §4.1: learn general "chemical syntax" from millions of unlabelled structures (77M PubChem SMILES for ChemBERTa; 6.8M ZINC for Yu et al.), then fine-tune on the scarce task data. Plus <b>data augmentation</b>: one molecule has many valid SMILES, so Moret et al. fine-tuned on just <b>five</b> molecules by multiplying their SMILES variants.</p>
+              </div>
+              <div class="challenge">
+                <h4><span class="cnum">5.2</span>Imbalanced data</h4>
+                <p><strong>Problem.</strong> The imbalance <em>flips direction by modality</em>. Structure databases record compounds that <em>do</em> modulate a target and rarely those that fail → almost only positives. Text corpora are the opposite: only a fraction of sentences mention your relation → negatives swamp positives (~20:1 in DDI data).</p>
+                <p class="fix"><b>Fixes →</b> borrow negatives from another database (ChEMBL positives + ExCAPE-DB inactives, Papadopoulos et al. 2021); treat compounds with no recorded activity — or not registered as drugs in DrugBank — as negatives (Yosipof; Ren et al.); <b>upsample</b> positives with generated data (BioGPT-2, Huang et al.); <b>downsample</b> negatives, randomly or by rules (Sun et al.).</p>
+              </div>
+              <div class="challenge">
+                <h4><span class="cnum">5.3</span>Unhelpful data</h4>
+                <p><strong>Problem.</strong> Plentiful data built on a false assumption is worse than scarce data. Two classics: (1) "structurally similar ⇒ similarly active" — broken by <b>activity cliffs</b>, where near-identical analogues differ hugely in potency; the folk rule that Tanimoto similarity &gt; 0.85 implies similar bioactivity is often simply wrong. (2) Mouse results are assumed to transfer to humans — frequently they don't.</p>
+                <p class="fix"><b>Fix →</b> question the data when models underperform despite volume — and note the irony that ML itself is the remedy: models now <b>predict activity cliffs</b> (Tamura et al. 2023) and <b>translate mouse expression results to human</b> (Normand et al. 2018). Bender &amp; Cortés-Ciriano (2021) is the chapter's recommended deep-dive on data quality.</p>
+              </div>
+              <div class="challenge">
+                <h4><span class="cnum">5.4</span>Data discrepancies</h4>
+                <p><strong>Problem.</strong> The same entry differs across databases. Isigkeit et al. found different SMILES for identical compounds across five databases. Categorical data drifts too: the World Drug Index spells "hypersensitivity" <b>15 different ways</b> (case/hyphen variants) — to an algorithm, 15 unrelated terms. Abl kinase = ABL1 = c-Abl, but a computer doesn't know that. Numbers may follow different normalisations (log₂, min-max, standard scaling).</p>
+                <p class="fix"><b>Fix →</b> curation pipelines before modelling: convert everything to <b>canonical SMILES</b>; enforce <b>controlled vocabularies and dictionaries</b> for gene/protein names; re-normalise numeric data to one scheme. Explore and clean each dataset — never merge blind.</p>
+              </div>
+              <div class="challenge">
+                <h4><span class="cnum">5.5</span>High-dimensional data</h4>
+                <p><strong>Problem.</strong> One-hot SMILES, expression profiles and interaction networks are each high-dimensional and sparse; integrating several modalities multiplies the feature count → overfitting.</p>
+                <p class="fix"><b>Fix →</b> dimensionality reduction that <em>compresses</em> rather than discards: <b>autoencoders</b> (also used to merge multi-source omics and absorb batch effects), <b>embedding layers</b> for SMILES/graph data (Ren et al.), PCA, and <b>matrix factorisation</b> (used for drug–target prediction, repurposing, drug–disease association).</p>
+              </div>
+              <div class="challenge">
+                <h4>The meta-lesson</h4>
+                <p>Every challenge in this section is a <em>data</em> problem, not a model problem — and §6's advice follows from it: structure and curate first, integrate widely, reduce dimensions by mapping (autoencoders, PCA) rather than by throwing modalities away.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= SECTION 6 ================= -->
+          <section class="ch" id="s6">
+            <div class="sec-head"><span class="sec-num">6</span><h2 class="sec-title">Discussion &amp; conclusions</h2></div>
+            <ul class="tight">
+              <li><strong class="k">Structure is the prerequisite.</strong> Integration is only possible when data are well structured — the canonical ML table: rows = instances (drugs, genes), columns = features, one column = labels. If sources already look like that, integration can be as simple as a concatenation or an inner join; if not, expect serious pipeline and curation work (tools named: BIOVIA Pipeline Pilot, Inforsense KDE, KNIME, Pandas).</li>
+              <li><strong class="k">Discrepancies are guaranteed.</strong> The same concept gets different capitalisation or different names across databases; the same compound gets different SMILES. Dictionaries, controlled vocabularies and canonical SMILES are not optional extras.</li>
+              <li><strong class="k">Compress, don't amputate.</strong> For dimensionality reduction, prefer methods that <em>map</em> data to fewer dimensions (autoencoders, PCA) over methods that delete features or whole modalities — experiments consistently show that integrating more data types improves predictions (Li et al. 2020; Wu et al. 2012; Machado et al.).</li>
+              <li><strong class="k">Start simple, then enrich.</strong> The simplest integration is same-type data from multiple databases (usually SMILES, to reach training scale). Adding other modalities enriches the model with perspectives no single view contains. Text mining enriches further still, contributing <em>causal relations</em> extracted directly from the literature — information often absent from every database.</li>
+              <li><strong class="k">Imbalance is manageable.</strong> For structural/biological data, negatives are virtually absent by construction; the field's working solution — treat compounds lacking the desired property in their metadata as negatives — produces valid, successful models. For text, preparation must go beyond basic preprocessing into real feature extraction (n-grams, TF-IDF, embeddings).</li>
+              <li><strong class="k">The field is young and the data is ahead of us.</strong> Public databases have not been fully exploited; new data arrive faster than scientists can analyse them, and most published work follows a handful of patterns rather than probing the full space of combinations. The authors' closing note: terabytes to petabytes of public data are waiting — the room for creativity is immense.</li>
+            </ul>
+          </section>
+
+          <!-- ================= TAKEAWAYS ================= -->
+          <section class="ch" id="takeaways">
+            <div class="sec-head"><span class="sec-num">★</span><h2 class="sec-title">Key takeaways</h2></div>
+            <div class="takeaways">
+              <ol>
+                <li><strong>Integration is not optional.</strong> Biological systems can't be captured by one dataset, and five major chemical databases share &lt;1% of their compounds — multi-source data is the price of admission for AI in drug discovery.</li>
+                <li><strong>Three strategies organise the whole field:</strong> integrate databases, mine the literature, and combine the two. The flagship combined application is the six-stage repurposing pipeline (text → genes → function → PPI → essential genes → DGIdb drugs).</li>
+                <li><strong>Access is a skill in itself:</strong> PubChem = URL composition (prolog/input/operation/output, with throttling), ChEMBL = typed Python client with strict assay filters, DrugBank = SQL joins. Specify precisely, filter aggressively, export tabular.</li>
+                <li><strong>Representation decides what a model can learn.</strong> Canonical SMILES and fingerprints for molecules; for text, handcrafted BOW/n-gram/TF-IDF features are sparse, huge and semantics-blind, while embeddings are dense, compact and meaning-aware — at the cost of data and explainability.</li>
+                <li><strong>Pretrain big, fine-tune small</strong> is the field's answer to data shortage (77M SMILES → MoleculeNet; 6.8M ZINC → 210k ChEMBL), and integration can happen at the dataset level (merge first) or the model level (multi-head or modular systems).</li>
+                <li><strong>Most failures are data failures:</strong> imbalance that flips direction between structures and text, activity cliffs that break the similarity assumption, cross-database discrepancies, and dimensionality that invites overfitting. Curate first; model second.</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ================= GLOSSARY ================= -->
+          <section class="ch" id="glossary">
+            <div class="sec-head"><span class="sec-num">A–Z</span><h2 class="sec-title">Glossary</h2></div>
+            <div class="gloss-tools">
+              <input type="search" id="gloss-filter" placeholder="Filter terms — try “SMILES”, “integration”, “embedding”…" aria-label="Filter glossary terms" />
+            </div>
+            <div class="gloss-grid" id="gloss-grid">
+              <div class="gterm"><span class="gt">Activity cliff</span><p>A pair of structurally very similar compounds with a large difference in potency — the counterexample that breaks "similar structure ⇒ similar activity".</p></div>
+              <div class="gterm"><span class="gt">Bag-of-words (BOW)</span><p>Text representation: one feature per unique word in the corpus, valued by presence/count in each document. Ignores order and meaning.</p></div>
+              <div class="gterm"><span class="gt">Canonical SMILES</span><p>The standardised SMILES form that assigns each molecule exactly one string — the fix for duplicates and cross-database mismatches.</p></div>
+              <div class="gterm"><span class="gt">Co-occurrence</span><p>Relation-extraction heuristic: entities appearing in the same sentence/paragraph are assumed related. Fast and scalable, prone to false positives.</p></div>
+              <div class="gterm"><span class="gt">Data integration — dataset-level</span><p>Merging datasets into one unified table (join/concatenation) before training a single model on it.</p></div>
+              <div class="gterm"><span class="gt">Data integration — model-level</span><p>Keeping datasets separate and letting the model fuse them: multi-head architectures (outputs concatenated) or modular systems of cooperating models.</p></div>
+              <div class="gterm"><span class="gt">Drug repurposing</span><p>Finding new diseases for already-approved drugs — here, by mining text for disease genes, then finding approved drugs that target them (via DGIdb).</p></div>
+              <div class="gterm"><span class="gt">ECFP / FCFP</span><p>Extended-connectivity fingerprints: Morgan-algorithm fingerprints encoding each atom's neighbourhood up to a chosen radius.</p></div>
+              <div class="gterm"><span class="gt">Knowledge graph</span><p>A network of entities (drugs, genes, proteins) and typed relations between them, often the end product of text mining.</p></div>
+              <div class="gterm"><span class="gt">MACCS keys</span><p>A molecular fingerprint of 166 bits, each bit flagging the presence of a predefined structural feature.</p></div>
+              <div class="gterm"><span class="gt">Named entity recognition (NER)</span><p>Identifying and classifying biomedical entities (genes, drugs, diseases…) in text — by dictionary lookup, rules, or ML.</p></div>
+              <div class="gterm"><span class="gt">PAINS filters</span><p>Substructure filters that remove pan-assay interference compounds — promiscuous molecules that fake activity in screens; part of the standard screening funnel.</p></div>
+              <div class="gterm"><span class="gt">Pretraining / fine-tuning</span><p>Train a model first on a large general corpus (e.g. millions of SMILES) to learn general patterns, then adapt it with a small task-specific dataset.</p></div>
+              <div class="gterm"><span class="gt">Relation extraction</span><p>Determining the interactions between recognised entities — via co-occurrence, second-order association, or natural-language patterns.</p></div>
+              <div class="gterm"><span class="gt">SMILES</span><p>Simplified Molecular-Input Line-Entry System: a text string encoding a molecular graph, e.g. acetic acid = CC(=O)O.</p></div>
+              <div class="gterm"><span class="gt">TF-IDF</span><p>Term frequency–inverse document frequency: weights a word by its frequency in a document discounted by its frequency across the corpus, highlighting discriminative words.</p></div>
+              <div class="gterm"><span class="gt">Tanimoto coefficient</span><p>The standard similarity measure over molecular fingerprints. The folk threshold "&gt; 0.85 ⇒ similar activity" is unreliable (§5.3).</p></div>
+              <div class="gterm"><span class="gt">Word embedding</span><p>A dense, low-dimensional vector for a word, learned by a neural network, positioned so that semantically similar words are close together.</p></div>
+            </div>
+            <p id="gloss-empty">No term matches that filter.</p>
+          </section>
+
+          <!-- ================= QUIZ ================= -->
+          <section class="ch" id="quiz">
+            <div class="sec-head"><span class="sec-num">?</span><h2 class="sec-title">Self-check quiz</h2></div>
+            <div class="quiz-head">
+              <p style="margin:0">Eight questions, all answerable from the notes above. Click an answer to check it instantly.</p>
+              <span class="score-pill" id="score">Score: 0 / 8</span>
+            </div>
+            <div id="quiz-box"></div>
+            <div class="quiz-actions">
+              <button class="btn ghost" id="quiz-reset" type="button">Reset quiz</button>
+              <span id="quiz-msg" style="font-size:.92rem;color:var(--muted)"></span>
+            </div>
+          </section>
+
+          <footer class="colophon">
+            <p><strong>Source.</strong> Tsimenidis, S., Vrochidou, E., &amp; Papakostas, G. A. "Data Mining and Integration Approaches in AI-Driven Drug Discovery." Chapter 2 (pp. 21–72) in Lavecchia, A. (ed.), <em>Applied Artificial Intelligence for Drug Discovery</em>, Springer, 2026. <a href="https://doi.org/10.1007/978-3-031-98022-0_2">doi.org/10.1007/978-3-031-98022-0_2</a></p>
+            <p>These are my own study notes — paraphrased, reorganised and condensed from the chapter for learning. Numbers, study names and results are as reported in the chapter. Chapter 1 was summarised previously; the remaining chapters are listed in the sidebar as they get done.</p>
+          </footer>
+
+        </main>
+      </div>
+    </div>
+
+    <script>
+      /* ---------- chapter list (from the book's table of contents) ---------- */
+      var CHAPTERS = [
+        [1,  "History of Artificial Intelligence and Drug Discovery", 1, "done"],
+        [2,  "Data Mining and Integration Approaches in AI-Driven Drug Discovery", 21, "here"],
+        [3,  "AI for Drug Target and Pathway Identification, Assessment, Validation, and Indication Expansion", 73, ""],
+        [4,  "Artificial Intelligence in Structure-Based Drug Design", 105, ""],
+        [5,  "Artificial Intelligence in Ligand-Based Drug Design", 131, ""],
+        [6,  "Artificial Intelligence in De Novo Drug Design", 157, ""],
+        [7,  "Artificial Intelligence in Peptide Drug Discovery", 187, ""],
+        [8,  "Deep Learning for In Silico ADMET Prediction", 213, ""],
+        [9,  "Harnessing AI to Revolutionise Molecular Modelling and Simulations", 239, ""],
+        [10, "Drug Discovery with Quantum Machine Learning", 289, ""],
+        [11, "AI-Driven Discovery of microRNA Targets for Disease Therapy and Drug Development", 345, ""],
+        [12, "AI in Retrosynthesis: Introduction, Methods, Evaluation, and Future Directions", 379, ""],
+        [13, "Active Learning in Drug Discovery: Revolutionizing Chemical Space Exploration", 409, ""],
+        [14, "Large Language Models in Drug Discovery", 437, ""],
+        [15, "Contrastive Learning Approaches for Drug Discovery", 469, ""],
+        [16, "Few-Shot Learning in Drug Discovery", 497, ""],
+        [17, "Explainable Artificial Intelligence in Drug Discovery", 525, ""],
+        [18, "Federated Learning in Drug Discovery: Challenges, Innovations, and Future Directions", 557, ""],
+        [19, "Revolutionizing Drug Delivery: AI in Nanomedicine and Precision Pharma", 583, ""],
+        [20, "AI-Driven and In Silico Approaches in Health Emergencies: Antiviral Drug Discovery", 603, ""],
+        [21, "Practical and Reproducible AI-Driven Modeling Protocols in Drug Discovery", 623, ""],
+        [22, "AI-Based Platforms for Drug Discovery: Current Tools and Human-Centered Design Strategies", 655, ""],
+        [23, "AI- and ML-Driven Strategies for Drug Repurposing", 689, ""],
+        [24, "Artificial Intelligence in Clinical Trials: From Protocol Design to Pharmacovigilance", 737, ""],
+        [25, "Leveraging Generative AI in Clinical Studies to Improve Efficiency and Quality of Drug Development", 761, ""],
+        [26, "AI-Driven Advances in Personalized Therapeutic Strategies for Precision Medicine", 789, ""],
+        [27, "Challenges and Future Directions in AI for Drug Discovery", 817, ""]
+      ];
+      document.querySelectorAll("[data-chapters]").forEach(function (ul) {
+        CHAPTERS.forEach(function (c) {
+          var li = document.createElement("li");
+          if (c[3]) li.className = c[3];
+          var tag = "";
+          if (c[3] === "here") tag = '<span class="tag now">Full notes</span>';
+          else if (c[3] === "done") tag = '<span class="tag done">Summarised</span>';
+          li.innerHTML = '<span class="cn">' + c[0] + '</span><span style="flex:1">' + c[1] +
+            ' <span style="color:var(--muted)">· p. ' + c[2] + '</span></span>' + tag;
+          ul.appendChild(li);
+        });
+      });
+
+      /* ---------- reading progress ---------- */
+      var bar = document.getElementById("progress");
+      function onScroll() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      }
+      document.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- scrollspy ---------- */
+      var tocLinks = document.querySelectorAll("#toc a");
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            tocLinks.forEach(function (a) {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+            });
+          }
+        });
+      }, { rootMargin: "-15% 0px -70% 0px" });
+      document.querySelectorAll("section.ch").forEach(function (s) { spy.observe(s); });
+
+      /* ---------- glossary filter ---------- */
+      var gInput = document.getElementById("gloss-filter");
+      var gTerms = document.querySelectorAll(".gterm");
+      var gEmpty = document.getElementById("gloss-empty");
+      gInput.addEventListener("input", function () {
+        var q = gInput.value.trim().toLowerCase();
+        var visible = 0;
+        gTerms.forEach(function (t) {
+          var show = !q || t.textContent.toLowerCase().indexOf(q) !== -1;
+          t.classList.toggle("hidden", !show);
+          if (show) visible++;
+        });
+        gEmpty.style.display = visible ? "none" : "block";
+      });
+
+      /* ---------- quiz ---------- */
+      var QUIZ = [
+        {
+          q: "Why can't a drug-discovery project usually rely on a single chemical database?",
+          opts: [
+            "Because each database is paywalled",
+            "Because five popular databases share less than 1% of their compounds — the union is far larger than any one source",
+            "Because databases only store one molecule type each",
+            "Because APIs limit you to 100 compounds per database"
+          ],
+          a: 1,
+          why: "Isigkeit et al. (2022) found under 1% overlap across five popular databases — and deep learning needs volume (Fan & Shi 2022), so pooling sources is unavoidable (§1)."
+        },
+        {
+          q: "A PubChem PUG-REST URL is assembled in which order?",
+          opts: [
+            "operation / input / output",
+            "output / prolog / input",
+            "prolog / input / operation / output",
+            "input / prolog / output / operation"
+          ],
+          a: 2,
+          why: "Every request is prolog (…/rest/pug/) + input (which compounds) + operation (what data) + output (which format) — §2.1."
+        },
+        {
+          q: "What problem does canonical SMILES solve?",
+          opts: [
+            "SMILES strings that are too long for neural networks",
+            "One molecule having many valid SMILES strings — canonicalisation gives exactly one unique string per molecule",
+            "SMILES not supporting aromatic rings",
+            "Databases charging per SMILES string"
+          ],
+          a: 1,
+          why: "Many valid strings can encode the same structure; the canonical form is unique, which is what makes deduplication and cross-database merging possible (§3, §5.4)."
+        },
+        {
+          q: "Which statement about text feature extraction is correct?",
+          opts: [
+            "TF-IDF captures word meaning better than embeddings",
+            "Bag-of-words respects word order",
+            "Embeddings are dense and low-dimensional and capture semantics; BOW/TF-IDF are sparse, vocabulary-sized and semantics-blind",
+            "n-grams are lower-dimensional than BOW"
+          ],
+          a: 2,
+          why: "Handcrafted methods produce sparse vectors at least as long as the vocabulary (>10,000); embeddings are dense 512–2,056-dim vectors that place semantically similar words close together (§3.1.2)."
+        },
+        {
+          q: "Ren et al. (2022) fuse a CNN on SMILES, an RNN on a DDI network and an RNN on drug similarities with an attention module. This is an example of…",
+          opts: [
+            "Dataset-level integration",
+            "Model-level integration (multi-head)",
+            "Text mining",
+            "Data augmentation"
+          ],
+          a: 1,
+          why: "The datasets are never merged into one table — separate sub-models consume each one and their outputs are fused inside the model (§4.1)."
+        },
+        {
+          q: "How does class imbalance differ between structure data and text data?",
+          opts: [
+            "Both are dominated by negatives",
+            "Structure databases are almost all positives (failures are rarely recorded); text corpora are dominated by negatives (most sentences are irrelevant)",
+            "Structure data is balanced; only text is imbalanced",
+            "Text data is almost all positives"
+          ],
+          a: 1,
+          why: "§5.2: databases record compounds that modulate a target, rarely those that fail; in text, relevant sentences are a small minority (~20:1 negatives in DDI corpora)."
+        },
+        {
+          q: "An “activity cliff” is a problem because it breaks which working assumption?",
+          opts: [
+            "That canonical SMILES are unique",
+            "That structurally similar compounds have similar activity (e.g. Tanimoto > 0.85 ⇒ similar bioactivity)",
+            "That gene expression is measurable",
+            "That databases use consistent naming"
+          ],
+          a: 1,
+          why: "Near-identical analogues can differ hugely in potency, so similarity-based inference from “helpful-looking” data can mislead (§5.3)."
+        },
+        {
+          q: "In the standard text + data repurposing pipeline, what happens immediately after the PPI network is built?",
+          opts: [
+            "Drugs are bought from ZINC",
+            "Essential (hub) genes in the network are identified as targets, then DGIdb is queried for drugs that hit them",
+            "The literature is mined again for side effects",
+            "A GAN generates new molecules"
+          ],
+          a: 1,
+          why: "Pipeline order (§4.3): text mining → functional analysis → PPI network (STRING) → essential-gene identification → drug–gene lookup in DGIdb → clinical-trials cross-check."
+        }
+      ];
+      var quizBox = document.getElementById("quiz-box");
+      var scoreEl = document.getElementById("score");
+      var msgEl = document.getElementById("quiz-msg");
+      var answered = 0, correctCount = 0;
+
+      function renderQuiz() {
+        quizBox.innerHTML = "";
+        answered = 0; correctCount = 0;
+        scoreEl.textContent = "Score: 0 / " + QUIZ.length;
+        msgEl.textContent = "";
+        QUIZ.forEach(function (item, qi) {
+          var card = document.createElement("div");
+          card.className = "quiz-q";
+          var q = document.createElement("p");
+          q.className = "qq";
+          q.innerHTML = '<span class="qn">Q' + (qi + 1) + "</span>" + item.q;
+          card.appendChild(q);
+          var opts = document.createElement("div");
+          opts.className = "opts";
+          item.opts.forEach(function (text, oi) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            b.textContent = text;
+            b.addEventListener("click", function () {
+              var buttons = opts.querySelectorAll(".opt");
+              buttons.forEach(function (x) { x.disabled = true; });
+              buttons[item.a].classList.add("correct");
+              if (oi === item.a) { correctCount++; }
+              else { b.classList.add("wrong"); }
+              answered++;
+              expl.classList.add("show");
+              scoreEl.textContent = "Score: " + correctCount + " / " + QUIZ.length;
+              if (answered === QUIZ.length) {
+                msgEl.textContent = correctCount === QUIZ.length
+                  ? "Perfect score — you've got this chapter."
+                  : "Done: " + correctCount + " of " + QUIZ.length + ". Re-read the sections linked in the explanations for the ones you missed.";
+              }
+            });
+            opts.appendChild(b);
+          });
+          card.appendChild(opts);
+          var expl = document.createElement("div");
+          expl.className = "expl";
+          expl.textContent = item.why;
+          card.appendChild(expl);
+          quizBox.appendChild(card);
+        });
+      }
+      renderQuiz();
+      document.getElementById("quiz-reset").addEventListener("click", renderQuiz);
+    </script>
+  </body>
+</html>
