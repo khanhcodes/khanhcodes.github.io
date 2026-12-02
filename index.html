@@ -234,6 +234,13 @@
         color: var(--accent); margin-left: 0.55rem; letter-spacing: 0.02em; vertical-align: 0.14em; white-space: nowrap;
       }
       .proj p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
+      .proj h3 a { color: inherit; text-decoration: none; }
+      .proj h3 a:hover, .proj h3 a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .proj h3 .proj-icon-wrap { position: relative; display: inline-block; width: 2.5rem; height: 2.5rem; vertical-align: -0.5em; margin-right: 0.6rem; transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+      .proj h3 .proj-icon-wrap .proj-icon { width: 100%; height: 100%; border-radius: 0.55rem; display: block; }
+      .proj h3 .proj-icon-wrap .proj-icon-wink { position: absolute; inset: 0; opacity: 0; transition: opacity .15s ease; }
+      .proj h3 .proj-icon-wrap:hover { transform: scale(1.25); }
+      .proj h3 .proj-icon-wrap:hover .proj-icon-wink { opacity: 1; }
 
       /* photography: flat text and plain mono tags */
       .photo-panel { padding: 1.45rem 0 1.55rem; border-bottom: 1px solid var(--rule); }
@@ -441,6 +448,10 @@
           <h2 id="proj-h">Projects</h2>
           <span class="rule" aria-hidden="true"></span>
         </div>
+        <article class="proj">
+          <h3><a href="https://polskimon.vercel.app/" target="_blank" rel="noopener"><span class="proj-icon-wrap"><img class="proj-icon" src="polskimon-logo.webp" alt="PolskiMon logo"><img class="proj-icon proj-icon-wink" src="polskimon-logo-wink.webp" alt="" aria-hidden="true"></span>PolskiMon ↗</a></h3>
+          <p>A free Polish language learning web app for Vietnamese beginners, with new vocabulary, pronunciation practice, flashcards, and quizzes.</p>
+        </article>
         <article class="proj">
           <h3>Drug Discovery with Machine Learning <span class="stack">Python &middot; scikit-learn &middot; Streamlit</span></h3>
           <p>Pulled molecular data from the ChEMBL database and trained a random forest model to predict compound bioactivity from SMILES notation, wrapped in a web app for screening candidate molecules for Alzheimer's treatment.</p>
