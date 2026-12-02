@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Contact Me | Kaitlyn Nguyen</title>
+    <meta name="description" content="Contact Kaitlyn Nguyen, software engineer at Tesla in Palo Alto. Tell me about your project or ask a question." />
+    <meta name="author" content="Kaitlyn Nguyen" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://khanhcodes.github.io/contact/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kaitlyn Nguyen (khanhcodes)" />
+    <meta property="og:title" content="Contact Me" />
+    <meta property="og:description" content="Contact Kaitlyn Nguyen, software engineer at Tesla in Palo Alto. Tell me about your project or ask a question." />
+    <meta property="og:url" content="https://khanhcodes.github.io/contact/" />
+    <meta property="og:image" content="https://khanhcodes.github.io/og-personal.png" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Contact Me" />
+    <meta name="twitter:description" content="Contact Kaitlyn Nguyen, software engineer at Tesla in Palo Alto. Tell me about your project or ask a question." />
+    <meta name="twitter:image" content="https://khanhcodes.github.io/og-personal.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { min-height: 2rem; }
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --ink: #2a211c; --ink-soft: #5b4f47; --muted: #97826f;
+        --rule: #e7dbce; --rule-strong: #d9c3ab; --accent: #a63a24; --accent-deep: #8c2f1d;
+        --accent-soft: #f9e8df;
+        --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0; color: var(--ink); background: var(--bg);
+        font-family: var(--font-sans);
+        font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: var(--accent); color: #fff; }
+      .wrap { max-width: 58rem; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; position: relative; }
+      @media (min-width: 720px) { .wrap { padding: 2.4rem 2.5rem 5.5rem; } }
+      @media (min-width: 1100px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+
+      /* top nav: same bar as the landing page */
+      .topnav {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.15rem;
+        padding-bottom: 1.05rem; margin-bottom: 3.1rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .topnav a {
+        display: inline-flex; align-items: center; white-space: nowrap;
+        font-family: var(--font-mono);
+        font-size: 0.82rem; letter-spacing: 0.01em; color: var(--ink-soft);
+        text-decoration: none; padding: 0.2rem 0;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .topnav a.ext { color: var(--accent); font-weight: 500; }
+      .topnav a.ext:hover, .topnav a.ext:focus-visible { color: var(--accent-deep); }
+      .topnav a.current { color: var(--ink-soft); font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 5px; }
+      .topnav a.notes-pill {
+        color: var(--accent); font-weight: 500;
+      }
+      @media (min-width: 860px) {
+        .topnav { flex-wrap: nowrap; gap: 0.2rem 1.05rem; }
+        .topnav a { font-size: 0.80rem; }
+      }
+      .topnav a.notes-pill:hover, .topnav a.notes-pill:focus-visible {
+        color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px;
+      }
+
+      h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2.6rem, 7vw, 3.6rem); font-weight: 600; line-height: 1.05;
+        letter-spacing: -0.02em; margin: 0 0 2rem; color: var(--ink);
+      }
+      .intro { color: var(--ink-soft); font-size: 1.18rem; line-height: 1.6; margin: 0; max-width: 40rem; }
+      .intro a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); display: inline; min-height: 0; }
+      .intro a:hover, .intro a:focus-visible { color: var(--accent-deep); border-bottom-color: var(--accent); }
+
+      footer { margin-top: 3.4rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); text-align: center; color: var(--muted); font-size: 0.95rem; }
+      footer .foot-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.5rem; }
+      footer a { color: var(--ink-soft); text-decoration: none; display: inline-flex; align-items: center; padding: 0.2rem 0.1rem; }
+      footer a:hover { color: var(--accent); }
+      footer .sig { font-family: var(--font-serif); font-style: italic; color: var(--accent); font-size: 1.12rem; }
+
+      .wrap { animation: pageIn 0.22s ease both; }
+      @keyframes pageIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; } .wrap { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <nav class="topnav" aria-label="Site">
+        <a href="https://khanhcodes.github.io/#experience">Experience</a>
+        <a href="https://khanhcodes.github.io/#notes">Book Notes</a>
+        <a href="https://khanhcodes.github.io/#blog">Blog</a>
+        <a href="https://khanhcodes.github.io/#projects">Projects</a>
+        <a href="https://khanhcodes.github.io/#interests">Interests</a>
+        <a href="https://khanhcodes.github.io/#education">Education</a>
+        <a href="https://khanhcodes.github.io/about/">About Me</a>
+        <a class="current" href="https://khanhcodes.github.io/contact/" aria-current="page">Contact Me</a>
+        <a class="ext notes-pill" href="https://khanhcodes.github.io/notes/">Notes site &#8599;</a>
+      </nav>
+
+      <main>
+        <h1>Contact Me</h1>
+        <p class="intro">Please write to me at <a href="mailto:ngkhanh14.kn@gmail.com">ngkhanh14.kn@gmail.com</a> if you have any questions or just want to say hi.</p>
+      </main>
+
+      <footer>
+        <div class="foot-line">
+          <span class="sig">Kaitlyn Nguyen, Palo Alto, CA</span>
+          <span>
+            <a href="mailto:ngkhanh14.kn@gmail.com">Email</a> &middot;
+            <a href="https://khanhcodes.github.io/about/">About Me</a> &middot;
+            <a href="https://khanhcodes.github.io/#blog">Blog</a> &middot;
+            <a href="https://khanhcodes.github.io/notes/">Notes</a> &middot;
+            <a href="https://www.linkedin.com/in/nhukhanhng/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+            <a href="https://github.com/khanhcodes" target="_blank" rel="noopener">GitHub</a>
+          </span>
+        </div>
+      </footer>
+
+    </div>
+  </body>
+</html>
