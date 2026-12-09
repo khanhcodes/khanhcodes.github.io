@@ -109,7 +109,7 @@
         font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
       }
 
-      /* top nav: plain text row over a rule, as in the screenshot */
+      /* top nav: plain text row over a rule */
       .topnav {
         display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.25rem;
         padding-bottom: 1.05rem; margin-bottom: 3.1rem;
@@ -126,16 +126,19 @@
         .topnav { flex-wrap: nowrap; gap: 0.2rem 1.15rem; }
         .topnav a { font-size: 0.8rem; }
       }
-      .topnav a.notes-link {
-        color: var(--accent);
-        background: transparent;
-      }
+      .topnav a.notes-link { color: var(--accent); background: transparent; }
       .topnav a.notes-link:hover, .topnav a.notes-link:focus-visible {
         color: var(--accent-deep);
         text-decoration: underline;
         text-underline-offset: 4px;
       }
-
+      .post-meta { font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); }
+      .tag { display: inline-block; background: #f9e8df; color: #8c2f1d; font-family: var(--font-mono); font-size: 0.82rem; padding: 0.3rem 0.9rem; border-radius: 999px; }
+      .post h3 { font-family: var(--font-serif); font-size: 1.18rem; margin: 0.6rem 0; }
+      .post h3 a { color: var(--ink); text-decoration: none; }
+      .post h3 a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .read-post { font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent-deep); text-decoration: none; border-bottom: 1px solid var(--accent-deep); padding-bottom: 0.15rem; }
+      mark { background: transparent; color: inherit; padding: 0; }
       /* hero: flat, no card, as in the screenshot */
       .hero { padding: 0; }
       .role-line {
@@ -224,7 +227,7 @@
       .read { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
       .read-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.7rem; line-height: 1.5; }
       .read-title {
-        font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem;
+        font-family: var(--font-serif); font-weight: 600; font-size: 1.18rem;
         color: var(--ink); text-decoration: none;
       }
       .read-title:hover, .read-title:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
@@ -425,6 +428,17 @@
         </div>
       </section>
 
+      <section id="blog" aria-labelledby="blog-h">
+        <div class="sec-head">
+          <h2 id="blog-h">Blog</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="mono">First post</span>
+        </div>
+        <article class="post">
+          <h3><a href="experience/ibm-research/">Offline compilation with torch.export for LLM inference</a></h3>
+        </article>
+      </section>
+
       <section id="reads" aria-labelledby="reads-h">
         <div class="sec-head">
           <h2 id="reads-h">Recent Reads</h2>
@@ -440,19 +454,6 @@
         </article>
       </section>
 
-      <section id="blog" aria-labelledby="blog-h">
-        <div class="sec-head">
-          <h2 id="blog-h">Blog</h2>
-          <span class="rule" aria-hidden="true"></span>
-          <span class="mono">Coming soon</span>
-        </div>
-        <div class="photo-panel">
-          <p class="note-text" style="margin-bottom: 0;">
-            Nothing here yet. This is where I will post short pieces on work, ML x bio,
-            photography, and things I am learning as I go. First post soon.
-          </p>
-        </div>
-      </section>
 
       <section id="projects" aria-labelledby="proj-h">
         <div class="sec-head">
