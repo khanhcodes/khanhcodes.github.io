@@ -154,9 +154,9 @@
         <p>The exported model ran clearly faster than plain eager, which was the main thing I wanted to check. You don&rsquo;t lose the point of compiling by moving it offline. And it came up ready. Load the file, run, no compile and warmup step sitting in the startup path.</p>
         <p>I didn&rsquo;t run a super formal benchmark or anything, just the same model and prompts a few times each way, but the numbers were pretty consistent:</p>
         <ul>
-          <li><strong>Forward pass:</strong> on the FMS Llama 7B I tested, eager was around 190ms per forward pass and the exported version, loaded back from the saved file, was around 100ms. So almost 2x faster, just from loading the exported program.</li>
-          <li><strong>Vs compiled:</strong> <code>torch.compile</code> was still a bit faster, around 73ms per forward pass. Exported does not beat compiled on speed, it just moves the capture work out of startup.</li>
-          <li><strong>Export cost:</strong> exporting itself took around 12 seconds, and that only happens once, offline, before anything ships.</li>
+          <li><strong>Forward pass:</strong> on the FMS Llama 7B I tested, the exported version, loaded back from the saved file, was significantly faster than eager, close to 2x. That improvement came just from loading the exported program.</li>
+          <li><strong>Vs compiled:</strong> <code>torch.compile</code> was still a bit faster. Exported does not beat compiled on speed, it just moves the capture work out of startup.</li>
+          <li><strong>Export cost:</strong> exporting itself takes some time, and that only happens once, offline, before anything ships.</li>
         </ul>
         <p>The trade-off is real though. Exporting isn&rsquo;t free, it takes time, and you have to do it with inputs that match how the model will actually be used. But it happens once, offline, instead of on every server start. That shift is basically the whole result.</p>
         <p>What I took away from that summer is that a model isn&rsquo;t done when it trains well. How it starts, how predictably it runs, what happens when a server restarts, that&rsquo;s all part of the job too. It was a small project, but it was my first real look at that side of ML, and I find it very interesting.</p>
