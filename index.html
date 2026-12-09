@@ -184,6 +184,8 @@
       .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem; }
       .job h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; margin: 0; }
       .job h3 .org { color: var(--accent); font-weight: 600; }
+      .job h3 a { color: inherit; text-decoration: none; }
+      .job h3 a:hover, .job h3 a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
       .job .when {
         font-family: var(--font-mono);
         font-size: 0.78rem; color: var(--muted); white-space: nowrap; letter-spacing: 0.02em;
@@ -218,7 +220,7 @@
       .row-desc { color: var(--ink-soft); font-size: 1rem; display: block; font-weight: 400; }
       .row-arrow { color: var(--accent); font-family: var(--font-mono); font-size: 1rem; white-space: nowrap; flex: none; }
 
-      /* recent reads: one compact line per read — title, then a short comment beside it */
+      /* recent reads: one compact line per read, title, then a short comment beside it */
       .read { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
       .read-line { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.7rem; line-height: 1.5; }
       .read-title {
@@ -236,6 +238,7 @@
         color: var(--accent); margin-left: 0.55rem; letter-spacing: 0.02em; vertical-align: 0.14em; white-space: nowrap;
       }
       .proj h3 .stack-wrap { white-space: normal; }
+      .proj h3 .arr { font-size: 0.62em; }
       .proj p { margin: 0; color: var(--ink-soft); font-size: 1.05rem; }
       .proj h3 a { color: inherit; text-decoration: none; }
       .proj h3 a:hover, .proj h3 a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
@@ -270,7 +273,7 @@
       .skill-group .mono { color: var(--accent); padding-top: 0.45rem; }
       .skill-group p { margin: 0; color: var(--ink-soft); font-size: 1.03rem; }
 
-      /* education: flat — last block before footer, no bottom rule (footer provides the single divider) */
+      /* education: flat, last block before footer, no bottom rule (footer provides the single divider) */
       .edu { padding: 1.45rem 0 1.55rem; border-bottom: none; }
       .edu h3 { font-family: var(--font-serif); margin: 0 0 0.25rem; font-size: 1.28rem; font-weight: 600; }
       .edu h3 em { font-style: normal; font-weight: 600; }
@@ -357,20 +360,20 @@
             <span class="when">Feb 2025 - Present</span>
           </div>
           <p class="where">Palo Alto, CA</p>
-          <p>Full-stack manufacturing apps, data infrastructure, and ETL pipelines for battery production across Optimus, Cybertruck, and Semi programs. My key projects include:</p>
+          <p>Full-stack apps, data infrastructure, and ETL pipelines for battery production across Optimus, Cybertruck, and Semi programs. Key projects include:</p>
           <ul>
-            <li>Backend server orchestrating wire bonding and ablation workflows</li>
-            <li>Cell position mapping and bond coordinate validation tool</li>
+            <li>Backend server orchestrating interconnect wire bonding workflow from cell position mapping to ablation in battery manufacturing process</li>
+            <li>Wire bond process program generation and bond coordinate validation tool</li>
             <li>Production edge device fleet monitoring system with real-time telemetry ingestion and alerting</li>
           </ul>
         </article>
         <article class="job">
           <div class="job-top">
-            <h3>Research Software Engineer Intern &middot; <span class="org">IBM Research</span></h3>
+            <h3><a href="experience/ibm-research/">Research Software Engineer Intern &middot; <span class="org">IBM Research</span></a></h3>
             <span class="when">May - Aug 2024</span>
           </div>
           <p class="where">Watsonx AI Platform Engineering &middot; Yorktown Heights, NY</p>
-          <p>LLM inference optimization for IBM's AIU accelerator.</p>
+          <p>LLM inference optimization.</p>
         </article>
         <article class="job">
           <div class="job-top">
@@ -432,7 +435,7 @@
         <article class="read">
           <p class="read-line">
             <a class="read-title" href="https://www.maartengrootendorst.com/blog/quantization/#static-quantization" target="_blank" rel="noopener">A Visual Guide to Quantization</a>
-            <span class="read-comment">&mdash; clearest visual explanation I&rsquo;ve read; symmetric vs asymmetric finally clicked.</span>
+            <span class="read-comment">: clearest visual explanation I&rsquo;ve read; symmetric vs asymmetric finally clicked.</span>
           </p>
         </article>
       </section>
@@ -457,7 +460,7 @@
           <span class="rule" aria-hidden="true"></span>
         </div>
         <article class="proj">
-          <h3><a href="https://arxiv.org/pdf/2511.13983" target="_blank" rel="noopener">MoMoE ↗</a> <span class="stack">arXiv:2511.13983 &middot; Nov 2025</span></h3>
+          <h3><a href="https://arxiv.org/pdf/2511.13983" target="_blank" rel="noopener">MoMoE <span class="arr">↗</span></a> <span class="stack">arXiv:2511.13983 &middot; Nov 2025</span></h3>
           <p>My co-authored paper: a mixture-of-experts multi-agent model built on LLaMA 3.1 8B for financial sentiment analysis.</p>
         </article>
         <article class="proj">
@@ -465,7 +468,7 @@
           <p>Funded research and implementation of an end-to-end supervised ensemble ML pipeline for accurate and robust plant cell-type classification from scATAC-seq gene-accessibility profiles of rice seedling cells. Presented as a first-author poster at a conference.</p>
         </article>
         <article class="proj">
-          <h3><a href="https://polskimon.vercel.app/" target="_blank" rel="noopener"><span class="proj-icon-wrap"><img class="proj-icon" src="polskimon-logo.webp" alt="PolskiMon logo"><img class="proj-icon proj-icon-wink" src="polskimon-logo-wink.webp" alt="" aria-hidden="true"></span>PolskiMon ↗</a></h3>
+          <h3><a href="https://polskimon.vercel.app/" target="_blank" rel="noopener"><span class="proj-icon-wrap"><img class="proj-icon" src="polskimon-logo.webp" alt="PolskiMon logo"><img class="proj-icon proj-icon-wink" src="polskimon-logo-wink.webp" alt="" aria-hidden="true"></span>PolskiMon <span class="arr">↗</span></a></h3>
           <p>A free Polish language learning web app for Vietnamese beginners, with new vocabulary, pronunciation practice, flashcards, and quizzes.</p>
         </article>
         <article class="proj">
@@ -556,6 +559,7 @@
         <div class="edu">
           <h3>University of <em>Georgia</em></h3>
           <p>B.S. in Computer Science and Mathematics &middot; GPA <span class="gpa">3.95</span> &middot; Graduated Fall 2024 &middot; Athens, GA</p>
+          <p>(I graduated in 2.5 years)</p>
         </div>
       </section>
 
@@ -607,7 +611,7 @@
             if (reduce) return; // navigate immediately, no fade delay
             e.preventDefault();
             document.body.classList.add("is-leaving");
-            // Snappy fade: 90ms (was 260ms) — just enough to be smooth, not a wait
+            // Snappy fade: 90ms (was 260ms), just enough to be smooth, not a wait
             window.setTimeout(function () { window.location.href = a.href; }, 90);
           });
         });

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>IBM Research: LLM Inference Optimization | Kaitlyn Nguyen</title>
+    <meta name="description" content="In summer 2024, I interned at IBM Research as a research software engineer, on the Watsonx AI Platform Engineering team. My project was about inference optimization techniques using offline compilation with torch.export." />
+    <meta name="author" content="Kaitlyn Nguyen" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://khanhcodes.github.io/experience/ibm-research/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Kaitlyn Nguyen (khanhcodes)" />
+    <meta property="og:title" content="Kaitlyn Nguyen" />
+    <meta property="og:description" content="Offline compilation with torch.export for LLM inference, my IBM Research internship project in Foundation Model Stack (FMS)." />
+    <meta property="og:url" content="https://khanhcodes.github.io/experience/ibm-research/" />
+    <meta property="og:image" content="https://khanhcodes.github.io/og-personal.png" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kaitlyn Nguyen" />
+    <meta name="twitter:description" content="Offline compilation with torch.export for LLM inference, my IBM Research internship project in Foundation Model Stack (FMS)." />
+    <meta name="twitter:image" content="https://khanhcodes.github.io/og-personal.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --ink: #221c17; --ink-soft: #5b4f47; --muted: #97826f;
+        --rule: #e7dbce; --accent: #a63a24; --accent-deep: #8c2f1d;
+        --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; color: var(--ink); background: var(--bg);
+        font-family: var(--font-sans);
+        font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: var(--accent); color: #fff; }
+      .wrap { max-width: 58rem; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; }
+      @media (min-width: 720px) { .wrap { padding: 2.4rem 2.5rem 5.5rem; } }
+      @media (min-width: 1100px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+      .topnav {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.25rem;
+        padding-bottom: 1.05rem; margin-bottom: 3.1rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .topnav a {
+        display: inline-flex; align-items: center; white-space: nowrap;
+        font-size: 0.9rem; color: var(--ink-soft);
+        text-decoration: none; padding: 0.2rem 0;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .topnav a.notes-link { color: var(--accent); }
+      .role-line { color: var(--accent); font-size: 0.95rem; margin: 0 0 1rem; }
+      h1 {
+        font-size: clamp(1.75rem, 3.5vw, 2.05rem); font-weight: 600; line-height: 1.22;
+        margin: 0 0 1.2rem; color: var(--ink);
+      }
+      .lede { font-size: 1.13rem; line-height: 1.7; margin: 0 0 1rem; max-width: 50rem; }
+      section { margin-top: 2.6rem; }
+      h2 { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.8rem; }
+      h2 .num { color: var(--accent); margin-right: 0.5rem; }
+      p { margin: 0 0 1rem; max-width: 50rem; }
+      ul { margin: 0 0 1rem; padding-left: 1.3rem; max-width: 50rem; }
+      li { margin-bottom: 0.55rem; }
+      code {
+        font-family: var(--font-sans); font-size: 0.95em;
+        background: #f4efe9; border-radius: 4px; padding: 0.05rem 0.3rem;
+      }
+      .keywords { color: var(--ink-soft); margin-top: 2.6rem; }
+      footer {
+        margin-top: 3.5rem; padding-top: 1.4rem;
+        border-top: 1px solid var(--rule);
+        color: var(--ink-soft); font-size: 0.95rem;
+      }
+      footer p { margin: 0 0 0.4rem; }
+      footer a { color: var(--ink-soft); text-decoration: none; }
+      footer a:hover, footer a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <nav class="topnav" aria-label="Site">
+        <a href="https://khanhcodes.github.io/">&#8592; Kaitlyn Nguyen</a>
+        <a href="https://khanhcodes.github.io/#experience">Experience</a>
+        <a href="https://khanhcodes.github.io/#projects">Projects</a>
+        <a href="https://khanhcodes.github.io/about/">About Me</a>
+        <a href="https://khanhcodes.github.io/contact/">Contact Me</a>
+        <a class="notes-link" href="https://khanhcodes.github.io/notes/">Notes site &#8599;</a>
+      </nav>
+
+      <p class="role-line">Project &middot; IBM Research</p>
+      <h1>Offline compilation with torch.export for LLM inference</h1>
+      <p class="lede">In summer 2024, I interned at IBM Research as a research software engineer, on the Watsonx AI Platform Engineering team. My project was about inference optimization techniques using offline compilation with torch.export.</p>
+
+      <section>
+        <h2><span class="num">1</span>Background</h2>
+        <p>The codebase I worked in was <strong>Foundation Model Stack (FMS)</strong>. It&rsquo;s an open source repo from IBM that rebuilds popular model architectures, like Llama and GPT-BigCode, in plain PyTorch, mostly so inference and training on them are easier to optimize. Instead of hiding the model inside some big framework, FMS writes everything out directly, so you can actually read the whole serving path and change stuff.</p>
+        <p>Before that summer, most of my ML work was on the training side. Build a model, train it, check the accuracy, done. I honestly hadn&rsquo;t thought much about inference. But inference is where the cost adds up. Training happens once, inference happens every single time someone sends a request. The model runs a full forward pass for every token it generates, and it has to do all that fast enough that the reply doesn&rsquo;t feel slow. So a model only really works in production if inference is efficient, and a lot of that is just cutting runtime overhead, the extra work around the math, not the math itself.</p>
+        <p>My project was pretty small in scope, just two things:</p>
+        <ul>
+          <li>Use <code>torch.export</code> to serialize LLMs <strong>ahead of time</strong>: capture a model once, save it, and have it ready to load and run.</li>
+          <li><strong>Make that work inside FMS</strong>: plug the export flow into FMS&rsquo;s own inference path, on a real FMS model, not just a toy demo.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">2</span>Problem</h2>
+        <p>By default, PyTorch runs in <strong>eager mode</strong>, which just means operations run one by one, as Python calls them. It&rsquo;s flexible and easy to debug, but every step has overhead. Python dispatch, no view of the whole computation, nothing to optimize all at once. For a big model answering requests all day, that adds up fast.</p>
+        <p>The usual fix is <strong>compiled mode</strong> (<code>torch.compile</code>). It captures the computation as a graph and optimizes the whole thing before running it, and it&rsquo;s noticeably faster. The annoying part is when it compiles: at startup. The server has to compile and warm up before it&rsquo;s ready, and it does that again on every single restart. For serving that&rsquo;s kind of a pain. You want the server to just come up ready.</p>
+        <p>So basically my whole project was: do that compile work earlier, somewhere else, one time, and save the result.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">3</span>Offline compilation</h2>
+        <p>That&rsquo;s where <strong>offline compilation</strong> comes in. You do the capturing ahead of time, save the result, and just load it when the server starts. In PyTorch the tool for that is <code>torch.export</code>. This was the part I had to actually sit down and learn during the internship, so here&rsquo;s how it clicked for me.</p>
+        <p>Quick context first. In summer 2024, <code>torch.export</code> was still a very new feature. It had only come out with PyTorch 2.1 the year before, and it was still changing a lot that summer. There weren&rsquo;t many examples online yet, and the docs didn&rsquo;t cover everything. So a good chunk of my time was just reading the source code, trying things, and breaking things. That&rsquo;s why I ended up understanding this export feature to some extent.</p>
+        <p>You give <code>torch.export</code> a model (a PyTorch <code>nn.Module</code>), some example inputs, and, if you need them, <code>dynamic_shapes</code> to say which dimensions should stay flexible, like batch size or sequence length. From there it captures the model and turns it into a graph, roughly like this:</p>
+        <ul>
+          <li><strong>Tracing with TorchDynamo.</strong> Export runs the model once under TorchDynamo. Dynamo watches the Python bytecode while the forward pass runs and records what actually happens, operation by operation, into an FX graph. Functions get inlined and modules get flattened, so nested code ends up as one flat list of operations.</li>
+          <li><strong>Strict, no graph breaks.</strong> Export is strict by default. If the code does something a graph can&rsquo;t represent, like branching on a tensor value with <code>.item()</code>, printing, or changing some global state, export errors out instead of quietly guessing. That felt annoying at first, but it makes sense. The graph has to be correct for every input that matches your spec, not just for the one example you traced with.</li>
+          <li><strong>Lowering to Core ATen IR.</strong> After the capture, AOTAutograd cleans the graph up and lowers it. It functionalizes it, which means in-place mutations get rewritten as explicit copies, and it decomposes the bigger, high level ops into a small fixed set of core ops called Core ATen IR. What&rsquo;s left is an intermediate representation, IR for short, that other tools can read and trust.</li>
+          <li><strong>The graph itself.</strong> You can literally print it and read it. It&rsquo;s a list of nodes in order. <code>placeholder</code> nodes are the inputs, parameters, and buffers coming in. <code>call_function</code> nodes are the actual work, core aten ops like <code>aten.mm</code>, <code>aten.add</code>, and <code>aten.softmax</code>, each one taking earlier nodes as its arguments. <code>get_attr</code> nodes pull in things stored on the module. And one <code>output</code> node at the end returns the results. The connections between nodes are just data flow, this tensor goes into that op, that result goes into the next one. That graph is the representation of the whole model.</li>
+          <li><strong>Packaging it as an ExportedProgram.</strong> The graph on its own isn&rsquo;t enough, so export wraps it up into an <strong>ExportedProgram</strong>. That includes a graph signature, which says which placeholders are user inputs and which are parameters, and which outputs are real outputs. It also includes the <code>state_dict</code>, the weights and buffers, kept separate from the graph, and the range constraints for any dynamic dimensions. Save it with <code>torch.export.save</code> and you get a <code>.pt2</code> file. Load it back and you get the same program, no original model code needed.</li>
+        </ul>
+        <p>That&rsquo;s the ahead-of-time part. The capture happens once, offline, and what ships is the finished program, not the code you&rsquo;d need to rebuild it.</p>
+        <p>Why bother exporting at all instead of just running the model? A few reasons:</p>
+        <ul>
+          <li><strong>It runs without Python.</strong> An eager model is just Python code running step by step. An exported program is a self-contained graph, so a runtime can load it and run it without replaying the original Python.</li>
+          <li><strong>It&rsquo;s a clean IR.</strong> Export gives you a strict, well-defined intermediate representation. No random Python control flow, no side effects hiding in the code. Other tools can actually read it, check it, and transform it reliably.</li>
+          <li><strong>Backends can mess with it.</strong> Since the whole computation is one explicit graph, a backend can rewrite it for different hardware before anything runs. Fuse operations, change layouts, target an accelerator, that kind of thing. You can&rsquo;t really do that safely when the &ldquo;program&rdquo; is just Python being interpreted line by line.</li>
+        </ul>
+        <p>So at startup the server just loads the exported program and runs it. No re-capturing, no compile step, no warmup.</p>
+      </section>
+
+      <section>
+        <h2><span class="num">4</span>What I built</h2>
+        <p>Most of my summer was wiring this into FMS. I started from a minimal integration and built out from there. Roughly what I did:</p>
+        <ul>
+          <li><strong>Export path in the inference script.</strong> I added <code>torch.export</code> into the FMS inference script, so a model could be exported and saved instead of only running eagerly or compiling in place.</li>
+          <li><strong>Load-and-run path.</strong> The other half: load a saved ExportedProgram back and run inference straight from it, so startup skips compile and warmup completely.</li>
+          <li><strong>A realistic warmup script.</strong> Export needs example inputs to trace against, and the shapes affect what you get. So I wrote the warmup to run the model the way serving actually would, so the exported graph matched real use, not some toy input.</li>
+          <li><strong>A comparison.</strong> I ran the same FMS model three ways, eager, compiled, and exported (loaded back from the saved file), just to see where the exported version landed and what the trade-offs actually looked like.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">5</span>Results</h2>
+        <p>The exported model ran clearly faster than plain eager, which was the main thing I wanted to check. You don&rsquo;t lose the point of compiling by moving it offline. And it came up ready. Load the file, run, no compile and warmup step sitting in the startup path.</p>
+        <p>I didn&rsquo;t run a super formal benchmark or anything, just the same model and prompts a few times each way, but the numbers were pretty consistent:</p>
+        <ul>
+          <li><strong>Forward pass:</strong> on the FMS Llama 7B I tested, eager was around 190ms per forward pass and the exported version, loaded back from the saved file, was around 100ms. So almost 2x faster, just from loading the exported program.</li>
+          <li><strong>Vs compiled:</strong> <code>torch.compile</code> was still a bit faster, around 73ms per forward pass. Exported does not beat compiled on speed, it just moves the capture work out of startup.</li>
+          <li><strong>Export cost:</strong> exporting itself took around 12 seconds, and that only happens once, offline, before anything ships.</li>
+        </ul>
+        <p>The trade-off is real though. Exporting isn&rsquo;t free, it takes time, and you have to do it with inputs that match how the model will actually be used. But it happens once, offline, instead of on every server start. That shift is basically the whole result.</p>
+        <p>What I took away from that summer is that a model isn&rsquo;t done when it trains well. How it starts, how predictably it runs, what happens when a server restarts, that&rsquo;s all part of the job too. It was a small project, but it was my first real look at that side of ML, and I find it very interesting.</p>
+      </section>
+
+      <p class="keywords">Python &middot; PyTorch &middot; torch.export &middot; LLM Inference Optimization &middot; Foundation Model Stack &middot; Ahead-of-Time Compilation</p>
+
+      <footer>
+        <p>Kaitlyn Nguyen, Palo Alto, CA</p>
+        <p>
+          <a href="https://khanhcodes.github.io/">Homepage</a> &middot;
+          <a href="mailto:khanhngu@tesla.com">Email</a> &middot;
+          <a class="notes-link" href="https://khanhcodes.github.io/notes/">Notes</a> &middot;
+          <a href="https://www.linkedin.com/in/nhukhanhng" target="_blank" rel="noopener">LinkedIn</a> &middot;
+          <a href="https://github.com/khanhcodes" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </footer>
+
+    </div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "045e46db9eab4f589397403733ff7af9"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
