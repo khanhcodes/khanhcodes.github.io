@@ -110,7 +110,7 @@
 
       <p class="back-link"><a href="https://khanhcodes.github.io/#blog">&larr; Blog</a></p>
       <p class="role-line">Blog &middot; IBM Research</p>
-      <h1>Offline compilation with <em>torch.export</em> for LLM inference</h1>
+      <h1>Offline compilation with torch.export for LLM inference</h1>
       <p class="byline">Kaitlyn Nguyen &middot; Summer 2024 &middot; Yorktown Heights, NY</p>
       <p><span class="tag">LLM Inference</span></p>
       <p class="lede">In summer 2024, I interned at IBM Research as a research software engineer on the Watsonx AI Platform Engineering team. My work was on inference optimization, mostly offline compilation with torch.export and whether it could work for serving LLMs.</p>
@@ -119,7 +119,7 @@
         <h2><span class="num">1</span>Background</h2>
         <p>I mainly worked with <strong>Foundation Model Stack (FMS)</strong>, IBM&rsquo;s open source repo that rebuilds models like Llama in plain PyTorch. You can read the whole serving path end to end and change things directly. If I wanted to mess with the KV cache in attention, I could just edit it. Same with how weights get loaded, swapping in a custom op, or adding a new model by writing its layers myself. When something looked weird in the forward pass, I could just open the file and read what actually ran.</p>
         <p>FMS sits under watsonx.ai and the same models also run on IBM&rsquo;s AIU hardware, but my part was only the export side of it.</p>
-        <p>Before that summer, most of my ML work had been training. You train, fine-tune, try a different learning rate, rerun it, check the loss and accuracy, compare a few runs, pick the best checkpoint, and you are basically done. I had not thought much about inference. But inference is where the cost adds up. Training happens once, inference happens on every request, a full forward pass for every token, and it has to be fast. A lot of that cost is just runtime overhead, not the math itself.</p>
+        <p>Before that summer, most of my ML work had been training. You train, fine-tune, try a different learning rate, rerun it, check the loss and accuracy, compare a few runs, pick the best checkpoint, and you are basically done. I guess I had not thought much about inference. But inference is where the cost adds up. Training happens once, inference happens on every request, a full forward pass for every token, and it has to be fast. A lot of that cost is just runtime overhead, not the math itself.</p>
         <p>So that summer I was looking at whether offline compilation could work for serving LLMs, and what it would take in practice:</p>
         <ul>
           <li>How <code>torch.export</code> captures a model <strong>ahead of time</strong> and saves it to a file, what the graph keeps and leaves out, where it breaks, and what it takes to load it back and run it.</li>
@@ -136,7 +136,7 @@
       <section>
         <h2><span class="num">3</span>Offline compilation</h2>
         <p>That is where <strong>offline compilation</strong> comes in. Instead of compiling when the server starts, you capture the model ahead of time, save it to a file, and the server just loads that file. In PyTorch the tool for that is <code>torch.export</code>, and figuring out how it works took up a big part of the internship.</p>
-        <p>In summer 2024 <code>torch.export</code> was still very new. It had only come out with PyTorch 2.1 the year before and was still changing a lot, so the docs did not always match the code. There were not many examples yet, so a good chunk of my time was just reading the source, trying things, and breaking things. That is honestly how I ended up understanding it.</p>
+        <p>In summer 2024 <code>torch.export</code> was still pretty new. It had only come out with PyTorch 2.1 the year before and was still changing a lot, so the docs did not always match the code. There were not many examples yet, so a good chunk of my time was just reading the source, trying things, and breaking things. That is honestly how I ended up understanding it.</p>
         <p>You give <code>torch.export</code> a model, some example inputs, and <code>dynamic_shapes</code> if some dimensions need to stay flexible, like batch size or sequence length. Then it turns the model into a graph:</p>
         <ul>
           <li><strong>Tracing.</strong> Export runs the model once under TorchDynamo, which records every operation into an FX graph. Modules get flattened, so nested code becomes one flat list of operations.</li>
@@ -195,7 +195,7 @@
 
       <section>
         <h2><span class="num">5</span>What I researched</h2>
-        <p>I did not start with FMS. I wanted to answer a narrower question first: can an exported program replace eager in a real serving path, with the same outputs, and what breaks when you try. So the first part of the summer was just <code>torch.export</code> on small throwaway models, before I brought it near a real one. Four things took most of the time:</p>
+        <p>I started with <code>torch.export</code> on small throwaway models, to see if an exported program could replace eager and what would break, before bringing it anywhere near a real one. Four things took most of the time:</p>
         <ul>
           <li><strong>How export works underneath.</strong> The docs only went so far, so I read the PyTorch source for TorchDynamo and AOTAutograd: how tracing works, and how the graph gets functionalized and decomposed down to Core ATen IR. I needed to know why a graph came out the way it did, not just that it ran.</li>
           <li><strong>Dynamic shapes.</strong> How example inputs and <code>dynamic_shapes</code> turn into symbolic dimensions and range constraints, and where that goes wrong. Too tight and it fails on the next shape that comes in; too loose and it quietly specializes to the example I traced with. I got both wrong at some point.</li>
@@ -207,14 +207,14 @@
       <section>
         <h2><span class="num">6</span>Results</h2>
         <p>The exported model ran clearly faster than plain eager, which was the main thing I wanted to check. Moving the compile work offline did not lose the point of compiling. And the server came up ready to serve: load the file, run, with no compile and warmup in the startup path.</p>
-        <p>I did not run a formal benchmark, just the same FMS Llama 7B and the same prompts a few times each way, but the improvement was hard to miss:</p>
+        <p>I did a few experiments on the FMS Llama 7B, same prompts a few times each way:</p>
         <ul>
           <li><strong>Forward pass:</strong> the exported version ran each forward pass in roughly half the time of plain eager. Almost 2x faster, just from loading the exported program instead of running the Python model.</li>
           <li><strong>Vs compiled:</strong> <code>torch.compile</code> was still a bit faster on pure speed. Export does not beat compiled, it just moves the capture and compile work out of startup.</li>
           <li><strong>Export cost:</strong> exporting takes a little time, but it happens once, offline, before anything ships, so it never slows down a server trying to start.</li>
         </ul>
-        <p>The trade-off is you have to export with example inputs that honestly match how the model will be used, or the constraints come out wrong. But it happens once, offline, instead of on every start and restart. That shift is basically the whole result.</p>
-        <p>What I took away is that a model is not done when it trains well. How it starts up, how predictably it runs, what happens when a server restarts in the middle of the night, that is part of the job too. That summer was my first real look at that side of ML, and I found inference optimization an interesting part of LLMs that I would like to explore more.</p>
+        <p>The trade-off is pretty simple: the example inputs have to match how the model will actually be used, or the constraints come out wrong. But it happens once, offline, not on every restart. That is basically the whole result.</p>
+        <p>What I took away: a model is not done when it trains well. How it starts up and runs is part of the job too. That summer was my first real look at that side of ML, and I found inference optimization an interesting part of LLMs that I would like to explore more.</p>
         <p class="keywords">Python &middot; PyTorch &middot; torch.export &middot; torch.compile &middot; LLM Inference Optimization &middot; Foundation Model Stack &middot; IBM AIU &middot; Ahead-of-Time Compilation</p>
       </section>
 
