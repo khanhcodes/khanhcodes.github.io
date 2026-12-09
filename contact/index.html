@@ -49,33 +49,43 @@
       @media (min-width: 720px) { .wrap { padding: 2.4rem 2.5rem 5.5rem; } }
       @media (min-width: 1100px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
 
-      /* top nav: same bar as the landing page */
-      .topnav {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.15rem;
-        padding-bottom: 1.05rem; margin-bottom: 3.1rem;
-        border-bottom: 1px solid var(--rule);
+      /* top nav: identical to About page */
+      nav.top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        padding: 1.4rem 0 1.1rem;
+        margin-bottom: 3.1rem;
+        border-bottom: 1px solid rgba(42, 33, 28, 0.16);
       }
-      .topnav a {
-        display: inline-flex; align-items: center; white-space: nowrap;
-        font-family: var(--font-mono);
-        font-size: 0.82rem; letter-spacing: 0.01em; color: var(--ink-soft);
-        text-decoration: none; padding: 0.2rem 0;
+      nav.top .brand {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        color: #2a211c;
       }
-      .topnav a:hover, .topnav a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
-      .topnav a.ext { color: var(--accent); font-weight: 500; }
-      .topnav a.ext:hover, .topnav a.ext:focus-visible { color: var(--accent-deep); }
-      .topnav a.current { color: var(--ink-soft); font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 5px; }
-      .topnav a.notes-pill {
-        color: var(--accent); font-weight: 500;
+      nav.top .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.4rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.82rem;
       }
-      @media (min-width: 860px) {
-        .topnav { flex-wrap: nowrap; gap: 0.2rem 1.05rem; }
-        .topnav a { font-size: 0.80rem; }
+      nav.top .links a,
+      nav.top .links span {
+        color: rgba(42, 33, 28, 0.72);
+        display: inline-flex;
+        align-items: center;
+        min-height: 2rem;
+        text-decoration: none;
       }
-      .topnav a.notes-pill:hover, .topnav a.notes-pill:focus-visible {
-        color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px;
-      }
+      nav.top .links a:hover { text-decoration: underline; }
+      nav.top .links a.here,
+      nav.top .links span.here { color: #8c2f1d; }
 
+      main { padding-top: 2.75rem; }
       h1 {
         font-family: var(--font-serif);
         font-size: clamp(2.6rem, 7vw, 3.6rem); font-weight: 600; line-height: 1.05;
@@ -101,16 +111,13 @@
   <body>
     <div class="wrap">
 
-      <nav class="topnav" aria-label="Site">
-        <a href="https://khanhcodes.github.io/#experience">Experience</a>
-        <a href="https://khanhcodes.github.io/#notes">Book Notes</a>
-        <a href="https://khanhcodes.github.io/#blog">Blog</a>
-        <a href="https://khanhcodes.github.io/#projects">Projects</a>
-        <a href="https://khanhcodes.github.io/#interests">Interests</a>
-        <a href="https://khanhcodes.github.io/#education">Education</a>
-        <a href="https://khanhcodes.github.io/about/">About Me</a>
-        <a class="current" href="https://khanhcodes.github.io/contact/" aria-current="page">Contact Me</a>
-        <a class="ext notes-pill" href="https://khanhcodes.github.io/notes/">Notes site &#8599;</a>
+      <nav class="top">
+        <span class="brand">KAITLYN NGUYEN</span>
+        <span class="links">
+          <a href="https://khanhcodes.github.io/">Home</a>
+          <a href="https://khanhcodes.github.io/notes/">Notes</a>
+          <a href="https://khanhcodes.github.io/about/">About</a>
+        </span>
       </nav>
 
       <main>
