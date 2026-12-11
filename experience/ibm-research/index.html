@@ -120,7 +120,7 @@
         <p>I mainly worked with <strong>Foundation Model Stack (FMS)</strong>, IBM&rsquo;s open source repo that rebuilds models like Llama in plain PyTorch. You can read the whole serving path end to end and change things directly. If I wanted to mess with the KV cache in attention, I could just edit it. Same with how weights get loaded, swapping in a custom op, or adding a new model by writing its layers myself. When something looked weird in the forward pass, I could just open the file and read what actually ran.</p>
         <p>FMS sits under watsonx.ai and the same models also run on IBM&rsquo;s AIU hardware, but my part was only the export side of it.</p>
         <p>Before that summer, most of my ML work had been training. You train, fine-tune, try a different learning rate, rerun it, check the loss and accuracy, compare a few runs, pick the best checkpoint, and you are basically done. I guess I had not thought much about inference. But inference is where the cost adds up. Training happens once, inference happens on every request, a full forward pass for every token, and it has to be fast. A lot of that cost is just runtime overhead, not the math itself.</p>
-        <p>So that summer I was looking at whether offline compilation could work for serving LLMs, and what it would take in practice:</p>
+        <p>So that summer I was looking at whether offline compilation could work for serving LLMs, and what it would take in practice.</p>
         <ul>
           <li>How <code>torch.export</code> captures a model <strong>ahead of time</strong> and saves it to a file, what the graph keeps and leaves out, where it breaks, and what it takes to load it back and run it.</li>
           <li>Whether that could work in <strong>FMS</strong> on a real model, and how it compared to just running eager or compiled.</li>
@@ -129,15 +129,15 @@
 
       <section>
         <h2><span class="num">2</span>Problem</h2>
-        <p>By default PyTorch runs in <strong>eager mode</strong>: operations run one by one, in the order Python calls them. Easy to debug, but every step carries overhead, and the runtime never sees the whole computation to optimize at once. For a big model answering requests all day, that adds up fast.</p>
-        <p>The usual fix is <code>torch.compile</code>. It captures the computation as a graph, optimizes it at once, and runs faster than eager. The catch is when it compiles: at startup, and again on every restart, so the server does compile work before it can answer anything. The idea was to do that work earlier, once, and save the result to load later. Sounds simple. It really was not. A saved graph has to be exactly right, not just for the inputs you tested with, but for every shape the server might get in production. Get a constraint wrong and it either errors out, or worse, runs fine and gives you something subtly off. At the time, nothing in FMS did any of this yet, and <code>torch.export</code> itself was still new and changing while I was building on it.</p>
+        <p>By default PyTorch runs in <strong>eager mode</strong>, operations run one by one, in the order Python calls them. Easy to debug, but every step carries overhead, and the runtime never sees the whole computation to optimize at once. For a big model answering requests all day, that adds up fast.</p>
+        <p>The usual fix is <code>torch.compile</code>. It captures the computation as a graph, optimizes it at once, and runs faster than eager. The catch is when it compiles. at startup, and again on every restart, so the server does compile work before it can answer anything. The idea was to do that work earlier, once, and save the result to load later. Sounds simple. It really was not. A saved graph has to be exactly right, not just for the inputs you tested with, but for every shape the server might get in production. Get a constraint wrong and it either errors out, or worse, runs fine and gives you something subtly off. At the time, nothing in FMS did any of this yet, and <code>torch.export</code> itself was still new and changing while I was building on it.</p>
       </section>
 
       <section>
         <h2><span class="num">3</span>Offline compilation</h2>
         <p>That is where <strong>offline compilation</strong> comes in. Instead of compiling when the server starts, you capture the model ahead of time, save it to a file, and the server just loads that file. In PyTorch the tool for that is <code>torch.export</code>, and figuring out how it works took up a big part of the internship.</p>
         <p>In summer 2024 <code>torch.export</code> was still pretty new. It had only come out with PyTorch 2.1 the year before and was still changing a lot, so the docs did not always match the code. There were not many examples yet, so a good chunk of my time was just reading the source, trying things, and breaking things. That is honestly how I ended up understanding it.</p>
-        <p>You give <code>torch.export</code> a model, some example inputs, and <code>dynamic_shapes</code> if some dimensions need to stay flexible, like batch size or sequence length. Then it turns the model into a graph:</p>
+        <p>You give <code>torch.export</code> a model, some example inputs, and <code>dynamic_shapes</code> if some dimensions need to stay flexible, like batch size or sequence length. Then it turns the model into a graph.</p>
         <ul>
           <li><strong>Tracing.</strong> Export runs the model once under TorchDynamo, which records every operation into an FX graph. Modules get flattened, so nested code becomes one flat list of operations.</li>
           <li><strong>Strict, no graph breaks.</strong> If the code does something a graph cannot represent, like branching on a tensor value with <code>.item()</code>, export errors out instead of guessing. Annoying at first, but the graph has to be correct for every valid input, not just the one you traced with.</li>
@@ -161,9 +161,9 @@
             <text x="202" y="186" font-size="12" fill="#8c2f1d" text-anchor="start">functionalize + decompose</text>
             <rect x="40" y="202" width="300" height="104" rx="10" fill="#f9e8df" stroke="#a63a24"/>
             <text x="190" y="230" font-size="17" font-weight="600" fill="#221c17">ExportedProgram</text>
-            <text x="190" y="254" font-size="13" fill="#5b4f47">FX graph: Core ATen IR, one flat list of ops</text>
-            <text x="190" y="275" font-size="13" fill="#5b4f47">state_dict: weights, kept separate from the graph</text>
-            <text x="190" y="296" font-size="13" fill="#5b4f47">range constraints: which dimensions stay dynamic</text>
+            <text x="190" y="254" font-size="13" fill="#5b4f47">FX graph, Core ATen IR, one flat list of ops</text>
+            <text x="190" y="275" font-size="13" fill="#5b4f47">state_dict, weights, kept separate from the graph</text>
+            <text x="190" y="296" font-size="13" fill="#5b4f47">range constraints, which dimensions stay dynamic</text>
             <line x1="190" y1="306" x2="190" y2="336" stroke="#a63a24" stroke-width="2" marker-end="url(#arr)"/>
             <text x="202" y="326" font-size="12" fill="#8c2f1d" text-anchor="start">torch.export.save</text>
             <rect x="40" y="342" width="300" height="62" rx="10" fill="#ffffff" stroke="#d8c9b8"/>
@@ -176,7 +176,7 @@
             <text x="190" y="489" font-size="13" fill="#5b4f47">runs right away · no compile · no warmup</text>
           </g>
         </svg>
-        <figcaption>How it fits together: the model is captured once, ahead of time, and at startup the server just loads the file and runs.</figcaption>
+        <figcaption>How it fits together. the model is captured once, ahead of time, and at startup the server just loads the file and runs.</figcaption>
       </figure>
 
         <p>What ships is a self-contained program a runtime can load and run without replaying the original Python. Because the whole computation is one explicit graph, backends can optimize it for their hardware before anything runs. At startup the server just loads the file. No re-capturing, no compile step, no warmup.</p>
@@ -186,36 +186,37 @@
         <h2><span class="num">4</span>torch.compile vs torch.export</h2>
         <p>People mix these up, and I did too at first. Both use TorchDynamo to capture the code into a graph and cut eager overhead, but after that they split.</p>
         <ul>
-          <li><strong>When:</strong> <code>torch.compile</code> is just-in-time, it compiles on the first run and again if shapes change. <code>torch.export</code> is ahead-of-time, captured once beforehand, so the server has nothing left to compile.</li>
-          <li><strong>What you get:</strong> compile gives you a faster callable that still needs the original Python code. Export gives you a <code>.pt2</code> file a runtime can load on its own.</li>
-          <li><strong>Strictness:</strong> compile allows graph breaks and falls back to eager. Export fails on a graph break, which is annoying, but it means the saved file really is the whole model.</li>
+          <li><strong>When.</strong> <code>torch.compile</code> is just-in-time, it compiles on the first run and again if shapes change. <code>torch.export</code> is ahead-of-time, captured once beforehand, so the server has nothing left to compile.</li>
+          <li><strong>What you get.</strong> compile gives you a faster callable that still needs the original Python code. Export gives you a <code>.pt2</code> file a runtime can load on its own.</li>
+          <li><strong>Strictness.</strong> compile allows graph breaks and falls back to eager. Export fails on a graph break, which is annoying, but it means the saved file really is the whole model.</li>
         </ul>
-        <p>Short version: compile speeds up the run in front of you, export packages the model so another runtime can run it later. For serving, that packaging is the point.</p>
+        <p>In short, compile speeds up the run in front of you, export packages the model so another runtime can run it later. For serving, that packaging is the point.</p>
       </section>
 
       <section>
         <h2><span class="num">5</span>What I researched</h2>
-        <p>I started with <code>torch.export</code> on small throwaway models, to see if an exported program could replace eager and what would break, before bringing it anywhere near a real one. Four things took most of the time:</p>
+        <p>I started with <code>torch.export</code> on small throwaway models, to see if an exported program could replace eager and what would break, before bringing it anywhere near a real one. Four things took most of the time.</p>
         <ul>
-          <li><strong>How export works underneath.</strong> The docs only went so far, so I read the PyTorch source for TorchDynamo and AOTAutograd: how tracing works, and how the graph gets functionalized and decomposed down to Core ATen IR. I needed to know why a graph came out the way it did, not just that it ran.</li>
+          <li><strong>How export works underneath.</strong> The docs did not cover much of this, since torch.export was still pretty new at the time. So I read the PyTorch source for TorchDynamo and AOTAutograd to understand how tracing works, and how the graph gets functionalized and decomposed down to Core ATen IR. I needed to know why a graph came out the way it did, not just that it ran.</li>
           <li><strong>Dynamic shapes.</strong> How example inputs and <code>dynamic_shapes</code> turn into symbolic dimensions and range constraints, and where that goes wrong. Too tight and it fails on the next shape that comes in; too loose and it quietly specializes to the example I traced with. I got both wrong at some point.</li>
           <li><strong>Where it breaks.</strong> I ran export on small models and changed one thing at a time, different shapes, some control flow, an in-place op, then read the printed graph node by node. Data-dependent branching and <code>.item()</code> calls are the kind of normal Python strict tracing rejects, and I wanted to know which patterns fail, and what rewrite makes them work, before hitting them on Llama.</li>
-          <li><strong>Then FMS, and checking it properly.</strong> I wired export and the load-and-run path into FMS and ran it on Llama with batch and sequence left dynamic, the way serving needs. Same prompts through eager, <code>torch.compile</code>, and the exported version, outputs side by side: they had to match eager, not just look close. I timed the forward pass and startup separately, since a faster forward pass means little if the server still pays the compile cost on every start.</li>
+          <li><strong>Then FMS, and checking it properly.</strong> I wired export and the load-and-run path into FMS and ran it on Llama, then GPT-BigCode, with batch and sequence left dynamic, the way serving needs. Same prompts through eager, <code>torch.compile</code>, and the exported version, outputs side by side. they had to match eager, not just look close. I timed the forward pass and startup separately, since a faster forward pass does not help much if the server still pays the compile cost on every start.</li>
         </ul>
       </section>
 
       <section>
         <h2><span class="num">6</span>Results</h2>
-        <p>The exported model ran clearly faster than plain eager, which was the main thing I wanted to check. Moving the compile work offline did not lose the point of compiling. And the server came up ready to serve: load the file, run, with no compile and warmup in the startup path.</p>
-        <p>I did a few experiments on the FMS Llama 7B, same prompts a few times each way:</p>
+        <p>The exported model ran clearly faster than plain eager, which was the main thing I wanted to check. Moving the compile work offline still kept the speedup. And the server came up ready to serve. load the file, run, with no compile and warmup in the startup path.</p>
+        <p>I did a few experiments on the FMS Llama 7B, same prompts a few times each way.</p>
         <ul>
-          <li><strong>Forward pass:</strong> the exported version ran each forward pass in roughly half the time of plain eager. Almost 2x faster, just from loading the exported program instead of running the Python model.</li>
-          <li><strong>Vs compiled:</strong> <code>torch.compile</code> was still a bit faster on pure speed. Export does not beat compiled, it just moves the capture and compile work out of startup.</li>
-          <li><strong>Export cost:</strong> exporting takes a little time, but it happens once, offline, before anything ships, so it never slows down a server trying to start.</li>
+          <li><strong>Forward pass.</strong> the exported version ran each forward pass in roughly half the time of plain eager. Almost 2x faster, just from loading the exported program instead of running the Python model.</li>
+          <li><strong>Vs compiled.</strong> <code>torch.compile</code> was still a bit faster on pure speed. Export does not beat compiled, it just moves the capture and compile work out of startup.</li>
+          <li><strong>Export cost.</strong> exporting takes a little time, but it happens once, offline, before anything ships, so it never slows down a server trying to start.</li>
         </ul>
-        <p>The trade-off is pretty simple: the example inputs have to match how the model will actually be used, or the constraints come out wrong. But it happens once, offline, not on every restart. That is basically the whole result.</p>
-        <p>What I took away: a model is not done when it trains well. How it starts up and runs is part of the job too. That summer was my first real look at that side of ML, and I found inference optimization an interesting part of LLMs that I would like to explore more.</p>
-        <p class="keywords">Python &middot; PyTorch &middot; torch.export &middot; torch.compile &middot; LLM Inference Optimization &middot; Foundation Model Stack &middot; IBM AIU &middot; Ahead-of-Time Compilation</p>
+        <p>I also plugged Hugging Face&rsquo;s TGI benchmarking tool into FMS to check throughput and latency across a stream of requests.</p>
+        <p>The trade-off is pretty simple. the example inputs have to match how the model will actually be used, or the constraints come out wrong. But it happens once, offline, not on every restart.</p>
+        <p>A model is not done when it trains well. How it starts up and runs is part of the job too. That summer was my first real look at that side of ML, and I found inference optimization an interesting part of LLMs that I would like to explore more.</p>
+        <p class="keywords">Python &middot; PyTorch &middot; torch.export &middot; torch.compile &middot; LLM Inference Optimization &middot; Foundation Model Stack &middot; GPT-BigCode &middot; TGI Benchmarking &middot; IBM AIU &middot; Ahead-of-Time Compilation</p>
       </section>
 
       <footer>

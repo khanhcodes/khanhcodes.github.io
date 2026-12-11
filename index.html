@@ -304,6 +304,10 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; } .wrap { animation: none; transition: none; } body.is-leaving .wrap { transition: none; }
       }
+          @media (max-width: 560px) {
+        .topnav { gap: 0.15rem 0.7rem; padding-bottom: 0.95rem; margin-bottom: 2rem; }
+        .topnav a { font-size: 0.75rem; letter-spacing: 0; }
+      }
     </style>
   </head>
   <body>
@@ -363,7 +367,7 @@
             <span class="when">Feb 2025 - Present</span>
           </div>
           <p class="where">Palo Alto, CA</p>
-          <p>Full-stack apps, data infrastructure, and ETL pipelines for battery production across Optimus, Cybertruck, and Semi programs. Key projects include:</p>
+          <p>Full-stack apps, data infrastructure, and ETL pipelines for battery production across Optimus, Cybertruck, and Semi programs. Key projects include the following.</p>
           <ul>
             <li>Backend server orchestrating interconnect wire bonding workflow from cell position mapping to ablation in battery manufacturing process</li>
             <li>Wire bond process program generation and bond coordinate validation tool</li>
@@ -376,7 +380,7 @@
             <span class="when">May - Aug 2024</span>
           </div>
           <p class="where">Watsonx AI Platform Engineering &middot; Yorktown Heights, NY</p>
-          <p>LLM inference optimization.</p>
+          <p>LLM inference optimization for IBM&rsquo;s AIU accelerator.</p>
         </article>
         <article class="job">
           <div class="job-top">
@@ -473,8 +477,8 @@
           <p>A free Polish language learning web app for Vietnamese beginners, with new vocabulary, pronunciation practice, flashcards, and quizzes.</p>
         </article>
         <article class="proj">
-          <h3>Drug Discovery with Machine Learning <span class="stack">Python &middot; scikit-learn &middot; Streamlit</span></h3>
-          <p>Pulled molecular data from the ChEMBL database and trained a random forest model to predict compound bioactivity from SMILES notation, wrapped in a web app for screening candidate molecules for Alzheimer's treatment.</p>
+          <h3><a href="projects/bioactivity-prediction/">Alzheimer&rsquo;s Drug Discovery with ML <span class="arr">↗</span></a> <span class="stack">Python &middot; Pandas &middot; NumPy &middot; Matplotlib &middot; Scikit-learn &middot; Streamlit</span></h3>
+          <p>A web app that predicts how strongly compounds inhibit Acetylcholinesterase, an enzyme targeted in Alzheimer&rsquo;s treatment, using a random forest model trained on ChEMBL molecular data and SMILES notation.</p>
         </article>
         <article class="proj">
           <h3>DawgExplore <span class="stack">React &middot; TypeScript &middot; Flask &middot; SQLAlchemy</span></h3>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Alzheimer&rsquo;s Drug Discovery with ML | Kaitlyn Nguyen</title>
+    <meta name="description" content="A web app that predicts how strongly compounds inhibit acetylcholinesterase, an enzyme targeted in Alzheimer's treatment, using a random forest model trained on ChEMBL data." />
+    <meta name="author" content="Kaitlyn Nguyen" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://khanhcodes.github.io/projects/bioactivity-prediction/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Kaitlyn Nguyen (khanhcodes)" />
+    <meta property="og:title" content="Kaitlyn Nguyen" />
+    <meta property="og:description" content="Alzheimer's Drug Discovery with ML, a bioactivity prediction web app by Kaitlyn Nguyen." />
+    <meta property="og:url" content="https://khanhcodes.github.io/projects/bioactivity-prediction/" />
+    <meta property="og:image" content="https://khanhcodes.github.io/og-personal.png" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kaitlyn Nguyen" />
+    <meta name="twitter:description" content="Alzheimer's Drug Discovery with ML, a bioactivity prediction web app by Kaitlyn Nguyen." />
+    <meta name="twitter:image" content="https://khanhcodes.github.io/og-personal.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff; --ink: #221c17; --ink-soft: #5b4f47; --muted: #97826f;
+        --rule: #e7dbce; --accent: #a63a24; --accent-deep: #8c2f1d;
+        --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; color: var(--ink); background: var(--bg);
+        font-family: var(--font-sans);
+        font-size: 1.0625rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: var(--accent); color: #fff; }
+      .wrap { max-width: 58rem; margin: 0 auto; padding: 1.8rem 1.25rem 4rem; }
+      @media (min-width: 720px) { .wrap { padding: 2.4rem 2.5rem 5.5rem; } }
+      @media (min-width: 1100px) { .wrap { padding-left: 3rem; padding-right: 3rem; } }
+      .topnav {
+        display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+        gap: 0.5rem 1.5rem;
+        padding-bottom: 1.1rem; margin-bottom: 3.1rem;
+        border-bottom: 1px solid var(--rule);
+      }
+      .topnav .brand {
+        font-family: var(--font-mono);
+        font-size: 0.82rem; letter-spacing: 0.04em; color: var(--ink);
+      }
+      .topnav .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+      .topnav .links a {
+        display: inline-flex; align-items: center; white-space: nowrap;
+        font-family: var(--font-mono);
+        font-size: 0.82rem; color: var(--ink-soft);
+        text-decoration: none; padding: 0.2rem 0;
+      }
+      .topnav .links a:hover, .topnav .links a:focus-visible { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .back-link { margin: 2.75rem 0 1rem; font-family: var(--font-mono); font-size: 0.82rem; }
+      .back-link a { color: var(--ink-soft); text-decoration: none; }
+      .back-link a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .byline { color: var(--ink-soft); margin: 0 0 0.8rem; }
+      .tag { display: inline-block; background: #f9e8df; color: #8c2f1d; font-family: var(--font-mono); font-size: 0.82rem; padding: 0.3rem 0.9rem; border-radius: 999px; }
+      .export-fig { margin: 2rem auto; max-width: 380px; }
+      .export-fig svg { width: 100%; height: auto; display: block; }
+      .export-fig figcaption { color: var(--ink-soft); font-size: 0.92rem; text-align: center; margin-top: 0.8rem; }
+      mark { background: transparent; color: inherit; padding: 0; }
+      .role-line { color: var(--accent); font-size: 0.95rem; margin: 0 0 1rem; }
+      h1 {
+        font-size: clamp(1.75rem, 3.5vw, 2.05rem); font-weight: 600; line-height: 1.22;
+        margin: 0 0 1.2rem; color: var(--ink);
+      }
+      .lede { font-size: 1.13rem; line-height: 1.7; margin: 0 0 1rem; max-width: 50rem; }
+      section { margin-top: 2.6rem; }
+      h2 { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.8rem; }
+      h2 .num { color: var(--accent); margin-right: 0.5rem; }
+      p { margin: 0 0 1rem; max-width: 50rem; }
+      ul { margin: 0 0 1rem; padding-left: 1.3rem; max-width: 50rem; }
+      li { margin-bottom: 0.55rem; }
+      code {
+        font-family: var(--font-sans); font-size: 0.95em;
+        background: #f4efe9; border-radius: 4px; padding: 0.05rem 0.3rem;
+      }
+      .keywords { color: var(--ink-soft); margin-top: 2.6rem; }
+      footer { margin-top: 3.5rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); text-align: center; color: var(--muted); font-size: 0.95rem; }
+      footer .foot-line { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.5rem; }
+      footer a { color: var(--ink-soft); text-decoration: none; display: inline-flex; align-items: center; padding: 0.2rem 0.1rem; }
+      footer a:hover { color: var(--accent); }
+      footer .sig { font-family: var(--font-serif); font-style: italic; color: var(--accent); font-size: 1.12rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <nav class="topnav">
+        <span class="brand">KAITLYN NGUYEN</span>
+        <span class="links">
+          <a href="https://khanhcodes.github.io/">Home</a>
+          <a href="https://khanhcodes.github.io/notes/">Notes</a>
+          <a href="https://khanhcodes.github.io/about/">About</a>
+        </span>
+      </nav>
+
+      
+<p class="back-link"><a href="../../#projects">&larr; Projects</a></p>
+<p class="role-line">Project</p>
+<h1>Alzheimer&rsquo;s Drug Discovery with ML</h1>
+<p class="byline">Notes by Kaitlyn Nguyen</p>
+<p><span class="tag">Machine Learning</span> <span class="tag">Drug Discovery</span> <span class="tag">Computational Biology</span></p>
+<p class="lede">A web app that predicts how strongly a compound is likely to inhibit acetylcholinesterase, an enzyme that is a drug target for Alzheimer&rsquo;s disease. The application accepts molecular compounds as input and returns a predicted bioactivity score for each compound, allowing promising candidates to be identified and prioritised prior to laboratory testing.</p>
+<p><a href="https://github.com/khanhcodes/bioact-prediction" target="_blank" rel="noopener">Code on GitHub <span class="arr">↗</span></a></p>
+<figure><img src="bioactivity-app.jpg" alt="Screenshot of the Bioactivity Prediction App for acetylcholinesterase, showing the input molecules, calculate fingerprints and predicted bioactivity steps" style="max-width:420px;width:100%;height:auto"><figcaption>The app as it ran on Streamlit. Upload a file of molecules on the left, get predicted pIC50 values back.</figcaption></figure>
+<h2><span class="num">1</span>Overview</h2>
+<p>I made this in the summer after my senior year in high school, while I was waiting to start my college journey in Georgia. I was bored, so I just stayed in my room tinkering with code. It ended up being the project that got me into ML for biology in the first place. The question was a simple one. Given a molecule, can a model guess how active it will be against a target, well enough to be useful for screening?</p>
+<p>The target here is acetylcholinesterase. It breaks down acetylcholine, a neurotransmitter that is already low in Alzheimer&rsquo;s patients, so blocking the enzyme is one of the established ways to treat symptoms. A few approved Alzheimer&rsquo;s drugs work exactly this way. That made it a good target to learn on, because there is plenty of measured data for it and the biology behind the numbers is well understood.</p>
+<p>Testing compounds in the lab is slow and expensive, and most candidates fail. A model that can rank a long list of molecules first means the lab work starts with the ones most likely to be worth it.</p>
+<h2><span class="num">2</span>How the app works</h2>
+<p>The app is built with Streamlit. It takes molecules in as text and runs them through the model in three steps.</p>
+<ol>
+<li><strong>Input molecules.</strong> Upload a .txt file of canonical SMILES, each with its molecule name.</li>
+<li><strong>Calculate fingerprints.</strong> PaDEL-Descriptor calculates PubChem fingerprints, with salts removed and nitro groups standardized.</li>
+<li><strong>Predicted bioactivity.</strong> Predicted pIC50 values appear in a table, downloadable as predictions.csv. Higher means stronger predicted inhibition.</li>
+</ol>
+<p>pIC50 is the standard scale for this. It comes from IC50, the concentration needed to inhibit half the enzyme activity, converted to a log scale so compounds are easier to compare side by side.</p>
+<h2><span class="num">3</span>Data and model</h2>
+<p>The training data came from ChEMBL, a public database of measured compound activity. I pulled the compounds tested against human acetylcholinesterase that had an IC50 measurement, then cleaned the raw pull in Pandas before any modelling, because ChEMBL data is messy in predictable ways.</p>
+<ul>
+<li><strong>Cleaning.</strong> Rows with a missing IC50 value or a missing canonical SMILES were dropped, and repeat measurements of the same compound were removed by deduplicating on canonical SMILES, so each molecule appears exactly once.</li>
+<li><strong>Target.</strong> IC50 is reported in nanomolar and spans orders of magnitude, so it was converted to pIC50, the negative base 10 log of the molar IC50. The log scale turns a wide, skewed potency range into a target a regression model can learn from.</li>
+<li><strong>Features.</strong> PaDEL-Descriptor, a Java tool the code runs as a subprocess, calculated the 881 PubChem fingerprint bits for each molecule from its canonical SMILES, with salts stripped and nitro groups standardized first (the -removesalt and -standardizenitro flags).</li>
+<li><strong>Feature cleaning.</strong> Fingerprint bits that barely vary across compounds carry no signal, so low variance descriptors were removed during training and the surviving columns saved as descriptor_list.csv. Any remaining missing values were filled with the column mean.</li>
+<li><strong>Training.</strong> A scikit-learn random forest regressor was trained to map the fingerprint bits to pIC50, then serialized with pickle as acetylcholinesterase_model.pkl.</li>
+<li><strong>Prediction.</strong> The app repeats the same cleaning on uploaded molecules, subsets their fingerprints to exactly the columns in descriptor_list.csv, and only then loads the pickled model and predicts. The feature columns have to line up with training.</li>
+</ul>
+<p>The interesting part for me was not the model itself. Random forest is a pretty standard choice here. It was the full pipeline around it, getting messy public data into a shape a model can learn from, and then putting the result somewhere a person can actually use it.</p>
+<h2><span class="num">4</span>Final thoughts</h2>
+<p>Looking back, the part that stayed with me is how to read the numbers. pIC50 goes up in steps, and each step is 10 times stronger. 6 or above is active, 5 to 6 is borderline, below 5 is weak. Mostly the score is for ranking, highest first.</p>
+<p>A stronger inhibitor leaves more acetylcholine for neurons to signal, the same idea behind donepezil. But a compound also has to reach the brain and be safe to use, and that is where most of the real work is.</p>
+<p>The predictions were only ever a first filter. A high score does not make a compound a drug, it just makes it worth a closer look, and most candidates still will not make it past lab testing.</p>
+<p>Working on it is what really got me interested in drug discovery, and in the precision medicine side of ML, where models help match treatments to a patient&rsquo;s own biology instead of the average case. It also gave me a bit of a demo of what working as an engineer in bioinformatics, doing drug discovery, is actually like. That interest has stayed with me ever since.</p>
+<p>Beyond that, I think this field has a lot of potential. What I found most interesting is how much data is already out there, ready to be used. With databases like ChEMBL, you can leverage ML to train on real measurements and pull out insights that could actually point toward new drugs. And along the way I picked up a lot of useful skills, data science, statistics, cleaning messy data, building pipelines, and wrapping the whole thing into a tool someone can actually use. Pretty much the full stack of this kind of work, in one small project.</p>
+<p class="keywords">Python &middot; Pandas &middot; NumPy &middot; Matplotlib &middot; scikit-learn &middot; Random Forest &middot; Streamlit &middot; ChEMBL &middot; SMILES &middot; PaDEL-Descriptor &middot; PubChem Fingerprints &middot; pIC50 &middot; Acetylcholinesterase</p>
+<footer>
+        <div class="foot-line">
+          <span class="sig">Kaitlyn Nguyen, Palo Alto, CA</span>
+          <span>
+            <a href="mailto:khanhngu@tesla.com">Email</a> &middot;
+            <a href="https://khanhcodes.github.io/about/">About Me</a> &middot;
+            <a href="https://khanhcodes.github.io/#blog">Blog</a> &middot;
+            <a class="notes-link" href="https://khanhcodes.github.io/notes/">Notes</a> &middot;
+            <a href="https://www.linkedin.com/in/nhukhanhng" target="_blank" rel="noopener">LinkedIn</a> &middot;
+            <a href="https://github.com/khanhcodes" target="_blank" rel="noopener">GitHub</a>
+          </span>
+        </div>
+      </footer>
+
+    </div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "045e46db9eab4f589397403733ff7af9"}'></script><!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
