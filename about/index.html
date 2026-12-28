@@ -171,7 +171,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
-        max-width: 42rem;
+        width: 100%;
         align-items: start;
       }
       .trip-photos.three {
@@ -179,7 +179,7 @@
         max-width: none;
       }
       .trip-photos.three .postcard img { aspect-ratio: 3 / 4; }
-      .trip-photos.four { grid-template-columns: repeat(2, 1fr); max-width: 42rem; }
+      .trip-photos.four { grid-template-columns: repeat(4, 1fr); width: 100%; }
       .trip-photos.four .postcard img { aspect-ratio: 3 / 4; }
       .postcard {
         margin: 0;
@@ -326,6 +326,7 @@
         }
         .row { grid-template-columns: 1fr; gap: 0.15rem; }
         .trip-photos, .trip-photos.three { grid-template-columns: 1fr; max-width: 22rem; }
+        .trip-photos.four { grid-template-columns: 1fr 1fr; }
       }
     </style>
   </head>
